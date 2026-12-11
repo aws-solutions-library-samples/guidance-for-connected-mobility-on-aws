@@ -1,0 +1,71 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# FWE sample lake deployment settings.
+#
+# Read by:
+#   deployment/app.py  →  FweLakeStack (bucket, KMS key, Glue DB, Athena workgroup).
+#                         Tables and optimizers: T2.3 (FweLakeTables construct).
+#                         Retention Glue job: T3.1 (FweLakeRetention construct).
+#
+# Switch: the stack is synthesized only with DEPLOY_FWE_LAKE=true (deployment/app.py), the same
+# pattern as the other optional stacks. Default off so the public guidance does not deploy the
+# lake writer (~$165/month fixed) unless the operator opts in; staging opts in. Where the lake
+# is off, the campaign API refuses sample buffers above 1 (spec D7, D9).
+
+# ── Retention ─────────────────────────────────────────────────────────────────
+retention_days: 730   # 2 years; daily Glue Spark job deletes whole day(sample_time) partitions
+
+# ── Plausibility window ───────────────────────────────────────────────────────
+# A sample outside this window relative to received_time is routed to sample_errors (kept, queryable, under
+# the same retention), never to the sample tables (spec D4).
+# "Older than" bound: store and forward (stage 2a) can deliver data days late, so the bound is the largest
+# storage-partition time-to-live the deployment allows, plus a slack, not a fixed number of days
+# (spec decisions.md, entry "Steering steer-47a02ae1 applied", item (2)). The TTL cap is
+# store_and_forward.max_time_to_live_seconds in deployment/config/fwe_agent.yaml (stage 2a's file; 2a refuses a
+# partition minimumTimeToLive above it). The lake writer's CDK (T6.2) reads it at synth and fails synth if
+# it is missing. FWE applies a partition's TTL only when the campaign set changes, so data can outlive it:
+# such samples land in sample_errors with reason older_than_max_ttl rather than being lost.
+# "Ahead" bound: a car clock ahead of IoT Core time by more than max_ahead_seconds → sample_errors; clamping
+# is the Redis live-path guard (spec D6).
+plausibility:
+  max_age_slack_seconds: 86400   # added to the TTL cap: forwarding drains at a limited rate after reconnect
+  max_ahead_seconds: 300         # sample more than N seconds after received_time → errors
+
+# ── Signal routing ────────────────────────────────────────────────────────────
+# Signals whose name starts with any of these prefixes go to location_samples.
+# All others go to signal_samples.  Access to location_samples is granted separately.
+location_signal_prefixes:
+  - "Vehicle.CurrentLocation."
+  - "Vehicle.Fleet.Geofence.Center."
+
+# ── Lake writer (Flink app) ───────────────────────────────────────────────────
+# Flink checkpoint interval and minimum pause are set here so the lake stack and
+# the app stack use the same value.  The app itself pins snapshot restore on every
+# start (spec D2) — do not change that in app config without updating the runbook.
+checkpoint_interval_ms: 300000   # 5 minutes (spec D2 minimum pause 1 min; Iceberg commits here)
+min_pause_between_checkpoints_ms: 60000   # 1 minute minimum gap between checkpoints (spec D2)
+
+# ── Live-path late-upload threshold ──────────────────────────────────────────
+# FWTelemetryProcessor (live Flink app) drops uploads older than this threshold
+# (received_time − collection_event_time > threshold) from cms-telemetry-preprocessed
+# so that trip, safety and maintenance processors never see events from days ago.
+# The lake writer reads the raw topic independently and stores everything.
+# Parity constraint (spec D6a, FWTelemetryProcessorLateUploadTest):
+#   threshold ≥ 2a postTriggerCollectionDuration cap (600,000 ms) + 300,000 ms.
+# Read by: deployment/stacks/flink_stack.py → FWTelemetryProcessor app property
+#          "late.upload.threshold.seconds". Applies whether or not the lake is
+#          deployed; the live app always needs it.
+late_upload_threshold_seconds: 900
+
+# ── Live-path car-time guard ──────────────────────────────────────────────────
+# EventDrivenTelemetryProcessor skips a signal's live Redis write when its
+# car-measured sample time is older than IoT arrival time by more than this
+# window.  The live path only receives uploads under the 900 s late-upload
+# threshold (D6a), so this bounds bad car clocks: a sample could arrive within
+# that 900 s window yet still carry a sample time hours or days old if the car
+# clock is broken.  The lake (fwe-lake-writer) keeps every sample regardless.
+# Default 172800 = 2 days.
+# Read by: deployment/stacks/flink_stack.py →
+#          EventDrivenTelemetryProcessor app property "live.max.age.seconds".
+live_max_age_seconds: 172800

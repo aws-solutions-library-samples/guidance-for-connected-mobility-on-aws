@@ -1,0 +1,2346 @@
+{
+ "ECM_Engine_1": {
+  "frame_id": 256,
+  "length": 8,
+  "signals": {
+   "EngineRPM": {
+    "start": 16,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "EngineTemp": {
+    "start": 32,
+    "length": 12,
+    "scale": 0.1,
+    "offset": -40.0,
+    "is_signed": false
+   },
+   "IgnitionOn": {
+    "start": 44,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "VehicleSpeed": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.01,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ECM_Engine_2": {
+  "frame_id": 257,
+  "length": 8,
+  "signals": {
+   "CoolantTemp": {
+    "start": 28,
+    "length": 12,
+    "scale": 0.1,
+    "offset": -40.0,
+    "is_signed": false
+   },
+   "EngineHoursTotal": {
+    "start": 50,
+    "length": 14,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "EngineLoad": {
+    "start": 10,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "IntakeAirTemp": {
+    "start": 40,
+    "length": 10,
+    "scale": 0.1,
+    "offset": -40.0,
+    "is_signed": false
+   },
+   "OilPressure": {
+    "start": 0,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ThrottlePosition": {
+    "start": 18,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ECM_Engine_3": {
+  "frame_id": 258,
+  "length": 8,
+  "signals": {
+   "Acceleration": {
+    "start": 0,
+    "length": 12,
+    "scale": 0.01,
+    "offset": -20.0,
+    "is_signed": false
+   },
+   "Deceleration": {
+    "start": 12,
+    "length": 12,
+    "scale": 0.01,
+    "offset": -20.0,
+    "is_signed": false
+   },
+   "FuelRate": {
+    "start": 48,
+    "length": 10,
+    "scale": 0.05,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Odometer": {
+    "start": 24,
+    "length": 24,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "TCM_Transmission": {
+  "frame_id": 272,
+  "length": 4,
+  "signals": {
+   "CruiseControl": {
+    "start": 13,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "GearPosition": {
+    "start": 10,
+    "length": 3,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ParkingBrake": {
+    "start": 14,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TransmissionTemp": {
+    "start": 0,
+    "length": 10,
+    "scale": 0.5,
+    "offset": -40.0,
+    "is_signed": false
+   }
+  }
+ },
+ "BCM_Body_1": {
+  "frame_id": 288,
+  "length": 8,
+  "signals": {
+   "AlarmArmed": {
+    "start": 4,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "BluetoothDevices": {
+    "start": 11,
+    "length": 3,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HazardLights": {
+    "start": 8,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Headlights": {
+    "start": 6,
+    "length": 2,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "KeylessEntry": {
+    "start": 5,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "NavigationActive": {
+    "start": 14,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "PhoneConnected": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SeatbeltStatus": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TrunkLocked": {
+    "start": 3,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TurnSignalActive": {
+    "start": 9,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WifiConnected": {
+    "start": 10,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WindowsUp": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "TPMS_Pressure": {
+  "frame_id": 304,
+  "length": 8,
+  "signals": {
+   "TirePressureFL": {
+    "start": 0,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TirePressureFR": {
+    "start": 10,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TirePressureRL": {
+    "start": 20,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TirePressureRR": {
+    "start": 30,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TireTempMax": {
+    "start": 40,
+    "length": 8,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "TPMS_Tread": {
+  "frame_id": 305,
+  "length": 8,
+  "signals": {
+   "TireTreadFL": {
+    "start": 0,
+    "length": 8,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TireTreadFR": {
+    "start": 8,
+    "length": 8,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TireTreadRL": {
+    "start": 16,
+    "length": 8,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TireTreadRR": {
+    "start": 24,
+    "length": 8,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ADAS_Safety_1": {
+  "frame_id": 320,
+  "length": 8,
+  "signals": {
+   "ABSActivation": {
+    "start": 32,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "AEBActivation": {
+    "start": 31,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "AirbagWarning": {
+    "start": 34,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ESCActivation": {
+    "start": 33,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HarshAcceleration": {
+    "start": 10,
+    "length": 10,
+    "scale": 0.001,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HarshBraking": {
+    "start": 0,
+    "length": 10,
+    "scale": 0.001,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HarshTurn": {
+    "start": 20,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SpeedViolation": {
+    "start": 30,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "StabilityControl": {
+    "start": 36,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TractionControl": {
+    "start": 35,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ADAS_Safety_2": {
+  "frame_id": 321,
+  "length": 4,
+  "signals": {
+   "FollowingDistance": {
+    "start": 12,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LateralG": {
+    "start": 2,
+    "length": 10,
+    "scale": 0.01,
+    "offset": -5.0,
+    "is_signed": false
+   },
+   "PhoneUsage": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SeatbeltViolation": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "BMS_Battery": {
+  "frame_id": 336,
+  "length": 8,
+  "signals": {
+   "AlternatorOutput": {
+    "start": 10,
+    "length": 10,
+    "scale": 0.02,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "BatteryVoltage": {
+    "start": 0,
+    "length": 10,
+    "scale": 0.02,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FuelLevel": {
+    "start": 20,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "BMS_EV": {
+  "frame_id": 337,
+  "length": 8,
+  "signals": {
+   "HVBatteryVoltage": {
+    "start": 9,
+    "length": 12,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "IsEV": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RegenPower": {
+    "start": 21,
+    "length": 11,
+    "scale": 0.1,
+    "offset": -50.0,
+    "is_signed": false
+   },
+   "StateOfCharge": {
+    "start": 1,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ICM_Instrument": {
+  "frame_id": 352,
+  "length": 4,
+  "signals": {
+   "DTCCodesActive": {
+    "start": 12,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Heading": {
+    "start": 0,
+    "length": 12,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "HVAC_Climate": {
+  "frame_id": 368,
+  "length": 4,
+  "signals": {
+   "CabinTemp": {
+    "start": 9,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 40.0,
+    "is_signed": false
+   },
+   "HVACOn": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SeatHeatDriver": {
+    "start": 17,
+    "length": 2,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TargetTemp": {
+    "start": 1,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 40.0,
+    "is_signed": false
+   }
+  }
+ },
+ "MAINT_Indicators": {
+  "frame_id": 384,
+  "length": 8,
+  "signals": {
+   "AirPressure": {
+    "start": 38,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "BrakeWear": {
+    "start": 8,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FilterLife": {
+    "start": 16,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HydraulicPressure": {
+    "start": 46,
+    "length": 12,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "IdleHoursTotal": {
+    "start": 24,
+    "length": 14,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "OilLife": {
+    "start": 0,
+    "length": 8,
+    "scale": 0.5,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "LIGHT_Systems": {
+  "frame_id": 400,
+  "length": 2,
+  "signals": {
+   "HazardActive": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HeadlightMode": {
+    "start": 0,
+    "length": 2,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TurnSignal": {
+    "start": 3,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ADAS": {
+  "frame_id": 416,
+  "length": 8,
+  "signals": {
+   "ACCIsActive": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ACCTargetDistance": {
+    "start": 1,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "AEBIsActive": {
+    "start": 17,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "AEBIsEngaged": {
+    "start": 18,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CruiseControlIsActive": {
+    "start": 21,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CruiseControlSpeedSet": {
+    "start": 22,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "DriverMonitoringAttentionLevel": {
+    "start": 38,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "DriverMonitoringIsDrowsy": {
+    "start": 54,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FCWIsWarning": {
+    "start": 55,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LaneDepartureDetectionIsActive": {
+    "start": 56,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LaneDepartureDetectionIsWarning": {
+    "start": 57,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftIsWarning": {
+    "start": 19,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightIsWarning": {
+    "start": 20,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ADAS_1": {
+  "frame_id": 417,
+  "length": 7,
+  "signals": {
+   "FrontDistance": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ParkingAssistIsActive": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RearDistance": {
+    "start": 17,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TSRRecognizedSign": {
+    "start": 33,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ADAS_2": {
+  "frame_id": 418,
+  "length": 2,
+  "signals": {
+   "TSRSpeedLimit": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "CABIN_CLIMATE": {
+  "frame_id": 419,
+  "length": 7,
+  "signals": {
+   "HVACAmbientAirTemperature": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "HVACIsFrontDefrosterActive": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACIsRearDefrosterActive": {
+    "start": 17,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACIsRecirculationActive": {
+    "start": 18,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACMode": {
+    "start": 19,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACRemotePreconditioning": {
+    "start": 35,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftFanSpeed": {
+    "start": 36,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "CABIN_CLIMATE_1": {
+  "frame_id": 420,
+  "length": 8,
+  "signals": {
+   "LeftHeating": {
+    "start": 32,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftTemperature": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "LeftVentilation": {
+    "start": 48,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightTemperature": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "CABIN_CLIMATE_2": {
+  "frame_id": 421,
+  "length": 4,
+  "signals": {
+   "RightHeating": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SteeringWheelHeating": {
+    "start": 16,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "CONNECTIVITY": {
+  "frame_id": 422,
+  "length": 7,
+  "signals": {
+   "BluetoothPairedDevices": {
+    "start": 1,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CellularNetworkType": {
+    "start": 17,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CellularSignalStrength": {
+    "start": 33,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "InfotainmentNavigationActive": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "OTAIsUpdateAvailable": {
+    "start": 49,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "CONNECTIVITY_1": {
+  "frame_id": 423,
+  "length": 4,
+  "signals": {
+   "ConnectivitySoftwareVersion": {
+    "start": 16,
+    "length": 8,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "OTAUpdateProgress": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "WiFiConnected": {
+    "start": 24,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "CORE_TELEMETRY": {
+  "frame_id": 424,
+  "length": 7,
+  "signals": {
+   "Acceleration2": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "Deceleration2": {
+    "start": 17,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "DiagnosticsDTCActive": {
+    "start": 33,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Odometer2": {
+    "start": 34,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ParkingBrakeActive": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "CORE_TELEMETRY_1": {
+  "frame_id": 425,
+  "length": 8,
+  "signals": {
+   "EngineCoolantTemperature": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "EngineIntakeAirTemperature": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "FuelSystemFuelRate": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "PowertrainEngineHoursTotal": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "CORE_TELEMETRY_2": {
+  "frame_id": 426,
+  "length": 2,
+  "signals": {
+   "TransmissionGearPosition": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "DOORS": {
+  "frame_id": 427,
+  "length": 3,
+  "signals": {
+   "ChargeDoorIsOpen": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "DoorAllLocked": {
+    "start": 5,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FuelDoorIsOpen": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HoodIsOpen": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftIsChildLockActive": {
+    "start": 6,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftIsLocked": {
+    "start": 7,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftIsOpen": {
+    "start": 8,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RearIsLocked": {
+    "start": 3,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RearIsOpen": {
+    "start": 4,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightIsChildLockActive": {
+    "start": 9,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightIsLocked": {
+    "start": 10,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightIsOpen": {
+    "start": 11,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Row2LeftIsChildLockActive": {
+    "start": 12,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Row2LeftIsLocked": {
+    "start": 13,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Row2LeftIsOpen": {
+    "start": 14,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Row2RightIsChildLockActive": {
+    "start": 15,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Row2RightIsLocked": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "Row2RightIsOpen": {
+    "start": 17,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "ENVIRONMENT": {
+  "frame_id": 428,
+  "length": 8,
+  "signals": {
+   "ExteriorAirTemperature": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ExteriorBarometricPressure": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ExteriorHumidity": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ExteriorLightIntensity": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "ENVIRONMENT_1": {
+  "frame_id": 429,
+  "length": 2,
+  "signals": {
+   "ExteriorRainIntensity": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "EV_CHARGING": {
+  "frame_id": 430,
+  "length": 8,
+  "signals": {
+   "ElectricMotorSpeed": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ElectricMotorTemperature": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ElectricMotorTorque": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RegenerativeBrakingLevel": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "EV_CHARGING_1": {
+  "frame_id": 431,
+  "length": 8,
+  "signals": {
+   "ChargingChargeLimit": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ChargingChargeRate": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ChargingChargeType": {
+    "start": 32,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ChargingIsCharging": {
+    "start": 48,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ChargingScheduledTime": {
+    "start": 49,
+    "length": 8,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ChargingStartStop": {
+    "start": 57,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "EV_CHARGING_2": {
+  "frame_id": 432,
+  "length": 8,
+  "signals": {
+   "ChargingTimeToComplete": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TractionBatteryCurrent": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TractionBatteryEnergyConsumed": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TractionBatteryRange": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "EV_CHARGING_3": {
+  "frame_id": 433,
+  "length": 8,
+  "signals": {
+   "StateOfChargeCurrent": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TemperatureAverage": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TemperatureMax": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TractionBatteryStateOfHealth": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "EV_CHARGING_4": {
+  "frame_id": 434,
+  "length": 2,
+  "signals": {
+   "TractionBatteryVoltage": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "EV_SPECIFIC": {
+  "frame_id": 435,
+  "length": 8,
+  "signals": {
+   "AlternatorVoltage": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "BatteryHVVoltage": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "BatteryRegenPower": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "BatteryStateOfCharge": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "EV_SPECIFIC_1": {
+  "frame_id": 436,
+  "length": 1,
+  "signals": {
+   "TypeIsEV": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "GEOFENCE": {
+  "frame_id": 437,
+  "length": 7,
+  "signals": {
+   "CenterLatitude": {
+    "start": 18,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "CenterLongitude": {
+    "start": 34,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "CurfewEndTime": {
+    "start": 0,
+    "length": 8,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CurfewIsActive": {
+    "start": 8,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CurfewIsViolated": {
+    "start": 9,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CurfewStartTime": {
+    "start": 10,
+    "length": 8,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "GeofenceIsActive": {
+    "start": 50,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "GeofenceIsViolated": {
+    "start": 51,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "GEOFENCE_1": {
+  "frame_id": 438,
+  "length": 7,
+  "signals": {
+   "FleetSpeedLimit": {
+    "start": 17,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "GeofenceRadius": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "ImmobilizerIsActive": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SpeedLimitIsViolated": {
+    "start": 33,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ValetModeIsActive": {
+    "start": 34,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ValetModeSpeedLimit": {
+    "start": 35,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "LIGHTING": {
+  "frame_id": 439,
+  "length": 5,
+  "signals": {
+   "AmbientLightColor": {
+    "start": 4,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FrontIsOn": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HazardIsSignaling": {
+    "start": 3,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HighIsOn": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LightsIsGloveBoxOn": {
+    "start": 20,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RearIsOn": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "MAINTENANCE": {
+  "frame_id": 440,
+  "length": 8,
+  "signals": {
+   "LeftTireTreadDepth": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RightTireTreadDepth": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RightTireTreadDepth2": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TireTreadDepth": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "MAINTENANCE_1": {
+  "frame_id": 441,
+  "length": 8,
+  "signals": {
+   "BrakeAirPressure": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "BrakeHydraulicPressure": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "EngineIdleHoursTotal": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TireTemperatureMax": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "MIRRORS": {
+  "frame_id": 442,
+  "length": 1,
+  "signals": {
+   "LeftIsFolded": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LeftIsHeatingOn": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "MirrorsAllFolded": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightIsFolded": {
+    "start": 3,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightIsHeatingOn": {
+    "start": 4,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "POWERTRAIN": {
+  "frame_id": 443,
+  "length": 8,
+  "signals": {
+   "CombustionEngineCatalystTemperature": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "CombustionEngineExhaustGasTemperature": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "CombustionEngineIntakeAirTemperature": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "CombustionEngineThrottlePosition": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "POWERTRAIN_1": {
+  "frame_id": 444,
+  "length": 7,
+  "signals": {
+   "CombustionEngineTurboBoostPressure": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "FuelSystemFuelType": {
+    "start": 16,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FuelSystemPressure": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RemoteStartIsActive": {
+    "start": 48,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "POWERTRAIN_2": {
+  "frame_id": 445,
+  "length": 4,
+  "signals": {
+   "TransmissionCurrentGear": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TransmissionDriveMode": {
+    "start": 16,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "SAFETY": {
+  "frame_id": 446,
+  "length": 8,
+  "signals": {
+   "ADASFollowingDistance": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "SafetyHarshAcceleration": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "SafetyHarshBraking": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "SafetyHarshTurn": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "SAFETY_1": {
+  "frame_id": 447,
+  "length": 3,
+  "signals": {
+   "AccelerationLateral": {
+    "start": 2,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "DriverPhoneUsage": {
+    "start": 19,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "DriverSeatbeltViolation": {
+    "start": 20,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SafetyAirbagWarning": {
+    "start": 18,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SafetySpeedViolation": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "StabilityControlActive": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "SECURITY": {
+  "frame_id": 448,
+  "length": 1,
+  "signals": {
+   "AlarmIsTriggered": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "AlarmPanicMode": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FleetFindMyVehicle": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "TPMS": {
+  "frame_id": 449,
+  "length": 8,
+  "signals": {
+   "RightTirePressure": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RightTireTemperature": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TirePressure": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "TireTemperature": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "TPMS_1": {
+  "frame_id": 450,
+  "length": 8,
+  "signals": {
+   "LeftTirePressure": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "LeftTireTemperature": {
+    "start": 16,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RightTirePressure2": {
+    "start": 32,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "RightTireTemperature2": {
+    "start": 48,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "VEHICLE_CONTROL": {
+  "frame_id": 451,
+  "length": 7,
+  "signals": {
+   "ADASSpeedLimit": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "BodyTrunkLocked": {
+    "start": 36,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACActive": {
+    "start": 37,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACCabinTemperature": {
+    "start": 38,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "HeadlightsMode": {
+    "start": 19,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HornActive": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "KeylessEntryProximity": {
+    "start": 17,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LightsHazardActive": {
+    "start": 18,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LightsTurnSignalActive": {
+    "start": 35,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "VEHICLE_CONTROL_1": {
+  "frame_id": 452,
+  "length": 5,
+  "signals": {
+   "DriverFastened": {
+    "start": 33,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "DriverHeatingLevel": {
+    "start": 17,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "HVACTargetTemperature": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "InfotainmentPhoneConnected": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "PowertrainRemoteStart": {
+    "start": 35,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WindowsAllClosed": {
+    "start": 34,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "WINDOWS": {
+  "frame_id": 453,
+  "length": 8,
+  "signals": {
+   "RightWindowPosition": {
+    "start": 48,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ShadePosition": {
+    "start": 16,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SunroofPosition": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WindowPosition": {
+    "start": 32,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "WINDOWS_1": {
+  "frame_id": 454,
+  "length": 4,
+  "signals": {
+   "LeftWindowPosition": {
+    "start": 0,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "RightWindowPosition2": {
+    "start": 16,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "WIPERS": {
+  "frame_id": 455,
+  "length": 5,
+  "signals": {
+   "RearWipingIsWiping": {
+    "start": 33,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WasherFluidLevel": {
+    "start": 0,
+    "length": 16,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "WipingIsWiping": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WipingMode": {
+    "start": 17,
+    "length": 16,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ },
+ "GPS_Position": {
+  "frame_id": 456,
+  "length": 8,
+  "signals": {
+   "Latitude": {
+    "start": 0,
+    "length": 32,
+    "scale": 1e-06,
+    "offset": 0.0,
+    "is_signed": true
+   },
+   "Longitude": {
+    "start": 32,
+    "length": 32,
+    "scale": 1e-06,
+    "offset": 0.0,
+    "is_signed": true
+   }
+  }
+ },
+ "DIAG_FAULT_STATUS": {
+  "frame_id": 457,
+  "length": 8,
+  "signals": {
+   "ABSFaultStatus": {
+    "start": 1,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "AirbagSystemFault": {
+    "start": 0,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "BrakeFluidLevel": {
+    "start": 54,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "BrakeSystemFault": {
+    "start": 7,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CamshaftSensorFault": {
+    "start": 18,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "CatalystEfficiency": {
+    "start": 44,
+    "length": 10,
+    "scale": 0.1,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ChargeSystemFault": {
+    "start": 14,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ECMDataValid": {
+    "start": 11,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "ECUInternalFault": {
+    "start": 12,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "EvapLeakDetected": {
+    "start": 9,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "FuelMixtureBank1": {
+    "start": 32,
+    "length": 12,
+    "scale": 0.01,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "LightingSystemFault": {
+    "start": 2,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "MILFaultStatus": {
+    "start": 4,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "MisfireCount": {
+    "start": 20,
+    "length": 12,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "PCMCommStatus": {
+    "start": 10,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "PCMFaultStatus": {
+    "start": 5,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "PowertrainMalfunctionStatus": {
+    "start": 13,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "SteeringSystemFault": {
+    "start": 3,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TractionControlFaultStatus": {
+    "start": 8,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TrailerBrakeDisconnected": {
+    "start": 19,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "TransmissionFaultStatus": {
+    "start": 6,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WaterInFuelStatus": {
+    "start": 17,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WheelSpeedSensorLFFault": {
+    "start": 15,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   },
+   "WheelSpeedSensorRFFault": {
+    "start": 16,
+    "length": 1,
+    "scale": 1.0,
+    "offset": 0.0,
+    "is_signed": false
+   }
+  }
+ }
+}

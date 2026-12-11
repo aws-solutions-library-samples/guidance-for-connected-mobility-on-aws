@@ -1,0 +1,69 @@
+# Duty cycle per fleet type: one table, byte-identical in two repos.
+#   ADP  platform-foundation/source/data-products/_shared/duty_cycle.yaml
+#   CMS  deployment/config/duty_cycle.yaml
+# Each repo pins this file's sha256 and compares it with the other copy when that copy is on
+# disk. Change both copies and both pins together (spec 2026-10-04-cms-adp-convergence-stage2,
+# task 4.1, risk R5: a drift makes miles step at the coverage boundary).
+#
+# Readers:
+#   ADP energy_usage/densify.py   driving days (weekdays / days_per_week) only
+#   ADP fleet_ops_history         generated trips and safety events before CMS coverage
+#   ADP fleet_cost_events         timezone, for the depot peak window of CMS sessions
+#   CMS backfill, top-up, planner trips and safety events inside coverage
+#   FI stage E demand model       rental on-rent days are calibrated to the rental driving-day
+#                                 share below (73% +/- 5); a test in each repo pins the share
+#
+# Keys are CMS demo-fleet slugs. "default" covers every other vehicle and carries only its
+# driving days and timezone (densify and the peak window read it; the trip generators refuse it).
+#
+# Fields:
+#   weekdays | days_per_week  driving days: fixed weekdays (Monday = 0) or a per-day draw
+#   trips_per_day             mean trips on a driving day
+#   miles_per_trip            mean miles per trip; trips_per_day x miles_per_trip is ~50 miles,
+#                             the managed fleets' mean generated energy_usage day (50.6-51.1 mi,
+#                             Athena 2026-10-09), so miles do not step at the coverage boundary
+#   operating_hours           local [start, end) hours of the duty window
+#   timezone                  IANA zone of operating_hours where no location zone is known
+#   avg_speed_mph             mean moving speed; a trip's duration is its miles / this
+#   safety_event_rate         probability that a trip carries a safety event (the live planner
+#                             passes it to the simulator as --safety-rate)
+
+demo-lastmile-delivery:
+  weekdays: [0, 1, 2, 3, 4, 5]
+  trips_per_day: 6
+  miles_per_trip: 8.5
+  operating_hours: [7, 19]
+  timezone: America/Chicago
+  avg_speed_mph: 18
+  safety_event_rate: 0.02
+
+demo-field-service:
+  weekdays: [0, 1, 2, 3, 4]
+  trips_per_day: 4
+  miles_per_trip: 12.5
+  operating_hours: [8, 17]
+  timezone: America/Chicago
+  avg_speed_mph: 28
+  safety_event_rate: 0.015
+
+demo-city-public:
+  weekdays: [0, 1, 2, 3, 4]
+  trips_per_day: 5
+  miles_per_trip: 10
+  operating_hours: [6, 18]
+  timezone: America/Los_Angeles
+  avg_speed_mph: 20
+  safety_event_rate: 0.02
+
+demo-rental-carshare:
+  days_per_week: 5
+  trips_per_day: 2
+  miles_per_trip: 25
+  operating_hours: [8, 22]
+  timezone: America/Chicago
+  avg_speed_mph: 30
+  safety_event_rate: 0.03
+
+default:
+  days_per_week: 5
+  timezone: America/Chicago

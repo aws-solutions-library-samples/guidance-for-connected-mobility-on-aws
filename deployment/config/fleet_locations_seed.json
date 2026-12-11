@@ -1,0 +1,989 @@
+{
+  "_comment": "Fleet locations seed data \u2014 spec 2026-10-06-fi-rebalancing-stage-e \u00a7 D2. Names are metro + type vocabulary only (no company names). Coordinates are near each metro centre; airports use real airport lat/lon.",
+  "rental_fleet": {
+    "fleetId": "demo-rental-carshare",
+    "metros": [
+      {
+        "metro": "Sacramento",
+        "district": "district-west",
+        "vehicle_share": 180,
+        "locations": [
+          {
+            "locationId": "loc-sac-airport",
+            "name": "Sacramento Airport",
+            "locationType": "airport",
+            "latitude": 38.6955,
+            "longitude": -121.5906,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sac-downtown",
+            "name": "Sacramento Downtown",
+            "locationType": "downtown",
+            "latitude": 38.5816,
+            "longitude": -121.4944,
+            "operatingHours": "06-23",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sac-hub1",
+            "name": "Sacramento Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 38.5697,
+            "longitude": -121.4789,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sac-hub2",
+            "name": "Sacramento Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 38.6008,
+            "longitude": -121.5127,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sac-hub3",
+            "name": "Sacramento Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 38.5508,
+            "longitude": -121.7036,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.14,
+          "hub2": 0.13,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Seattle",
+        "district": "district-west",
+        "vehicle_share": 230,
+        "locations": [
+          {
+            "locationId": "loc-sea-airport",
+            "name": "Seattle Airport",
+            "locationType": "airport",
+            "latitude": 47.4502,
+            "longitude": -122.3088,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sea-downtown",
+            "name": "Seattle Downtown",
+            "locationType": "downtown",
+            "latitude": 47.6062,
+            "longitude": -122.3321,
+            "operatingHours": "06-23",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sea-hub1",
+            "name": "Seattle Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 47.6205,
+            "longitude": -122.3493,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sea-hub2",
+            "name": "Seattle Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 47.5951,
+            "longitude": -122.3317,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-sea-hub3",
+            "name": "Seattle Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 47.6588,
+            "longitude": -122.3095,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.13,
+          "hub2": 0.14,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Portland",
+        "district": "district-west",
+        "vehicle_share": 230,
+        "locations": [
+          {
+            "locationId": "loc-pdx-airport",
+            "name": "Portland Airport",
+            "locationType": "airport",
+            "latitude": 45.5887,
+            "longitude": -122.5975,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-pdx-downtown",
+            "name": "Portland Downtown",
+            "locationType": "downtown",
+            "latitude": 45.5234,
+            "longitude": -122.6762,
+            "operatingHours": "06-23",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-pdx-hub1",
+            "name": "Portland Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 45.528,
+            "longitude": -122.6588,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-pdx-hub2",
+            "name": "Portland Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 45.543,
+            "longitude": -122.6501,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          },
+          {
+            "locationId": "loc-pdx-hub3",
+            "name": "Portland Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 45.5133,
+            "longitude": -122.6784,
+            "operatingHours": "00-24",
+            "timeZone": "America/Los_Angeles"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.13,
+          "hub2": 0.13,
+          "hub3": 0.14
+        }
+      },
+      {
+        "metro": "Phoenix",
+        "district": "district-west",
+        "vehicle_share": 270,
+        "locations": [
+          {
+            "locationId": "loc-phx-airport",
+            "name": "Phoenix Airport",
+            "locationType": "airport",
+            "latitude": 33.4373,
+            "longitude": -112.0078,
+            "operatingHours": "00-24",
+            "timeZone": "America/Phoenix"
+          },
+          {
+            "locationId": "loc-phx-downtown",
+            "name": "Phoenix Downtown",
+            "locationType": "downtown",
+            "latitude": 33.4484,
+            "longitude": -112.074,
+            "operatingHours": "06-23",
+            "timeZone": "America/Phoenix"
+          },
+          {
+            "locationId": "loc-phx-hub1",
+            "name": "Phoenix Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 33.4748,
+            "longitude": -112.059,
+            "operatingHours": "00-24",
+            "timeZone": "America/Phoenix"
+          },
+          {
+            "locationId": "loc-phx-hub2",
+            "name": "Phoenix Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 33.4152,
+            "longitude": -111.8315,
+            "operatingHours": "00-24",
+            "timeZone": "America/Phoenix"
+          },
+          {
+            "locationId": "loc-phx-hub3",
+            "name": "Phoenix Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 33.5092,
+            "longitude": -112.1264,
+            "operatingHours": "00-24",
+            "timeZone": "America/Phoenix"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.13,
+          "hub2": 0.14,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Austin",
+        "district": "district-central",
+        "vehicle_share": 270,
+        "locations": [
+          {
+            "locationId": "loc-aus-airport",
+            "name": "Austin Airport",
+            "locationType": "airport",
+            "latitude": 30.1975,
+            "longitude": -97.6664,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-aus-downtown",
+            "name": "Austin Downtown",
+            "locationType": "downtown",
+            "latitude": 30.2672,
+            "longitude": -97.7431,
+            "operatingHours": "06-23",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-aus-hub1",
+            "name": "Austin Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 30.2849,
+            "longitude": -97.7341,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-aus-hub2",
+            "name": "Austin Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 30.25,
+            "longitude": -97.75,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-aus-hub3",
+            "name": "Austin Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 30.22,
+            "longitude": -97.79,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.13,
+          "hub2": 0.14,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Denver",
+        "district": "district-central",
+        "vehicle_share": 270,
+        "locations": [
+          {
+            "locationId": "loc-den-airport",
+            "name": "Denver Airport",
+            "locationType": "airport",
+            "latitude": 39.8561,
+            "longitude": -104.6737,
+            "operatingHours": "00-24",
+            "timeZone": "America/Denver"
+          },
+          {
+            "locationId": "loc-den-downtown",
+            "name": "Denver Downtown",
+            "locationType": "downtown",
+            "latitude": 39.7392,
+            "longitude": -104.9903,
+            "operatingHours": "06-23",
+            "timeZone": "America/Denver"
+          },
+          {
+            "locationId": "loc-den-hub1",
+            "name": "Denver Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 39.747,
+            "longitude": -104.974,
+            "operatingHours": "00-24",
+            "timeZone": "America/Denver"
+          },
+          {
+            "locationId": "loc-den-hub2",
+            "name": "Denver Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 39.728,
+            "longitude": -105.02,
+            "operatingHours": "00-24",
+            "timeZone": "America/Denver"
+          },
+          {
+            "locationId": "loc-den-hub3",
+            "name": "Denver Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 39.76,
+            "longitude": -104.95,
+            "operatingHours": "00-24",
+            "timeZone": "America/Denver"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.14,
+          "hub2": 0.13,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Chicago",
+        "district": "district-central",
+        "vehicle_share": 380,
+        "locations": [
+          {
+            "locationId": "loc-chi-airport",
+            "name": "Chicago Airport",
+            "locationType": "airport",
+            "latitude": 41.9742,
+            "longitude": -87.9073,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-chi-downtown",
+            "name": "Chicago Downtown",
+            "locationType": "downtown",
+            "latitude": 41.8781,
+            "longitude": -87.6298,
+            "operatingHours": "06-23",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-chi-hub1",
+            "name": "Chicago Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 41.8944,
+            "longitude": -87.6396,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-chi-hub2",
+            "name": "Chicago Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 41.85,
+            "longitude": -87.65,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-chi-hub3",
+            "name": "Chicago Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 41.92,
+            "longitude": -87.7,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.13,
+          "hub2": 0.14,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Nashville",
+        "district": "district-central",
+        "vehicle_share": 180,
+        "locations": [
+          {
+            "locationId": "loc-bna-airport",
+            "name": "Nashville Airport",
+            "locationType": "airport",
+            "latitude": 36.1245,
+            "longitude": -86.6782,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-bna-downtown",
+            "name": "Nashville Downtown",
+            "locationType": "downtown",
+            "latitude": 36.1627,
+            "longitude": -86.7816,
+            "operatingHours": "06-23",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-bna-hub1",
+            "name": "Nashville Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 36.17,
+            "longitude": -86.75,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-bna-hub2",
+            "name": "Nashville Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 36.14,
+            "longitude": -86.8,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          },
+          {
+            "locationId": "loc-bna-hub3",
+            "name": "Nashville Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 36.19,
+            "longitude": -86.72,
+            "operatingHours": "00-24",
+            "timeZone": "America/Chicago"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.14,
+          "hub2": 0.13,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Atlanta",
+        "district": "district-east",
+        "vehicle_share": 270,
+        "locations": [
+          {
+            "locationId": "loc-atl-airport",
+            "name": "Atlanta Airport",
+            "locationType": "airport",
+            "latitude": 33.6407,
+            "longitude": -84.4277,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-atl-downtown",
+            "name": "Atlanta Downtown",
+            "locationType": "downtown",
+            "latitude": 33.749,
+            "longitude": -84.388,
+            "operatingHours": "06-23",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-atl-hub1",
+            "name": "Atlanta Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 33.76,
+            "longitude": -84.41,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-atl-hub2",
+            "name": "Atlanta Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 33.72,
+            "longitude": -84.36,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-atl-hub3",
+            "name": "Atlanta Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 33.78,
+            "longitude": -84.35,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.14,
+          "hub2": 0.13,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Charlotte",
+        "district": "district-east",
+        "vehicle_share": 180,
+        "locations": [
+          {
+            "locationId": "loc-clt-airport",
+            "name": "Charlotte Airport",
+            "locationType": "airport",
+            "latitude": 35.214,
+            "longitude": -80.9431,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-clt-downtown",
+            "name": "Charlotte Downtown",
+            "locationType": "downtown",
+            "latitude": 35.2271,
+            "longitude": -80.8431,
+            "operatingHours": "06-23",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-clt-hub1",
+            "name": "Charlotte Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 35.24,
+            "longitude": -80.86,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-clt-hub2",
+            "name": "Charlotte Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 35.21,
+            "longitude": -80.82,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-clt-hub3",
+            "name": "Charlotte Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 35.26,
+            "longitude": -80.89,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.14,
+          "hub2": 0.13,
+          "hub3": 0.13
+        }
+      },
+      {
+        "metro": "Boston",
+        "district": "district-east",
+        "vehicle_share": 270,
+        "locations": [
+          {
+            "locationId": "loc-bos-airport",
+            "name": "Boston Airport",
+            "locationType": "airport",
+            "latitude": 42.3656,
+            "longitude": -71.0096,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-bos-downtown",
+            "name": "Boston Downtown",
+            "locationType": "downtown",
+            "latitude": 42.3601,
+            "longitude": -71.0589,
+            "operatingHours": "06-23",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-bos-hub1",
+            "name": "Boston Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 42.375,
+            "longitude": -71.095,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-bos-hub2",
+            "name": "Boston Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 42.35,
+            "longitude": -71.07,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-bos-hub3",
+            "name": "Boston Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 42.34,
+            "longitude": -71.11,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.13,
+          "hub2": 0.13,
+          "hub3": 0.14
+        }
+      },
+      {
+        "metro": "Miami",
+        "district": "district-east",
+        "vehicle_share": 270,
+        "locations": [
+          {
+            "locationId": "loc-mia-airport",
+            "name": "Miami Airport",
+            "locationType": "airport",
+            "latitude": 25.7959,
+            "longitude": -80.287,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-mia-downtown",
+            "name": "Miami Downtown",
+            "locationType": "downtown",
+            "latitude": 25.7617,
+            "longitude": -80.1918,
+            "operatingHours": "06-23",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-mia-hub1",
+            "name": "Miami Car-Share Hub 1",
+            "locationType": "carshare_hub",
+            "latitude": 25.78,
+            "longitude": -80.21,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-mia-hub2",
+            "name": "Miami Car-Share Hub 2",
+            "locationType": "carshare_hub",
+            "latitude": 25.75,
+            "longitude": -80.23,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          },
+          {
+            "locationId": "loc-mia-hub3",
+            "name": "Miami Car-Share Hub 3",
+            "locationType": "carshare_hub",
+            "latitude": 25.72,
+            "longitude": -80.26,
+            "operatingHours": "00-24",
+            "timeZone": "America/New_York"
+          }
+        ],
+        "assignment_shares": {
+          "airport": 0.35,
+          "downtown": 0.25,
+          "hub1": 0.14,
+          "hub2": 0.13,
+          "hub3": 0.13
+        }
+      }
+    ]
+  },
+  "delivery_fleet": {
+    "fleetId": "demo-lastmile-delivery",
+    "depots": [
+      {
+        "locationId": "loc-del-sac",
+        "name": "Sacramento Depot",
+        "metro": "Sacramento",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 38.596,
+        "longitude": -121.51,
+        "operatingHours": "00-24",
+        "timeZone": "America/Los_Angeles",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-sea",
+        "name": "Seattle Depot",
+        "metro": "Seattle",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 47.625,
+        "longitude": -122.35,
+        "operatingHours": "00-24",
+        "timeZone": "America/Los_Angeles",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-phx",
+        "name": "Phoenix Depot",
+        "metro": "Phoenix",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 33.46,
+        "longitude": -112.09,
+        "operatingHours": "00-24",
+        "timeZone": "America/Phoenix",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-aus",
+        "name": "Austin Depot",
+        "metro": "Austin",
+        "district": "district-central",
+        "locationType": "depot",
+        "latitude": 30.24,
+        "longitude": -97.76,
+        "operatingHours": "00-24",
+        "timeZone": "America/Chicago",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-chi",
+        "name": "Chicago Depot",
+        "metro": "Chicago",
+        "district": "district-central",
+        "locationType": "depot",
+        "latitude": 41.87,
+        "longitude": -87.68,
+        "operatingHours": "00-24",
+        "timeZone": "America/Chicago",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-atl",
+        "name": "Atlanta Depot",
+        "metro": "Atlanta",
+        "district": "district-east",
+        "locationType": "depot",
+        "latitude": 33.73,
+        "longitude": -84.4,
+        "operatingHours": "00-24",
+        "timeZone": "America/New_York",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-bos",
+        "name": "Boston Depot",
+        "metro": "Boston",
+        "district": "district-east",
+        "locationType": "depot",
+        "latitude": 42.36,
+        "longitude": -71.07,
+        "operatingHours": "00-24",
+        "timeZone": "America/New_York",
+        "vehicle_count": 100
+      },
+      {
+        "locationId": "loc-del-mia",
+        "name": "Miami Depot",
+        "metro": "Miami",
+        "district": "district-east",
+        "locationType": "depot",
+        "latitude": 25.77,
+        "longitude": -80.22,
+        "operatingHours": "00-24",
+        "timeZone": "America/New_York",
+        "vehicle_count": 100
+      }
+    ]
+  },
+  "field_fleet": {
+    "fleetId": "demo-field-service",
+    "depots": [
+      {
+        "locationId": "loc-fld-sea",
+        "name": "Seattle Depot",
+        "metro": "Seattle",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 47.61,
+        "longitude": -122.34,
+        "operatingHours": "00-24",
+        "timeZone": "America/Los_Angeles",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-fld-phx",
+        "name": "Phoenix Depot",
+        "metro": "Phoenix",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 33.47,
+        "longitude": -112.08,
+        "operatingHours": "00-24",
+        "timeZone": "America/Phoenix",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-fld-aus",
+        "name": "Austin Depot",
+        "metro": "Austin",
+        "district": "district-central",
+        "locationType": "depot",
+        "latitude": 30.26,
+        "longitude": -97.74,
+        "operatingHours": "00-24",
+        "timeZone": "America/Chicago",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-fld-chi",
+        "name": "Chicago Depot",
+        "metro": "Chicago",
+        "district": "district-central",
+        "locationType": "depot",
+        "latitude": 41.89,
+        "longitude": -87.66,
+        "operatingHours": "00-24",
+        "timeZone": "America/Chicago",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-fld-atl",
+        "name": "Atlanta Depot",
+        "metro": "Atlanta",
+        "district": "district-east",
+        "locationType": "depot",
+        "latitude": 33.74,
+        "longitude": -84.39,
+        "operatingHours": "00-24",
+        "timeZone": "America/New_York",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-fld-bos",
+        "name": "Boston Depot",
+        "metro": "Boston",
+        "district": "district-east",
+        "locationType": "depot",
+        "latitude": 42.37,
+        "longitude": -71.06,
+        "operatingHours": "00-24",
+        "timeZone": "America/New_York",
+        "vehicle_count": 50
+      }
+    ]
+  },
+  "city_fleet": {
+    "fleetId": "demo-city-public",
+    "yards": [
+      {
+        "locationId": "loc-city-pdx-north",
+        "name": "Portland Yard North",
+        "metro": "Portland",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 45.55,
+        "longitude": -122.69,
+        "operatingHours": "06-22",
+        "timeZone": "America/Los_Angeles",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-city-pdx-central",
+        "name": "Portland Yard Central",
+        "metro": "Portland",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 45.523,
+        "longitude": -122.676,
+        "operatingHours": "06-22",
+        "timeZone": "America/Los_Angeles",
+        "vehicle_count": 50
+      },
+      {
+        "locationId": "loc-city-pdx-south",
+        "name": "Portland Yard South",
+        "metro": "Portland",
+        "district": "district-west",
+        "locationType": "depot",
+        "latitude": 45.49,
+        "longitude": -122.66,
+        "operatingHours": "06-22",
+        "timeZone": "America/Los_Angeles",
+        "vehicle_count": 50
+      }
+    ]
+  },
+  "city_coords": {
+    "San Francisco": {
+      "lat": 37.7749,
+      "lon": -122.4194
+    },
+    "Sacramento": {
+      "lat": 38.5816,
+      "lon": -121.4944
+    },
+    "Seattle": {
+      "lat": 47.6062,
+      "lon": -122.3321
+    },
+    "Portland": {
+      "lat": 45.5234,
+      "lon": -122.6762
+    },
+    "Phoenix": {
+      "lat": 33.4484,
+      "lon": -112.074
+    },
+    "Austin": {
+      "lat": 30.2672,
+      "lon": -97.7431
+    },
+    "Denver": {
+      "lat": 39.7392,
+      "lon": -104.9903
+    },
+    "Chicago": {
+      "lat": 41.8781,
+      "lon": -87.6298
+    },
+    "Nashville": {
+      "lat": 36.1627,
+      "lon": -86.7816
+    },
+    "Atlanta": {
+      "lat": 33.749,
+      "lon": -84.388
+    },
+    "Charlotte": {
+      "lat": 35.2271,
+      "lon": -80.8431
+    },
+    "Boston": {
+      "lat": 42.3601,
+      "lon": -71.0589
+    },
+    "Miami": {
+      "lat": 25.7617,
+      "lon": -80.1918
+    }
+  }
+}

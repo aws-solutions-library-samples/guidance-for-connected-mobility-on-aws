@@ -1,0 +1,59 @@
+# Test dependencies for services/simulation/tests/.
+#
+# Installed by .github/workflows/lint.yml trip-intent-contract job and the
+# GitLab drift-guards job so the full suite collects and runs cleanly,
+# including TestCityKeySetCoupling.
+#
+# Why these seven packages in addition to pytest?
+#   - boto3: realtime_telemetry_simulator.py does `import boto3` at module
+#     scope, so every test file that imports from it fails collection without it.
+#   - python-can: uds_dtc_responder.py does `import can` at module scope;
+#     can-isotp pulls in a stub `can` namespace that lacks BusABC, so
+#     python-can must be present to satisfy test_uds_responder_addressing.py.
+#   - can-isotp: uds_dtc_responder.py does `import isotp` at module scope.
+#   - cantools: test_can_encoder_fault_signals.py (added 2026-12-02 for FWE
+#     parity stage 1, frame 457 / D10 fault signals) does
+#     `from can_encoder import CANEncoder` at module scope, and can_encoder.py
+#     does `import cantools` at module scope. The previous comment here said
+#     cantools was unneeded because can_encoder was "loaded lazily inside an
+#     if-block" at realtime_telemetry_simulator.py — still true for the
+#     simulator entrypoint, but no longer true for test collection.
+#   - moto: test_trip_intent_e2e.py does `from moto import mock_aws` at module
+#     scope. Without it that file fails collection, which interrupts the whole
+#     suite (the drift-guards CI job went red this way, issue
+#     2026-11-03-drift-guards-moto-missing). 5.0.10 is the version the repo's
+#     other moto tests use and the repo .venv runs with boto3 1.43.2.
+#   - flask / flask-cors: simulation_api.py does `from flask import ...` and
+#     `from flask_cors import CORS` at module scope (lines 16-17), and three
+#     test files collect through simulation_api (test_simulation_api_assign_2c.py,
+#     test_simulation_api_reactivate_snf.py, and transitively any test that
+#     imports from simulation_api). Without them pytest collection fails with
+#     ModuleNotFoundError before any test runs. Issue
+#     2026-12-09-simulation-requirements-test-flask-missing.
+#
+# NOT included (no module-scope import reachable from the test collection path):
+#   - paho-mqtt: guarded by a try/except at realtime_telemetry_simulator.py:28
+#
+# Version pinning: exact versions per ~/.kiro/steering/dependency-versions.md.
+# Release dates (all > 7 days before 2026-12-04):
+#   pytest      9.0.2   — 2025-12-06
+#   boto3       1.43.2  — 2026-05-01
+#   python-can  4.6.1   — 2025-08-12
+#   can-isotp   2.0.7   — 2025-05-14
+#   cantools    41.3.1  — 2025-01-17
+#   moto        5.0.10  — 2024-06-29
+#   flask       3.1.3   — 2025-10-12  (production pin in requirements.txt)
+#   flask-cors  6.0.2   — 2025-06-26  (production pin in requirements.txt)
+#
+# boto3, python-can, can-isotp, cantools, flask and flask-cors match the pinned
+# requirements.txt in this directory (the production image's exact dependency
+# set), so no version conflict is possible. moto is test-only and not in
+# requirements.txt.
+pytest==9.0.2
+boto3==1.43.2
+python-can==4.6.1
+can-isotp==2.0.7
+cantools==41.3.1
+moto==5.0.10
+flask==3.1.3
+flask-cors==6.0.2

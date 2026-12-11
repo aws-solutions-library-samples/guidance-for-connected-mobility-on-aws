@@ -1,0 +1,88 @@
+From: CMS simulation (AWS Guidance for Connected Mobility on AWS)
+Subject: [PATCH] Store and forward without IoT Jobs: drop the Jobs receivers and handler
+
+With FWE_FEATURE_STORE_AND_FORWARD and persistency on, IoTFleetWiseEngine always
+creates eight receivers on IoT Jobs topics and constructs IoTJobsDataRequestHandler,
+which asks for pending jobs once the connection is up. Seven topics follow
+jobsTopicPrefix; the eighth, $aws/events/job/+/cancellation_in_progress, is fixed.
+
+CMS uploads stored data only when an upload condition evaluated on the car is true
+(CollectionInspectionEngine calls StreamForwarder::beginForward/cancelForward), and
+keeps the edge independent of AWS IoT Jobs. Its device policy grants none of the
+eight topics, so upstream would log a rejected subscription for each on every retry
+of the subscription thread, forever.
+
+This patch deletes the two blocks: the receivers and the handler. StreamManager and
+StreamForwarder are untouched, so partitions, storage options and upload conditions
+work as before; only on-demand upload through IoT Jobs is gone.
+IoTJobsDataRequestHandler.cpp still compiles (the engine header holds a unique_ptr
+to it) but nothing constructs it.
+
+Spec: .kiro/specs/2026-12-02-fwe-agent-feature-flags/ (D3).
+---
+diff --git a/src/IoTFleetWiseEngine.cpp b/src/IoTFleetWiseEngine.cpp
+index 46ba51c..cd86b04 100644
+--- a/src/IoTFleetWiseEngine.cpp
++++ b/src/IoTFleetWiseEngine.cpp
+@@ -524,27 +524,8 @@ IoTFleetWiseEngine::connect( const Json::Value &jsonConfig, const boost::filesys
+ 
+         mReceiverCollectionSchemeList = mConnectivityModule->createReceiver( mTopicConfig->collectionSchemesTopic );
+         mReceiverDecoderManifest = mConnectivityModule->createReceiver( mTopicConfig->decoderManifestTopic );
+-#ifdef FWE_FEATURE_STORE_AND_FORWARD
+-        if ( mStoreAndForwardEnabled )
+-        {
+-            // Receivers to receive Store and Forward Data Upload Requests
+-            mReceiverIotJob = mConnectivityModule->createReceiver( mTopicConfig->jobNotificationTopic );
+-            mReceiverJobDocumentAccepted =
+-                mConnectivityModule->createReceiver( mTopicConfig->getJobExecutionAcceptedTopic );
+-            mReceiverJobDocumentRejected =
+-                mConnectivityModule->createReceiver( mTopicConfig->getJobExecutionRejectedTopic );
+-            mReceiverPendingJobsAccepted =
+-                mConnectivityModule->createReceiver( mTopicConfig->getPendingJobExecutionsAcceptedTopic );
+-            mReceiverPendingJobsRejected =
+-                mConnectivityModule->createReceiver( mTopicConfig->getPendingJobExecutionsRejectedTopic );
+-            mReceiverUpdateIotJobStatusAccepted =
+-                mConnectivityModule->createReceiver( mTopicConfig->updateJobExecutionAcceptedTopic );
+-            mReceiverUpdateIotJobStatusRejected =
+-                mConnectivityModule->createReceiver( mTopicConfig->updateJobExecutionRejectedTopic );
+-            mReceiverCanceledIoTJobs =
+-                mConnectivityModule->createReceiver( mTopicConfig->jobCancellationInProgressTopic );
+-        }
+-#endif
++        // CMS patch 5: no IoT Jobs receivers. Store and forward uploads only when an upload
++        // condition on the car is true; on-demand upload through IoT Jobs is left out.
+ 
+         mMqttSender = mConnectivityModule->createSender();
+ 
+@@ -774,30 +755,7 @@ IoTFleetWiseEngine::connect( const Json::Value &jsonConfig, const boost::filesys
+                                                               mCollectionInspectionWorkerThread.get() ) );
+         /*************************Inspection Engine bootstrap end***********************************/
+ 
+-        /*************************Store and Forward IoT Jobs bootstrap begin************************/
+-#ifdef FWE_FEATURE_STORE_AND_FORWARD
+-        if ( mStoreAndForwardEnabled )
+-        {
+-            mIoTJobsDataRequestHandler =
+-                std::make_unique<IoTJobsDataRequestHandler>( *mMqttSender,
+-                                                             *mReceiverIotJob,
+-                                                             *mReceiverJobDocumentAccepted,
+-                                                             *mReceiverJobDocumentRejected,
+-                                                             *mReceiverPendingJobsAccepted,
+-                                                             *mReceiverPendingJobsRejected,
+-                                                             *mReceiverUpdateIotJobStatusAccepted,
+-                                                             *mReceiverUpdateIotJobStatusRejected,
+-                                                             *mReceiverCanceledIoTJobs,
+-                                                             *mStreamManager,
+-                                                             *mStreamForwarder,
+-                                                             clientId );
+-
+-            mConnectivityModule->subscribeToConnectionEstablished(
+-                // coverity[autosar_cpp14_a18_9_1_violation] std::bind is easier to maintain than extra lambda
+-                std::bind( &IoTJobsDataRequestHandler::onConnectionEstablished, mIoTJobsDataRequestHandler.get() ) );
+-        }
+-#endif
+-        /*************************Store and Forward IoT Jobs bootstrap end**************************/
++        // CMS patch 5: no IoTJobsDataRequestHandler (on-demand upload through IoT Jobs).
+ 
+         /*************************DataSender bootstrap begin*********************************/
+ #ifdef FWE_FEATURE_VISION_SYSTEM_DATA

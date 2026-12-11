@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.cms</groupId>
+    <artifactId>cms-telemetry-processor</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>CMS Telemetry Processor</name>
+    <description>Universal Flink processor for CMS telemetry data processing with MSK integration</description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <flink.version>1.18.1</flink.version>
+        <kafka.version>3.8.0</kafka.version>
+        <msk.iam.version>2.3.3</msk.iam.version>
+        <!-- One SDK BOM version: all software.amazon.awssdk:* deps use this.
+             spec 2026-12-01-fwe-every-sample-stored F7.1b W5.
+             Note: dependency:tree shows 8 modules (http-auth*, identity-spi, checksums*,
+             endpoints-spi, retries-spi) resolve to 2.32.26 via msk-iam-auth's transitive
+             deps; the shaded JAR uses the 2.32.26 classes (they win in the shade).
+             Runtime is unaffected: all SDK classes in the JAR are byte-identical to the
+             pre-T4.1 JAR. The lake-writer SDK alignment is tracked in decisions.md W4/T7.1. -->
+        <aws.sdk.version>2.20.26</aws.sdk.version>
+        <protobuf.version>3.25.1</protobuf.version>
+    </properties>
+
+    <dependencyManagement>
+        <!-- One AWS SDK BOM so every software.amazon.awssdk:* dep in this module
+             resolves to the same version without repeating it on each dep entry.
+             spec 2026-12-01-fwe-every-sample-stored F7.1b W5. -->
+        <dependencies>
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>${aws.sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Flink Core Dependencies (provided by runtime) -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-streaming-java</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-clients</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Test only: the Managed Flink runtime provides flink-connector-base, which KafkaSource needs to build a
+             JobGraph in CampaignSyncJobGraphTest (the shaded JAR doesn't carry it). Same version as the runtime. -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-connector-base</artifactId>
+            <version>${flink.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Flink Kafka Connector -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-connector-kafka</artifactId>
+            <version>3.2.0-1.18</version>
+        </dependency>
+
+        <!-- MSK IAM Authentication -->
+        <dependency>
+            <groupId>software.amazon.msk</groupId>
+            <artifactId>aws-msk-iam-auth</artifactId>
+            <version>${msk.iam.version}</version>
+        </dependency>
+
+        <!-- Kinesis Analytics Runtime -->
+        <dependency>
+            <groupId>com.amazonaws</groupId>
+            <artifactId>aws-kinesisanalytics-runtime</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+
+        <!-- AWS SDK for DynamoDB — version managed by the BOM.
+             Declared directly so this module can wire DdbSignalNameResolver and
+             DdbVehicleIdResolver (spec F7.1b W5). -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>dynamodb</artifactId>
+        </dependency>
+
+        <!-- AWS SDK for CloudWatch -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>cloudwatch</artifactId>
+        </dependency>
+
+        <!-- AWS SDK for CloudWatch Logs (direct log shipping from TaskManagers) -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>cloudwatchlogs</artifactId>
+        </dependency>
+
+        <!-- AWS SDK for S3 -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+        </dependency>
+
+        <!-- AWS SDK Protocol Core (required for CloudWatch) -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>protocol-core</artifactId>
+        </dependency>
+
+        <!-- AWS SDK Query Protocol (required for CloudWatch) -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>aws-query-protocol</artifactId>
+        </dependency>
+
+        <!-- Logging (provided by runtime) -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.36</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j-impl</artifactId>
+            <version>2.17.2</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <!-- Jackson for JSON processing -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.15.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.15.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.15.2</version>
+        </dependency>
+        
+        <!-- Redis/Jedis for ElastiCache -->
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+            <version>5.1.0</version>
+        </dependency>
+
+        <!-- Snappy compression (for FleetWise protobuf decoding) -->
+        <dependency>
+            <groupId>org.xerial.snappy</groupId>
+            <artifactId>snappy-java</artifactId>
+            <version>1.1.10.5</version>
+        </dependency>
+
+        <!-- FWE Upload Decoder: provides all five FWE proto classes (VehicleData,
+             CollectionSchemes, CommonTypes, DecoderManifest, Checkin) and the
+             decode utilities.  spec 2026-12-01-fwe-every-sample-stored T5.1:
+             protos generated once in fwe-decode, not twice. -->
+        <dependency>
+            <groupId>com.cms</groupId>
+            <artifactId>fwe-decode</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- Reactive Streams (required by AWS S3 SDK v2) -->
+        <dependency>
+            <groupId>org.reactivestreams</groupId>
+            <artifactId>reactive-streams</artifactId>
+            <version>1.0.4</version>
+        </dependency>
+
+        <!-- Protobuf for FWE checkin/vehicle data decoding -->
+        <dependency>
+            <groupId>com.google.protobuf</groupId>
+            <artifactId>protobuf-java</artifactId>
+            <version>${protobuf.version}</version>
+        </dependency>
+        
+        <!-- Apache Commons Pool (required by Jedis) -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-pool2</artifactId>
+            <version>2.11.1</version>
+        </dependency>
+        
+        <!-- Flink Table API -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-table-api-java-bridge</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- IoT Data Plane for CampaignSyncProcessor MQTT publish -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>iotdataplane</artifactId>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Keyed operator test harness for the critical events engine (KeyedOneInputStreamOperatorTestHarness in
+             flink-streaming-java's test jar; it needs MockEnvironment from flink-runtime's test jar). Coordinates and
+             release dates: docs/tech.md § Critical events engine (d). Spec 2026-12-08-critical-events-engine T1.3. -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-streaming-java</artifactId>
+            <version>${flink.version}</version>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-runtime</artifactId>
+            <version>${flink.version}</version>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        <!-- OneShotLatch and other core test utilities the harness loads (org.apache.flink.core.testutils).
+             JUnit 5, the vintage engine and AssertJ are excluded so surefire keeps its JUnit 4 provider for the
+             whole module (with them on the classpath surefire switches every test to the JUnit Platform). -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-test-utils-junit</artifactId>
+            <version>${flink.version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.junit.jupiter</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.junit.vintage</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.assertj</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- RocksDB state backend for integration tests (CriticalEventEngineRocksDbTest).
+             flink-statebackend-rocksdb-1.18.1.jar is in ~/.m2 (offline build, test scope). -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-statebackend-rocksdb</artifactId>
+            <version>1.18.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <!-- os-maven-plugin no longer needed here: proto generation moved to fwe-decode.
+             spec 2026-12-01-fwe-every-sample-stored T5.1
+             However the protoc plugin is kept below for Flink-only protos (e.g.
+             state_templates.proto for the LKS window), with fwe-decode's proto dir
+             on the import path so they can import vehicle_data.proto.
+             spec 2026-12-01-fwe-every-sample-stored F7.1b W4. -->
+
+        <!-- Test resources: include the fixture directory from fwe-decode so
+             FWTelemetryProcessorParityTest can load it without a symlink.
+             The symlink modules/flink/src/test/resources/fwe-uploads/ is removed (F7.1b C2). -->
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+            </testResource>
+            <testResource>
+                <!-- fwe-decode fixture directory: provides fwe-uploads/staging-*.jsonl.
+                     spec 2026-12-01-fwe-every-sample-stored F7.1b C2. -->
+                <directory>../fwe-decode/src/test/resources/fwe-uploads</directory>
+                <targetPath>fwe-uploads</targetPath>
+            </testResource>
+        </testResources>
+
+        <extensions>
+            <!-- Required by protobuf-maven-plugin to detect os.detected.classifier. -->
+            <extension>
+                <groupId>kr.motd.maven</groupId>
+                <artifactId>os-maven-plugin</artifactId>
+                <version>1.7.1</version>
+            </extension>
+        </extensions>
+
+        <plugins>
+            <!-- Unit tests never call CloudWatch Logs (CloudWatchLogger.DISABLED_PROPERTY). Version is the one
+                 Maven already resolved for this module. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <!-- Critical events (T3.1): Flink's Kryo/chill registrar reflects into java.util.Arrays$ArrayList;
+                         Java 17 test JVMs need this open (Flink 1.18's Java 17 notes). Managed Flink runs Java 11. -->
+                    <argLine>--add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                    <systemPropertyVariables>
+                        <cms.cloudwatch.logger.disabled>true</cms.cloudwatch.logger.disabled>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <!-- FWE parity 2b review g8c W3: BuiltJarIT checks the shaded JAR the deploy ships (the fwe-decode classes and
+                 protos, the LKS proto, the Lua script, Main-Class). It runs in `verify`, after `package`; every other
+                 test runs on the reactor classpath and can't see a missing shade include. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.2.5</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <!-- Protoc plugin for Flink-only protos (e.g. state_templates.proto).
+                 FWE protos are generated in fwe-decode and consumed via the fwe-decode jar.
+                 This module's proto/ directory must NOT contain the five FWE protos (they
+                 are git rm'd in F7.1b W4).  The fwe-decode proto dir is on the import path
+                 so Flink-only protos may import vehicle_data.proto etc.
+                 spec 2026-12-01-fwe-every-sample-stored F7.1b W4. -->
+            <plugin>
+                <groupId>org.xolstice.maven.plugins</groupId>
+                <artifactId>protobuf-maven-plugin</artifactId>
+                <version>0.6.1</version>
+                <configuration>
+                    <protocArtifact>com.google.protobuf:protoc:${protobuf.version}:exe:${os.detected.classifier}</protocArtifact>
+                    <protoSourceRoot>${project.basedir}/src/main/proto</protoSourceRoot>
+                    <!-- fwe-decode proto dir: Flink-only protos may import FWE types. -->
+                    <additionalProtoPathElements>
+                        <additionalProtoPathElement>${project.basedir}/../fwe-decode/src/main/proto</additionalProtoPathElement>
+                    </additionalProtoPathElements>
+                    <!-- clearOutputDirectory defaults to true: stale generated sources are removed
+                         before each compile, preventing stale FWE classes from appearing alongside
+                         fwe-decode's own copy when only LKS protos are present. S2 fix: removed
+                         the previous 'false' that caused stale generated FWE sources to accumulate. -->
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.4.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <artifactSet>
+                                <includes>
+                                    <include>org.apache.flink:flink-connector-kafka</include>
+                                    <include>software.amazon.msk:aws-msk-iam-auth</include>
+                                    <include>org.apache.kafka:*</include>
+                                    <include>com.amazonaws:aws-kinesisanalytics-runtime</include>
+                                    <include>software.amazon.awssdk:*</include>
+                                    <include>com.fasterxml.jackson.core:*</include>
+                                    <include>redis.clients:jedis</include>
+                                    <include>org.apache.commons:commons-pool2</include>
+                                    <include>org.xerial.snappy:snappy-java</include>
+                                    <include>org.reactivestreams:reactive-streams</include>
+                                    <include>com.google.protobuf:protobuf-java</include>
+                                    <!-- fwe-decode: proto classes and decoder utilities -->
+                                    <include>com.cms:fwe-decode</include>
+                                </includes>
+                            </artifactSet>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>com.cms.telemetry.UniversalProcessor</mainClass>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

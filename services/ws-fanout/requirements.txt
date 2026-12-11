@@ -1,0 +1,4 @@
+kafka-python-ng==2.2.3
+boto3==1.43.100
+aws-msk-iam-sasl-signer-python==1.0.2
+urllib3==2.8.0

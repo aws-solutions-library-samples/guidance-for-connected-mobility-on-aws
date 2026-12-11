@@ -1,0 +1,256 @@
+{
+ "_comment": "Live cms-staging-event-catalog safety rows read 2026-10-20 (DynamoDB JSON), before issue 2026-10-20-safety-rules-without-json-fields changed them.",
+ "rows": [
+  {
+   "threshold_value": {
+    "N": "1"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.phone_usage"
+   },
+   "description": {
+    "S": "Phone usage while driving"
+   },
+   "trigger_signal": {
+    "S": "PhoneUsage"
+   },
+   "severity": {
+    "N": "2"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "40"
+   },
+   "threshold_operator": {
+    "S": ">"
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.harsh_cornering"
+   },
+   "description": {
+    "S": "Harsh cornering detected"
+   },
+   "trigger_signal": {
+    "S": "HarshTurn"
+   },
+   "severity": {
+    "N": "1"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "0.5"
+   },
+   "threshold_operator": {
+    "S": ">"
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.lane_departure"
+   },
+   "description": {
+    "S": "Lane departure detected"
+   },
+   "trigger_signal": {
+    "S": "LateralG"
+   },
+   "severity": {
+    "N": "2"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "0.3"
+   },
+   "threshold_operator": {
+    "S": ">"
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.harsh_acceleration"
+   },
+   "description": {
+    "S": "Rapid acceleration detected"
+   },
+   "trigger_signal": {
+    "S": "HarshAcceleration"
+   },
+   "severity": {
+    "N": "1"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "1"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.aeb_activation"
+   },
+   "description": {
+    "S": "Automatic emergency braking activated"
+   },
+   "trigger_signal": {
+    "S": "AEBActivation"
+   },
+   "severity": {
+    "N": "3"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "1"
+   },
+   "duration_ms": {
+    "N": "0"
+   },
+   "severity_hint": {
+    "S": "P0"
+   },
+   "applicableModelsUpdatedAt": {
+    "S": "2026-05-20T16:42:27.776231+00:00"
+   },
+   "json_fields": {
+    "L": [
+     {
+      "S": "forward_collision_warning"
+     },
+     {
+      "S": "ForwardCollisionWarning"
+     }
+    ]
+   },
+   "condition_type": {
+    "S": "simple"
+   },
+   "edge_candidate": {
+    "BOOL": false
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "detection": {
+    "S": "cloud"
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.collision_detected"
+   },
+   "description": {
+    "S": "Collision detected \u2014 driver may be injured, stay in vehicle and call emergency services"
+   },
+   "trigger_signal": {
+    "S": "ForwardCollisionWarning"
+   },
+   "severity": {
+    "N": "4"
+   },
+   "applicableModels": {
+    "L": [
+     {
+      "S": "CMS-FLEET-MODEL"
+     },
+     {
+      "S": "BE6-V12-PROD"
+     },
+     {
+      "S": "BE07-V13-DEV"
+     }
+    ]
+   },
+   "dtc_code": {
+    "S": "U3000_CRASH"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "1"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.esc_activation"
+   },
+   "description": {
+    "S": "Electronic stability control activated"
+   },
+   "trigger_signal": {
+    "S": "ESCActivation"
+   },
+   "severity": {
+    "N": "2"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "0.3"
+   },
+   "threshold_operator": {
+    "S": ">"
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.harsh_braking"
+   },
+   "description": {
+    "S": "Harsh braking detected"
+   },
+   "trigger_signal": {
+    "S": "HarshBraking"
+   },
+   "severity": {
+    "N": "1"
+   }
+  },
+  {
+   "threshold_value": {
+    "N": "65"
+   },
+   "threshold_operator": {
+    "S": ">"
+   },
+   "category": {
+    "S": "safety"
+   },
+   "event_id": {
+    "S": "safety.speeding"
+   },
+   "description": {
+    "S": "Vehicle exceeding speed limit"
+   },
+   "trigger_signal": {
+    "S": "VehicleSpeed"
+   },
+   "severity": {
+    "N": "2"
+   }
+  }
+ ]
+}

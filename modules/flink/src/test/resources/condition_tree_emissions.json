@@ -1,0 +1,314 @@
+[
+  {
+    "src": "signal(40) > 0.3",
+    "mode": "match_all",
+    "expr": "signal(40) > 0.3",
+    "builderExpr": "signal(40) > 0.3"
+  },
+  {
+    "src": "signal(44) == 1",
+    "mode": "match_all",
+    "expr": "signal(44) == 1",
+    "builderExpr": "signal(44) == 1"
+  },
+  {
+    "src": "signal(4) >= 120",
+    "mode": "match_all",
+    "expr": "signal(4) >= 120",
+    "builderExpr": "signal(4) >= 120"
+  },
+  {
+    "src": "signal(4) <= 7",
+    "mode": "match_all",
+    "expr": "signal(4) <= 7",
+    "builderExpr": "signal(4) <= 7"
+  },
+  {
+    "src": "signal(4) != 0",
+    "mode": "match_all",
+    "expr": "signal(4) != 0",
+    "builderExpr": "signal(4) != 0"
+  },
+  {
+    "src": "signal(4) < 3",
+    "mode": "match_all",
+    "expr": "signal(4) < 3",
+    "builderExpr": "signal(4) < 3"
+  },
+  {
+    "src": "signal(5) < -20",
+    "mode": "match_all",
+    "expr": "signal(5) < -20",
+    "builderExpr": "signal(5) < -20"
+  },
+  {
+    "src": "signal(5) > -0.25",
+    "mode": "match_all",
+    "expr": "signal(5) > -0.25",
+    "builderExpr": "signal(5) > -0.25"
+  },
+  {
+    "src": "  signal( 40 )>=0.5  ",
+    "mode": "match_all",
+    "expr": "signal(40) >= 0.5",
+    "builderExpr": "signal(40) >= 0.5"
+  },
+  {
+    "src": "signal(40) > 0",
+    "mode": "match_all",
+    "expr": "signal(40) > 0",
+    "builderExpr": "signal(40) > 0"
+  },
+  {
+    "src": "signal(40) > 0.3 AND signal(44) == 1",
+    "mode": "match_all",
+    "expr": "signal(40) > 0.3 AND signal(44) == 1",
+    "builderExpr": "signal(40) > 0.3 AND signal(44) == 1"
+  },
+  {
+    "src": "signal(40) > 0.3 && signal(44) == 1",
+    "mode": "match_all",
+    "expr": "signal(40) > 0.3 AND signal(44) == 1",
+    "builderExpr": "signal(40) > 0.3 AND signal(44) == 1"
+  },
+  {
+    "src": "signal(40) > 0.3 OR signal(44) == 1",
+    "mode": "match_any",
+    "expr": "signal(40) > 0.3 OR signal(44) == 1",
+    "builderExpr": "signal(40) > 0.3 OR signal(44) == 1"
+  },
+  {
+    "src": "signal(40) > 0.3 || signal(44) == 1",
+    "mode": "match_any",
+    "expr": "signal(40) > 0.3 OR signal(44) == 1",
+    "builderExpr": "signal(40) > 0.3 OR signal(44) == 1"
+  },
+  {
+    "src": "NOT signal(40) > 0.3",
+    "mode": "unknown",
+    "expr": "NOT signal(40) > 0.3",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(40) + signal(44) > 3",
+    "mode": "unknown",
+    "expr": "signal(40) + signal(44) > 3",
+    "builderExpr": null
+  },
+  {
+    "src": "NOT(signal(40) > 1)",
+    "mode": "unknown",
+    "expr": "NOT signal(40) > 1",
+    "builderExpr": null
+  },
+  {
+    "src": "!signal(40) > 0",
+    "mode": "unknown",
+    "expr": "NOT signal(40) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "(signal(40) > 0.3) AND (signal(44) == 1)",
+    "mode": "match_all",
+    "expr": "signal(40) > 0.3 AND signal(44) == 1",
+    "builderExpr": "signal(40) > 0.3 AND signal(44) == 1"
+  },
+  {
+    "src": "signal(1) > 0 AND (signal(2) > 0 AND signal(3) > 0)",
+    "mode": "match_all",
+    "expr": "signal(1) > 0 AND signal(2) > 0 AND signal(3) > 0",
+    "builderExpr": "signal(1) > 0 AND signal(2) > 0 AND signal(3) > 0"
+  },
+  {
+    "src": "signal(40) - 0.5 > 0",
+    "mode": "unknown",
+    "expr": "signal(40) - 0.5 > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(40) * 2.0 > 0",
+    "mode": "unknown",
+    "expr": "signal(40) * 2 > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(40) / 2.0 > 0",
+    "mode": "unknown",
+    "expr": "signal(40) / 2 > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(1) + signal(2) * 3.0 > 0",
+    "mode": "unknown",
+    "expr": "signal(1) + signal(2) * 3 > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "last_window_avg(signal(1), 5000) > 10.0",
+    "mode": "match_all",
+    "expr": "last_window_avg(signal(1), 5000) > 10",
+    "builderExpr": "last_window_avg(signal(1), 5000) > 10"
+  },
+  {
+    "src": "prev_last_window_min(signal(40), 1000) < 5.0",
+    "mode": "match_all",
+    "expr": "prev_last_window_min(signal(40), 1000) < 5",
+    "builderExpr": "prev_last_window_min(signal(40), 1000) < 5"
+  },
+  {
+    "src": "last_window_avg(signal(1), 5000) - prev_last_window_avg(signal(1), 5000) < -20.0",
+    "mode": "unknown",
+    "expr": "last_window_avg(signal(1), 5000) - prev_last_window_avg(signal(1), 5000) < -20",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(1) > 0 AND signal(2) > 0 AND signal(3) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0 AND signal(1) > 1 AND signal(2) > 1 AND signal(3) > 1",
+    "mode": "match_all",
+    "expr": "signal(1) > 0 AND signal(2) > 0 AND signal(3) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0 AND signal(1) > 1 AND signal(2) > 1 AND signal(3) > 1",
+    "builderExpr": "signal(1) > 0 AND signal(2) > 0 AND signal(3) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0 AND signal(1) > 1 AND signal(2) > 1 AND signal(3) > 1"
+  },
+  {
+    "src": "signal(1) + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 > 1",
+    "mode": "unknown",
+    "expr": "signal(1) + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 > 1",
+    "builderExpr": null
+  },
+  {
+    "src": "abs(abs(abs(abs(abs(abs(abs(abs(signal(1))))))))) > 0",
+    "mode": "unknown",
+    "expr": "abs(abs(abs(abs(abs(abs(abs(abs(signal(1))))))))) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "abs(signal(1)) > 0",
+    "mode": "unknown",
+    "expr": "abs(signal(1)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "ceil(signal(1)) > 0",
+    "mode": "unknown",
+    "expr": "ceil(signal(1)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "floor(signal(1)) > 0",
+    "mode": "unknown",
+    "expr": "floor(signal(1)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "pow(signal(1), 2.0) > 0",
+    "mode": "unknown",
+    "expr": "pow(signal(1), 2) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "log(10.0, signal(1)) > 0",
+    "mode": "unknown",
+    "expr": "log(10, signal(1)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "min(signal(1), signal(2)) > 0",
+    "mode": "unknown",
+    "expr": "min(signal(1), signal(2)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "max(signal(1), signal(2), signal(3)) > 0",
+    "mode": "unknown",
+    "expr": "max(signal(1), signal(2), signal(3)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "custom_function('abs', signal(1)) > 0",
+    "mode": "unknown",
+    "expr": "abs(signal(1)) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "custom_function('MULTI_RISING_EDGE_TRIGGER', 'AEB', signal(2) == 1)",
+    "mode": "alarms",
+    "expr": "multi_rising_edge_trigger('AEB', signal(2) == 1)",
+    "builderExpr": "multi_rising_edge_trigger('AEB', signal(2) == 1)"
+  },
+  {
+    "src": "multi_rising_edge_trigger('AEB', signal(2) == 1)",
+    "mode": "alarms",
+    "expr": "multi_rising_edge_trigger('AEB', signal(2) == 1)",
+    "builderExpr": "multi_rising_edge_trigger('AEB', signal(2) == 1)"
+  },
+  {
+    "src": "multi_rising_edge_trigger('AEB', signal(2) == 1, 'BRAKE', signal(40) > 0.5)",
+    "mode": "alarms",
+    "expr": "multi_rising_edge_trigger('AEB', signal(2) == 1, 'BRAKE', signal(40) > 0.5)",
+    "builderExpr": "multi_rising_edge_trigger('AEB', signal(2) == 1, 'BRAKE', signal(40) > 0.5)"
+  },
+  {
+    "src": "signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(40) > 0",
+    "mode": "match_all",
+    "expr": "signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(40) > 0",
+    "builderExpr": "signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(40) > 0"
+  },
+  {
+    "src": "((((((((((((((((((((((((((((((((signal(1) > 0))))))))))))))))))))))))))))))))",
+    "mode": "match_all",
+    "expr": "signal(1) > 0",
+    "builderExpr": "signal(1) > 0"
+  },
+  {
+    "src": "signal(1) > 0 OR signal(2) > 0 AND signal(3) > 0",
+    "mode": "unknown",
+    "expr": "signal(1) > 0 OR signal(2) > 0 AND signal(3) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "(signal(1) > 0 OR signal(2) > 0) AND signal(3) > 0",
+    "mode": "unknown",
+    "expr": "(signal(1) > 0 OR signal(2) > 0) AND signal(3) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(1) - 2 - 3 > 0",
+    "mode": "unknown",
+    "expr": "signal(1) - 2 - 3 > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "last_window_max(signal(1), 100) > 0",
+    "mode": "match_all",
+    "expr": "last_window_max(signal(1), 100) > 0",
+    "builderExpr": "last_window_max(signal(1), 100) > 0"
+  },
+  {
+    "src": "last_window_min(signal(1), 3600000) > 0",
+    "mode": "match_all",
+    "expr": "last_window_min(signal(1), 3600000) > 0",
+    "builderExpr": "last_window_min(signal(1), 3600000) > 0"
+  },
+  {
+    "src": "signal(40)\u000b > 0",
+    "mode": "match_all",
+    "expr": "signal(40) > 0",
+    "builderExpr": "signal(40) > 0"
+  },
+  {
+    "src": "signal(3) > 0 AND (signal(2) > 0 AND NOT NOT NOT NOT NOT NOT signal(1) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0)",
+    "mode": "unknown",
+    "expr": "signal(3) > 0 AND signal(2) > 0 AND NOT NOT NOT NOT NOT NOT signal(1) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(3) > 0 OR (signal(2) > 0 OR NOT NOT NOT NOT NOT NOT signal(1) > 0 OR signal(4) > 0 OR signal(5) > 0 OR signal(40) > 0)",
+    "mode": "unknown",
+    "expr": "signal(3) > 0 OR signal(2) > 0 OR NOT NOT NOT NOT NOT NOT signal(1) > 0 OR signal(4) > 0 OR signal(5) > 0 OR signal(40) > 0",
+    "builderExpr": null
+  },
+  {
+    "src": "signal(3) > 0 AND signal(2) > 0 AND (NOT NOT NOT NOT NOT signal(1) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0)",
+    "mode": "unknown",
+    "expr": "signal(3) > 0 AND signal(2) > 0 AND NOT NOT NOT NOT NOT signal(1) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0",
+    "builderExpr": null
+  }
+]

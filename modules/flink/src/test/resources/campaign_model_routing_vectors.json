@@ -1,0 +1,624 @@
+{
+  "_about": "Shared contract for per-car campaign routing (spec 2026-12-01-fwe-per-model-manifests D5 rules 1-4). Read by CampaignSyncProcessorPerCarTest.java (planForCar, per car) and services/data_processing/tests/test_campaign_cross_model.py (coverageByModel and assign skips). Rule order per row and car, after stage 1's name check: (1) restrictToDecoderManifest set and != the car's manifest base -> RESTRICTED; (2) no pin, and decoderManifestId present and != baseline -> LEGACY_MANIFEST_ID (a pin supersedes a legacy value: decisions 2026-12-03 16:00Z); (3) validation against the car's manifest: condition signal undecodable -> CONDITION_SIGNAL_UNDECODABLE, else a fetch entry's signal undecodable -> FETCH_SIGNAL_UNDECODABLE, else no collected signal decodable -> NO_DECODABLE_SIGNALS (new), else collected signals the manifest lacks are a warning (undecodableSignals) and the row is sent; (4) sent rows name the car's manifest syncId. A row without decoderManifestId, or with the baseline value, is cross-model (stage 1's MANIFEST_MISMATCH rule is gone). 'code' is the bare code (Python skips use it); 'javaReason' is the exact Flink notSentReason for RESTRICTED and LEGACY_MANIFEST_ID, and 'javaReasonPrefix' is the prefix for validation refusals ('INVALID: <code> (' + message + ')'). 'row' carries the campaign-row fields; 'content' is merged into it (same shape as campaign_validation_vectors.json contents).",
+  "baseline": "cms-fleet-v3",
+  "manifests": {
+    "baseline": {
+      "baseName": "cms-fleet-v3",
+      "syncId": "cms-fleet-v3@d709385d19c5",
+      "signalIds": [
+        1,
+        2,
+        3,
+        40,
+        66,
+        219,
+        220,
+        251,
+        901
+      ]
+    },
+    "azimuth": {
+      "baseName": "meridian-azimuth-v1",
+      "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+      "signalIds": [
+        1,
+        2,
+        3,
+        40,
+        66,
+        219,
+        220,
+        251,
+        901
+      ]
+    },
+    "windrose": {
+      "baseName": "meridian-windrose-v1",
+      "syncId": "meridian-windrose-v1@9d2e55c0a1b7",
+      "signalIds": [
+        1,
+        2,
+        3,
+        40,
+        66,
+        219,
+        220,
+        901
+      ]
+    },
+    "nodtc": {
+      "baseName": "test-nodtc-v1",
+      "syncId": "test-nodtc-v1@4c4c4c4c4c4c",
+      "signalIds": [
+        1,
+        2,
+        3,
+        40,
+        66
+      ]
+    }
+  },
+  "vectors": [
+    {
+      "name": "legacy baseline value routes cross-model: AZIMUTH car gets its own syncId",
+      "car": "azimuth",
+      "row": {
+        "campaignName": "rt-legacy-base",
+        "decoderManifestId": "cms-fleet-v3"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66,
+          219,
+          220,
+          251
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+      }
+    },
+    {
+      "name": "legacy baseline value routes cross-model: WINDROSE car, 251 undecodable is a warning",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-legacy-base",
+        "decoderManifestId": "cms-fleet-v3"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66,
+          219,
+          220,
+          251
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [
+          251
+        ],
+        "schemeManifestSyncId": "meridian-windrose-v1@9d2e55c0a1b7"
+      }
+    },
+    {
+      "name": "no decoderManifestId routes cross-model (stage 1's MANIFEST_MISMATCH is gone)",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-no-legacy"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66,
+          219
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "meridian-windrose-v1@9d2e55c0a1b7"
+      }
+    },
+    {
+      "name": "baseline-fallback car on an unpinned row gets the baseline syncId",
+      "car": "baseline",
+      "row": {
+        "campaignName": "rt-no-legacy"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66,
+          219
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "cms-fleet-v3@d709385d19c5"
+      }
+    },
+    {
+      "name": "pin matches the car",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-pin-wr",
+        "restrictToDecoderManifest": "meridian-windrose-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "meridian-windrose-v1@9d2e55c0a1b7"
+      }
+    },
+    {
+      "name": "pin to another manifest: RESTRICTED",
+      "car": "azimuth",
+      "row": {
+        "campaignName": "rt-pin-wr",
+        "restrictToDecoderManifest": "meridian-windrose-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "RESTRICTED",
+        "javaReason": "RESTRICTED: restricted to meridian-windrose-v1; this car uses meridian-azimuth-v1"
+      }
+    },
+    {
+      "name": "pin to a Meridian manifest, car on the baseline fallback: RESTRICTED",
+      "car": "baseline",
+      "row": {
+        "campaignName": "rt-pin-az",
+        "restrictToDecoderManifest": "meridian-azimuth-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "RESTRICTED",
+        "javaReason": "RESTRICTED: restricted to meridian-azimuth-v1; this car uses cms-fleet-v3"
+      }
+    },
+    {
+      "name": "legacy baseline value plus a pin to another manifest: RESTRICTED (rule 1 first)",
+      "car": "azimuth",
+      "row": {
+        "campaignName": "rt-legacy-pin",
+        "decoderManifestId": "cms-fleet-v3",
+        "restrictToDecoderManifest": "meridian-windrose-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "RESTRICTED",
+        "javaReason": "RESTRICTED: restricted to meridian-windrose-v1; this car uses meridian-azimuth-v1"
+      }
+    },
+    {
+      "name": "legacy non-baseline value: LEGACY_MANIFEST_ID",
+      "car": "azimuth",
+      "row": {
+        "campaignName": "rt-legacy-v1",
+        "decoderManifestId": "cms-fleet-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "LEGACY_MANIFEST_ID",
+        "javaReason": "LEGACY_MANIFEST_ID: cms-fleet-v1; remove it, or set restrictToDecoderManifest"
+      }
+    },
+    {
+      "name": "legacy non-baseline value with a matching pin: the pin supersedes it, sent",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-legacy-v1-pin",
+        "decoderManifestId": "cms-fleet-v1",
+        "restrictToDecoderManifest": "meridian-windrose-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "meridian-windrose-v1@9d2e55c0a1b7"
+      }
+    },
+    {
+      "name": "condition on an engine signal: sent on AZIMUTH",
+      "car": "azimuth",
+      "row": {
+        "campaignName": "rt-cond-251"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "CONDITION_BASED",
+          "conditionExpression": "signal(251) > 10",
+          "minimumIntervalMs": 1000
+        },
+        "signalsToCollect": [
+          66,
+          251
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+      }
+    },
+    {
+      "name": "condition on an engine signal: CONDITION_SIGNAL_UNDECODABLE on WINDROSE",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-cond-251"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "CONDITION_BASED",
+          "conditionExpression": "signal(251) > 10",
+          "minimumIntervalMs": 1000
+        },
+        "signalsToCollect": [
+          66,
+          251
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "CONDITION_SIGNAL_UNDECODABLE",
+        "javaReasonPrefix": "INVALID: CONDITION_SIGNAL_UNDECODABLE ("
+      }
+    },
+    {
+      "name": "fetch entry on a signal the car's manifest lacks: FETCH_SIGNAL_UNDECODABLE",
+      "car": "nodtc",
+      "row": {
+        "campaignName": "rt-fetch-901"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 30000
+        },
+        "signalsToCollect": [
+          66,
+          901
+        ],
+        "signalsToFetch": [
+          {
+            "signalId": 901,
+            "functionName": "DTC_QUERY",
+            "params": [
+              1,
+              2,
+              -1
+            ],
+            "executionFrequencyMs": 30000,
+            "maxExecutionCount": 0
+          }
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "FETCH_SIGNAL_UNDECODABLE",
+        "javaReasonPrefix": "INVALID: FETCH_SIGNAL_UNDECODABLE ("
+      }
+    },
+    {
+      "name": "same fetch row: sent on WINDROSE (901 is in every Meridian manifest)",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-fetch-901"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 30000
+        },
+        "signalsToCollect": [
+          66,
+          901
+        ],
+        "signalsToFetch": [
+          {
+            "signalId": 901,
+            "functionName": "DTC_QUERY",
+            "params": [
+              1,
+              2,
+              -1
+            ],
+            "executionFrequencyMs": 30000,
+            "maxExecutionCount": 0
+          }
+        ]
+      },
+      "expect": {
+        "sent": true,
+        "code": null,
+        "undecodableSignals": [],
+        "schemeManifestSyncId": "meridian-windrose-v1@9d2e55c0a1b7"
+      }
+    },
+    {
+      "name": "no collected signal decodable: NO_DECODABLE_SIGNALS",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-engine-only"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          251
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "NO_DECODABLE_SIGNALS",
+        "javaReasonPrefix": "INVALID: NO_DECODABLE_SIGNALS ("
+      }
+    },
+    {
+      "name": "condition undecodable beats NO_DECODABLE_SIGNALS",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-engine-cond"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "CONDITION_BASED",
+          "conditionExpression": "signal(251) > 10",
+          "minimumIntervalMs": 1000
+        },
+        "signalsToCollect": [
+          251
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "CONDITION_SIGNAL_UNDECODABLE",
+        "javaReasonPrefix": "INVALID: CONDITION_SIGNAL_UNDECODABLE ("
+      }
+    },
+    {
+      "name": "RESTRICTED beats an undecodable condition",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-pin-az-cond",
+        "restrictToDecoderManifest": "meridian-azimuth-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "CONDITION_BASED",
+          "conditionExpression": "signal(251) > 10",
+          "minimumIntervalMs": 1000
+        },
+        "signalsToCollect": [
+          66,
+          251
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "RESTRICTED",
+        "javaReason": "RESTRICTED: restricted to meridian-azimuth-v1; this car uses meridian-windrose-v1"
+      }
+    },
+    {
+      "name": "legacy non-baseline value beats an undecodable condition (rule 2 before rule 3)",
+      "car": "windrose",
+      "row": {
+        "campaignName": "rt-legacy-v1-cond",
+        "decoderManifestId": "cms-fleet-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "CONDITION_BASED",
+          "conditionExpression": "signal(251) > 10",
+          "minimumIntervalMs": 1000
+        },
+        "signalsToCollect": [
+          66,
+          251
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "LEGACY_MANIFEST_ID",
+        "javaReason": "LEGACY_MANIFEST_ID: cms-fleet-v1; remove it, or set restrictToDecoderManifest"
+      }
+    },
+    {
+      "name": "pin pointing at another manifest beats a legacy non-baseline value (rule 1 before rule 2)",
+      "car": "azimuth",
+      "row": {
+        "campaignName": "rt-legacy-v1-pin-other",
+        "decoderManifestId": "cms-fleet-v1",
+        "restrictToDecoderManifest": "meridian-windrose-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          66
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "RESTRICTED",
+        "javaReason": "RESTRICTED: restricted to meridian-windrose-v1; this car uses meridian-azimuth-v1"
+      }
+    },
+    {
+      "name": "condition undecodable beats fetch undecodable",
+      "car": "nodtc",
+      "row": {
+        "campaignName": "rt-cond-fetch"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "CONDITION_BASED",
+          "conditionExpression": "signal(251) > 10",
+          "minimumIntervalMs": 1000
+        },
+        "signalsToCollect": [
+          66,
+          251,
+          901
+        ],
+        "signalsToFetch": [
+          {
+            "signalId": 901,
+            "functionName": "DTC_QUERY",
+            "params": [
+              1,
+              2,
+              -1
+            ],
+            "executionFrequencyMs": 30000,
+            "maxExecutionCount": 0
+          }
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "CONDITION_SIGNAL_UNDECODABLE",
+        "javaReasonPrefix": "INVALID: CONDITION_SIGNAL_UNDECODABLE ("
+      }
+    },
+    {
+      "name": "fetch undecodable beats NO_DECODABLE_SIGNALS",
+      "car": "nodtc",
+      "row": {
+        "campaignName": "rt-fetch-only"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 30000
+        },
+        "signalsToCollect": [
+          901
+        ],
+        "signalsToFetch": [
+          {
+            "signalId": 901,
+            "functionName": "DTC_QUERY",
+            "params": [
+              1,
+              2,
+              -1
+            ],
+            "executionFrequencyMs": 30000,
+            "maxExecutionCount": 0
+          }
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "FETCH_SIGNAL_UNDECODABLE",
+        "javaReasonPrefix": "INVALID: FETCH_SIGNAL_UNDECODABLE ("
+      }
+    },
+    {
+      "name": "legacy value with control char: reason uses lowercase unicode escape",
+      "car": "baseline",
+      "row": {
+        "campaignName": "rt-legacy-ctrl",
+        "decoderManifestId": "cms\u001ffleet-v1"
+      },
+      "content": {
+        "collectionScheme": {
+          "type": "TIME_BASED",
+          "periodMs": 10000
+        },
+        "signalsToCollect": [
+          1
+        ]
+      },
+      "expect": {
+        "sent": false,
+        "code": "LEGACY_MANIFEST_ID",
+        "javaReason": "LEGACY_MANIFEST_ID: cms\\u001ffleet-v1; remove it, or set restrictToDecoderManifest"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+From: CMS simulation (AWS Guidance for Connected Mobility on AWS)
+Subject: [PATCH] SOME/IP without Device Shadow: drop the Device Shadow over SOME/IP bootstrap
+
+With FWE_FEATURE_SOMEIP, IoTFleetWiseEngine constructs DeviceShadowOverSomeip and
+subscribes to deviceShadowTopicPrefix + "#" whenever staticConfig has a
+deviceShadowOverSomeip member. Upstream's static config has no such member, so the
+block does not run by default, but one config key would turn it on.
+
+CMS keeps the edge independent of AWS IoT Device Shadow. This patch deletes the
+bootstrap block, so the key is ignored and no shadow topic is ever subscribed.
+The SOME/IP data source, the SOME/IP command dispatcher and the generated
+DeviceShadowOverSomeip sources still compile; nothing constructs the shadow proxy,
+and the shutdown path already checks mDeviceShadowOverSomeip for null.
+
+Spec: .kiro/specs/2026-12-02-fwe-edge-interfaces/ (D8).
+---
+diff --git a/src/IoTFleetWiseEngine.cpp b/src/IoTFleetWiseEngine.cpp
+index acdd6d5..3bc9fd5 100644
+--- a/src/IoTFleetWiseEngine.cpp
++++ b/src/IoTFleetWiseEngine.cpp
+@@ -544,33 +544,9 @@ IoTFleetWiseEngine::connect( const Json::Value &jsonConfig, const boost::filesys
+             mConnectivityModule->createReceiver( mTopicConfig->lastKnownStateConfigTopic );
+ #endif
+ 
+-#ifdef FWE_FEATURE_SOMEIP
+-        if ( !config["staticConfig"].isMember( "deviceShadowOverSomeip" ) )
+-        {
+-            FWE_LOG_TRACE( "DeviceShadowOverSomeip is disabled as no deviceShadowOverSomeip member in staticConfig" );
+-        }
+-        else
+-        {
+-            std::shared_ptr<IReceiver> receiverDeviceShadow =
+-                mConnectivityModule->createReceiver( mTopicConfig->deviceShadowPrefix + "#" );
+-            mDeviceShadowOverSomeip = std::make_shared<DeviceShadowOverSomeip>( *mMqttSender );
+-            // coverity[autosar_cpp14_a18_9_1_violation] std::bind is easier to maintain than extra lambda
+-            receiverDeviceShadow->subscribeToDataReceived( std::bind(
+-                &DeviceShadowOverSomeip::onDataReceived, mDeviceShadowOverSomeip.get(), std::placeholders::_1 ) );
+-            mDeviceShadowOverSomeipInstanceName =
+-                config["staticConfig"]["deviceShadowOverSomeip"]["someipInstance"].asStringOptional().get_value_or(
+-                    "commonapi.DeviceShadowOverSomeipInterface" );
+-            if ( !CommonAPI::Runtime::get()->registerService(
+-                     "local",
+-                     mDeviceShadowOverSomeipInstanceName,
+-                     mDeviceShadowOverSomeip,
+-                     config["staticConfig"]["deviceShadowOverSomeip"]["someipApplicationName"].asStringRequired() ) )
+-            {
+-                FWE_LOG_ERROR( "Failed to register DeviceShadowOverSomeip service" );
+-                return false;
+-            }
+-        }
+-#endif
++        // CMS patch 7: no Device Shadow over SOME/IP. The edge must not depend on AWS IoT Device
++        // Shadow, so a staticConfig.deviceShadowOverSomeip key is ignored and no shadow topic is
++        // subscribed. SOME/IP collection and commands are unaffected.
+ 
+         boost::optional<RawData::BufferManagerConfig> rawDataBufferManagerConfig;
+         auto rawDataBufferJsonConfig = config["staticConfig"]["visionSystemDataCollection"]["rawDataBuffer"];

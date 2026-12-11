@@ -1,0 +1,48 @@
+{
+  "alreadyAssigned": [],
+  "assigned": [
+    "VIN-A"
+  ],
+  "campaignName": "cms-fleet-assign-2c-test",
+  "carManifests": [
+    {
+      "decoderManifest": "meridian-azimuth-v1",
+      "fallbackReason": null,
+      "modelManifestName": "MERIDIAN-AZIMUTH",
+      "undecodableSignals": [],
+      "vehicleId": "VIN-A"
+    }
+  ],
+  "coverageByModel": [
+    {
+      "carCount": 1,
+      "code": null,
+      "conditionDecodable": true,
+      "decoderManifest": "meridian-azimuth-v1",
+      "decoderManifestSyncId": "meridian-azimuth-v1@000000e1b7f4",
+      "fallbackReason": null,
+      "modelManifestName": "MERIDIAN-AZIMUTH",
+      "undecodableSignals": []
+    },
+    {
+      "carCount": 1,
+      "code": "RESTRICTED",
+      "conditionDecodable": true,
+      "decoderManifest": "cms-fleet-v3",
+      "decoderManifestSyncId": "cms-fleet-v3@00000086204a",
+      "fallbackReason": "meridian-windrose-v1 not published",
+      "modelManifestName": "MERIDIAN-WINDROSE",
+      "undecodableSignals": []
+    }
+  ],
+  "duplicateSignals": [],
+  "rejected": [],
+  "skipped": [
+    {
+      "code": "RESTRICTED",
+      "reason": "RESTRICTED: restricted to meridian-azimuth-v1; this car uses cms-fleet-v3",
+      "vehicleId": "VIN-B"
+    }
+  ],
+  "undecodableSignals": []
+}

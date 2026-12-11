@@ -1,0 +1,248 @@
+{
+ "_comment": "Live cms-staging-event-catalog rows (DynamoDB wire JSON, consistent GetItem, 2026-10-16 ~22:00Z), as align_event_catalog_signals.py --apply left them. Issue 2026-10-16-event-catalog-ordinary-field-faults.",
+ "rows": [
+  {
+   "category": {
+    "S": "maintenance"
+   },
+   "condition_type": {
+    "S": "simple"
+   },
+   "description": {
+    "S": "Charging system fault \u2014 alternator or belt issue detected"
+   },
+   "detection": {
+    "S": "cloud"
+   },
+   "dtc_code": {
+    "S": "P0620"
+   },
+   "edge_candidate": {
+    "BOOL": false
+   },
+   "event_id": {
+    "S": "maintenance.charge_system_fault"
+   },
+   "json_fields": {
+    "L": [
+     {
+      "S": "charge_system_fault"
+     },
+     {
+      "S": "isCharging"
+     },
+     {
+      "S": "chargeRate"
+     }
+    ]
+   },
+   "severity": {
+    "N": "2"
+   },
+   "severity_hint": {
+    "S": "P2"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "threshold_value": {
+    "N": "1"
+   },
+   "trigger_signal": {
+    "S": "ChargeSystemStatus"
+   }
+  },
+  {
+   "category": {
+    "S": "maintenance"
+   },
+   "condition_type": {
+    "S": "simple"
+   },
+   "description": {
+    "S": "Powertrain malfunction indicator \u2014 reduced performance mode active"
+   },
+   "detection": {
+    "S": "cloud"
+   },
+   "dtc_code": {
+    "S": "P0607"
+   },
+   "edge_candidate": {
+    "BOOL": false
+   },
+   "event_id": {
+    "S": "maintenance.powertrain_malfunction"
+   },
+   "json_fields": {
+    "L": [
+     {
+      "S": "powertrain_fault"
+     },
+     {
+      "S": "esc_act"
+     }
+    ]
+   },
+   "severity": {
+    "N": "3"
+   },
+   "severity_hint": {
+    "S": "P1"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "threshold_value": {
+    "N": "1"
+   },
+   "trigger_signal": {
+    "S": "PowertrainMalfunctionStatus"
+   }
+  },
+  {
+   "category": {
+    "S": "safety"
+   },
+   "condition_type": {
+    "S": "simple"
+   },
+   "description": {
+    "S": "Electric power steering fault \u2014 increased steering effort required"
+   },
+   "detection": {
+    "S": "cloud"
+   },
+   "dtc_code": {
+    "S": "C0460"
+   },
+   "edge_candidate": {
+    "BOOL": false
+   },
+   "event_id": {
+    "S": "safety.service_steering"
+   },
+   "json_fields": {
+    "L": [
+     {
+      "S": "steering_fault"
+     },
+     {
+      "S": "stability_control"
+     }
+    ]
+   },
+   "severity": {
+    "N": "3"
+   },
+   "severity_hint": {
+    "S": "P1"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "threshold_value": {
+    "N": "1"
+   },
+   "trigger_signal": {
+    "S": "SteeringSystemStatus"
+   }
+  },
+  {
+   "category": {
+    "S": "safety"
+   },
+   "condition_type": {
+    "S": "simple"
+   },
+   "description": {
+    "S": "Exterior lighting system failure \u2014 headlight, brake light, or turn signal out"
+   },
+   "detection": {
+    "S": "cloud"
+   },
+   "dtc_code": {
+    "S": "B1004"
+   },
+   "edge_candidate": {
+    "BOOL": false
+   },
+   "event_id": {
+    "S": "safety.lighting_system_failure"
+   },
+   "json_fields": {
+    "L": [
+     {
+      "S": "lighting_fault"
+     },
+     {
+      "S": "frontLightsOn"
+     },
+     {
+      "S": "headlights"
+     }
+    ]
+   },
+   "severity": {
+    "N": "2"
+   },
+   "severity_hint": {
+    "S": "P2"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "threshold_value": {
+    "N": "1"
+   },
+   "trigger_signal": {
+    "S": "LightingSystemStatus"
+   }
+  },
+  {
+   "category": {
+    "S": "safety"
+   },
+   "condition_type": {
+    "S": "simple"
+   },
+   "description": {
+    "S": "Anti-lock braking system fault \u2014 braking distances may increase"
+   },
+   "detection": {
+    "S": "cloud"
+   },
+   "edge_candidate": {
+    "BOOL": false
+   },
+   "event_id": {
+    "S": "safety.antilock_brake_fault"
+   },
+   "json_fields": {
+    "L": [
+     {
+      "S": "abs_act"
+     },
+     {
+      "S": "absActive"
+     }
+    ]
+   },
+   "severity": {
+    "N": "3"
+   },
+   "severity_hint": {
+    "S": "P1"
+   },
+   "threshold_operator": {
+    "S": "="
+   },
+   "threshold_value": {
+    "N": "1"
+   },
+   "trigger_signal": {
+    "S": "ABSFaultStatus"
+   }
+  }
+ ]
+}

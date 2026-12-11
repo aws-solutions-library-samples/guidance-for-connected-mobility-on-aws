@@ -1,0 +1,120 @@
+[
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":vid": "MRDN0000000000014"
+   },
+   "FilterExpression": "assignedVehicleId = :vid",
+   "ProjectionExpression": "driverId, safetyScore"
+  },
+  "op": "scan",
+  "resource": "cms-test-storage-drivers",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "group": "sim:VINTEST0001",
+   "launchType": "FARGATE",
+   "networkConfiguration": {
+    "awsvpcConfiguration": {
+     "assignPublicIp": "DISABLED",
+     "securityGroups": [
+      "sg-zzz"
+     ],
+     "subnets": [
+      "subnet-aaa",
+      "subnet-bbb"
+     ]
+    }
+   },
+   "overrides": {
+    "containerOverrides": [
+     {
+      "command": [
+       "python3",
+       "realtime_telemetry_simulator.py",
+       "--region",
+       "us-west-2",
+       "--trips",
+       "1",
+       "--route-length",
+       "20",
+       "--city",
+       "seattle",
+       "--mode",
+       "mqtt_direct",
+       "--rule-name",
+       "cms_test_iot_msk_rule",
+       "--table-suffix",
+       "test-storage",
+       "--vehicles",
+       "1",
+       "--vehicle-config",
+       "[{\"vehicleId\": \"MRDN0000000000014\", \"vin\": \"VINTEST0001\", \"fuelType\": \"electric\"}]"
+      ],
+      "environment": [
+       {
+        "name": "SIM_ID",
+        "value": "00010203"
+       },
+       {
+        "name": "DEPLOYMENT_STAGE",
+        "value": "test"
+       },
+       {
+        "name": "AWS_REGION",
+        "value": "us-west-2"
+       },
+       {
+        "name": "ROUTE_CALCULATOR_NAME",
+        "value": "cms-test-ui-route-calculator"
+       }
+      ],
+      "name": "worker"
+     }
+    ]
+   },
+   "tags": [
+    {
+     "key": "SimulationId",
+     "value": "00010203"
+    },
+    {
+     "key": "VehicleId",
+     "value": "VINTEST0001"
+    }
+   ],
+   "taskDefinition": "arn:aws:ecs:us-west-2:111111111111:task-definition/cms-test-worker"
+  },
+  "op": "run_task",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "Item": {
+    "agentTaskArn": "",
+    "config": "{\"mode\": \"mqtt_direct\", \"trips\": 1, \"vehicles\": [{\"vehicleId\": \"MRDN0000000000014\", \"vin\": \"VINTEST0001\", \"fuelType\": \"electric\"}], \"scenario\": \"\"}",
+    "simulationId": "00010203",
+    "startTime": "2024-01-01T00:00:00+00:00",
+    "status": "running",
+    "taskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-aaa",
+    "ttl": 1704153600
+   }
+  },
+  "op": "put_item",
+  "resource": "cms-test-simulations",
+  "service": "dynamodb"
+ }
+]

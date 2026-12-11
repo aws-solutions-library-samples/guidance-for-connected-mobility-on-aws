@@ -1,0 +1,122 @@
+{
+  "comment": "Text and voices for the Hey Meridian keyword-model corpus. All audio is synthesized with Amazon Polly by synth.py; no recorded or third-party speech. Test voices are never used for training.",
+  "voices": {
+    "test": [
+      ["Joanna", "neural"], ["Matthew", "generative"], ["Amy", "neural"], ["Arthur", "neural"],
+      ["Kajal", "neural"], ["Olivia", "neural"], ["Ayanda", "neural"], ["Russell", "standard"],
+      ["Niamh", "neural"], ["Stephen", "neural"]
+    ],
+    "train": [
+      ["Aditi", "standard"], ["Amy", "standard"], ["Amy", "generative"], ["Aria", "neural"], ["Aria", "generative"],
+      ["Arjun", "generative"], ["Ayanda", "generative"], ["Brian", "neural"], ["Brian", "standard"],
+      ["Brian", "generative"], ["Curtis", "generative"], ["Danielle", "neural"], ["Danielle", "generative"],
+      ["Emma", "neural"], ["Emma", "standard"], ["Geraint", "standard"], ["Gregory", "neural"],
+      ["Ivy", "neural"], ["Ivy", "standard"], ["Jasmine", "neural"], ["Jasmine", "generative"],
+      ["Joanna", "standard"], ["Joanna", "generative"], ["Joey", "neural"], ["Joey", "standard"],
+      ["Justin", "neural"], ["Justin", "standard"], ["Kajal", "generative"], ["Kendra", "neural"],
+      ["Kendra", "standard"], ["Kenneth", "generative"], ["Kevin", "neural"], ["Kiara", "generative"],
+      ["Kimberly", "neural"], ["Kimberly", "standard"], ["Matthew", "neural"], ["Matthew", "standard"],
+      ["Nate", "generative"], ["Niamh", "generative"], ["Nicole", "standard"], ["Olivia", "generative"],
+      ["Raveena", "standard"], ["Russell", "generative"], ["Ruth", "neural"], ["Ruth", "generative"],
+      ["Salli", "neural"], ["Salli", "standard"], ["Salli", "generative"], ["Stephen", "generative"],
+      ["Tiffany", "generative"]
+    ]
+  },
+  "rates": {"train": ["100%", "85%", "115%"], "test": ["100%"]},
+  "wake_alone": ["Hey Meridian.", "Hey, Meridian.", "Hey Meridian?", "Hey Meridian!"],
+  "continuations": {
+    "train": [
+      "How far can I drive on this charge?", "What's my tire pressure?", "Find a charger near me.",
+      "Book a service appointment.", "Is my car okay?", "What does this warning light mean?",
+      "Call roadside assistance.", "When is my next oil change?", "Turn on the climate control.",
+      "How much range do I have left?", "Where is the nearest dealer?", "Read me my alerts.",
+      "Can I make it to the lake and back?", "What's wrong with my brakes?"
+    ],
+    "test": [
+      "How long until my battery is full?", "Is it safe to keep driving?", "Schedule a tire rotation.",
+      "Do I need to charge before tomorrow?", "What's the warranty on my battery?",
+      "Find me a place to eat on the way.", "Why is the check engine light on?", "Tell me about my last trip."
+    ]
+  },
+  "wake_utterance_prefixes": ["Hey Meridian, ", "Hey Meridian ", "Hey, Meridian. "],
+  "near_miss": {
+    "hey_meridian_of": [
+      "Hey, Meridian of Portland called about the car.", "Hey Meridian of Portland has my car on Tuesday.",
+      "Hey, Meridian Motors sent me a text.", "Hey Meridian Motors is doing a recall."
+    ],
+    "meridian_other": [
+      "I booked the brakes at Meridian of Portland for Tuesday.", "Take it to Meridian Motors on Fifth Street.",
+      "We crossed the prime meridian in Greenwich.", "The meridian line runs through the map.",
+      "Meridian has a new electric model this year.", "My sister works at Meridian.",
+      "Is Meridian open on Saturday?", "The Meridian app says the battery is full."
+    ],
+    "sound_alike": [
+      "Hey Miriam, are you awake?", "Hey Marian, pass me the water.", "Hey Meredith, did you call?",
+      "Hey Mary Ann, look at that.", "Hey Brendan, turn it down.", "Hey Adrian, we're almost there.",
+      "Hey Siri, play some music.", "Hey Maria, what time is it?", "Hey Damian, buckle up.",
+      "Hey, Mercer, over here.", "Hey mister, is this your car?", "Hey, Marion, which exit?",
+      "Hey there, merging now.", "Hey man, nice ride."
+    ]
+  },
+  "conversation_templates": {
+    "subjects": ["I", "We", "You", "My brother", "The kids", "Mom", "The navigation", "Your sister", "Dad", "The car"],
+    "verbs": ["think we should", "want to", "need to", "said we could", "forgot to", "might", "could probably", "should"],
+    "objects": [
+      "stop for coffee", "take the next exit", "call the restaurant", "turn the music down", "grab some snacks",
+      "check the weather", "fill up the tires", "pick up the dry cleaning", "leave a little earlier", "find parking",
+      "charge the car tonight", "take the scenic route", "be there by six", "text grandma", "open the sunroof",
+      "avoid the toll road", "stop at the pharmacy", "listen to the podcast", "turn the heat up", "wash the car this weekend"
+    ]
+  },
+  "conversation": {
+    "train": [
+      "Did you remember to lock the front door?", "Traffic is backed up all the way to the bridge.",
+      "What time does the game start tonight?", "Can you put on something more upbeat?",
+      "I think we missed our turn back there.", "The kids are asleep in the back, keep it down.",
+      "Let's grab lunch after the appointment.", "My phone is almost dead, is there a cable?",
+      "That truck has been in the left lane forever.", "We should be there in about twenty minutes.",
+      "Did you see that billboard for the new mall?", "It's supposed to rain all afternoon.",
+      "Remind me to call the dentist tomorrow.", "How was your meeting this morning?",
+      "Turn left at the light and then it's on the right.", "I can't believe how cheap gas is here.",
+      "Do you want the window up or down?", "Mom wants us to bring dessert on Sunday.",
+      "There's a speed trap right after the hill.", "We need milk, eggs, and bread.",
+      "The dog needs to go to the vet next week.", "Look at the colors on those trees.",
+      "Text Sam that we're running late.", "Is that a new noise or has it always done that?",
+      "I'd rather take the highway than the back roads.", "Can you check if the store is open?",
+      "This song reminds me of college.", "Who's picking up the kids from practice?",
+      "The parking garage is full again.", "Let's stop at the next rest area.",
+      "I think the meeting moved to Thursday.", "The battery icon says eighty percent.",
+      "My mother called twice while you were out.", "Do you have any gum?", "Watch out for that cyclist.",
+      "We should get the brakes looked at soon.", "I left my sunglasses at the restaurant.",
+      "The radio station keeps cutting out.", "Merge now, there's room behind the van.",
+      "Did the mechanic say anything about the tires?"
+    ],
+    "test": [
+      "Are we still meeting them at the theater?", "I can never find a spot near the office.",
+      "That was the longest red light ever.", "Do you think it'll snow this weekend?",
+      "Pass me my water bottle, please.", "Let's try that new taco place downtown.",
+      "Honestly, the old car was louder than this one.", "Can you read me the address again?",
+      "We have to drop off the package by five.", "The kids want pizza for dinner, again.",
+      "I'm so tired, I barely slept last night.", "Your phone keeps buzzing, do you want me to check?",
+      "There's an accident up ahead on the right.", "Should we take the bridge or the tunnel?",
+      "I really like how quiet the cabin is.", "My meeting got canceled, so I'm free all afternoon.",
+      "Did you pack the charger for the laptop?", "The weather app says it's sunny tomorrow.",
+      "Let me know when we pass the gas station.", "I need to return these books to the library.",
+      "Is this the exit for the airport?", "That restaurant had the best fries.",
+      "How much longer until we get there?", "Can you turn down the air conditioning?",
+      "I think I left the oven on, just kidding.", "We should plan a road trip this summer.",
+      "The traffic report said the highway is clear.", "Your sister called about the birthday party.",
+      "That's the third time this week the light was broken.", "Remember when we drove to the coast last year?",
+      "Do you want to stop and stretch your legs?", "The bakery closes at four on Saturdays.",
+      "I wonder if that store still sells those shoes.", "Can you grab the receipt from the glove box?",
+      "The new bridge saves us at least ten minutes.", "My boss wants the report by Friday.",
+      "Did the school send the permission slip home?", "It's way too bright, where are my sunglasses?",
+      "We could stop at the farmers market on the way back.", "I heard the stadium is getting a new roof.",
+      "The lane ends in half a mile, move over.", "Why does everyone drive so slow in the rain?",
+      "I'll make reservations for seven thirty.", "Do you think the dog misses us?",
+      "The construction on Main Street is finally done.", "Can you believe the price of coffee now?",
+      "Let's take a picture at the overlook.", "I need a new phone case.",
+      "The tire shop said Tuesday is open.", "We're low on gas, or charge, whatever it is now."
+    ]
+  }
+}

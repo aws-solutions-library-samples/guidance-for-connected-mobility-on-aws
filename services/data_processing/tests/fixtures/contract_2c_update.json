@@ -1,0 +1,31 @@
+{
+  "campaignId": "fleet-telemetry-2c",
+  "coverageByModel": [
+    {
+      "code": "RESTRICTED",
+      "conditionDecodable": true,
+      "decoderManifest": "meridian-azimuth-v1",
+      "decoderManifestSyncId": "meridian-azimuth-v1@000000e1b7f4",
+      "fallbackReason": null,
+      "modelManifestName": "MERIDIAN-AZIMUTH",
+      "undecodableSignals": []
+    }
+  ],
+  "duplicateSignals": [],
+  "previouslyDrifted": [],
+  "skipped": [
+    {
+      "campaignId": "fleet-telemetry-2c-VIN001",
+      "code": "RESTRICTED",
+      "reason": "RESTRICTED: restricted to cms-fleet-v3; this car uses meridian-azimuth-v1",
+      "vehicleId": "VIN001"
+    }
+  ],
+  "undecodableSignals": [],
+  "updated": true,
+  "updatedRows": [
+    "fleet-telemetry-2c",
+    "fleet-telemetry-2c-VIN001"
+  ],
+  "vanished": []
+}

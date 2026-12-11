@@ -1,0 +1,690 @@
+{
+  "record_onboard_live": {
+    "status": 200,
+    "body": {
+      "vin": "MRDTEST0000000001",
+      "identity": {
+        "make": "Meridian",
+        "model": "Azimuth",
+        "modelYear": 2024,
+        "bodyType": "sedan",
+        "powertrain": "bev",
+        "inServiceDate": "2024-03-15",
+        "batteryCapacityKwh": 82.5,
+        "fleetType": "rental",
+        "connectionType": "onboard"
+      },
+      "values": {
+        "odometer": {
+          "value": 21406.7,
+          "asOf": "2026-10-04T22:00:00+00:00",
+          "basis": "snapshot"
+        },
+        "batteryCharge": {
+          "value": 0,
+          "asOf": "2026-10-04T22:00:00+00:00",
+          "basis": "snapshot"
+        },
+        "batteryHealth": {
+          "value": 91.5,
+          "asOf": "2026-10-04T22:00:00+00:00",
+          "basis": "snapshot"
+        },
+        "batteryAge": {
+          "value": 412,
+          "asOf": "2026-10-04T22:00:00+00:00",
+          "basis": "snapshot"
+        },
+        "tires": {
+          "asOf": "2026-10-04T22:00:00+00:00",
+          "basis": "snapshot",
+          "positions": {
+            "frontLeft": {
+              "treadDepthMm": 7.2,
+              "pressurePsi": 35,
+              "wearCategory": "good",
+              "needsReplacement": false,
+              "asOf": "2026-10-04T22:00:00+00:00"
+            },
+            "frontRight": {
+              "treadDepthMm": 6.8,
+              "pressurePsi": 34,
+              "wearCategory": "good",
+              "needsReplacement": false,
+              "asOf": "2026-10-04T22:00:00+00:00"
+            }
+          }
+        },
+        "faults": {
+          "open": 0,
+          "history": 3,
+          "asOf": "2026-10-04T22:00:00+00:00",
+          "basis": "snapshot"
+        }
+      },
+      "snapshot": {
+        "runDate": "2026-10-04",
+        "dataThrough": "2026-10-04T23:00:00+00:00",
+        "computedAt": "2026-10-05T01:30:00+00:00"
+      },
+      "snapshotStatus": "ok",
+      "faultCodes": {
+        "status": "ok",
+        "data": [
+          {
+            "code": "P0AA0",
+            "firstSeen": "2026-09-01",
+            "lastSeen": "2026-10-04",
+            "occurrences": 3,
+            "severityBand": "p3",
+            "system": "battery",
+            "componentId": "BAT-001",
+            "status": "open",
+            "repairedOn": null
+          }
+        ],
+        "dataAsOf": "2026-10-04"
+      },
+      "findings": {
+        "status": "ok",
+        "data": [
+          {
+            "kind": "health.battery",
+            "severity": "warning",
+            "headline": "Battery charge dropping faster than expected",
+            "computedAt": "2026-10-04T01:00:00+00:00",
+            "expiresAt": "2026-11-04T01:00:00+00:00"
+          }
+        ]
+      },
+      "recalls": {
+        "status": "ok",
+        "computedAt": "2026-10-05T00:00:00+00:00",
+        "data": [
+          {
+            "campaignId": "NHTSA-2026-001",
+            "recallClass": "safety",
+            "doNotDrive": true,
+            "parkOutside": false,
+            "safetyText": "Stop driving immediately and park outside",
+            "component": "battery",
+            "remedyAvailableFrom": "2026-11-01",
+            "receivedDate": "2026-09-15",
+            "matchBasis": "vin",
+            "confirmingCode": "P0AA0",
+            "confirmingSeenOn": "2026-10-01",
+            "remedied": false,
+            "remediedOn": null
+          }
+        ]
+      },
+      "dataCollection": {
+        "covered": true,
+        "campaigns": [
+          {
+            "campaignId": "cam-veh-001",
+            "campaignName": "Battery Telemetry",
+            "target": "vehicle",
+            "signalCount": 2,
+            "createdAt": "2026-09-01T00:00:00+00:00"
+          },
+          {
+            "campaignId": "cam-all-002",
+            "campaignName": "Motor Diagnostics",
+            "target": "all",
+            "signalCount": 1,
+            "createdAt": "2026-09-15T00:00:00+00:00"
+          }
+        ]
+      },
+      "sourceLine": {
+        "kind": "onboard_live",
+        "device": "fleetwise",
+        "lastReceivedAt": "2026-10-05T01:58:00.000Z"
+      }
+    }
+  },
+  "record_no_snapshot": {
+    "status": 200,
+    "body": {
+      "vin": "MRDTEST0000000001",
+      "identity": {
+        "make": "Meridian",
+        "model": "Azimuth",
+        "modelYear": 2024,
+        "bodyType": null,
+        "powertrain": null,
+        "inServiceDate": null,
+        "batteryCapacityKwh": null,
+        "fleetType": "delivery",
+        "connectionType": "onboard"
+      },
+      "values": {
+        "odometer": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryCharge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryHealth": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryAge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "tires": null,
+        "faults": null
+      },
+      "snapshot": null,
+      "snapshotStatus": "none",
+      "faultCodes": {
+        "status": "unavailable",
+        "data": null,
+        "dataAsOf": null
+      },
+      "findings": {
+        "status": "unavailable",
+        "data": null
+      },
+      "recalls": {
+        "status": "unavailable",
+        "computedAt": null,
+        "data": null
+      },
+      "dataCollection": {
+        "covered": null,
+        "campaigns": null
+      },
+      "sourceLine": {
+        "kind": "none",
+        "device": null,
+        "lastReceivedAt": null
+      }
+    }
+  },
+  "record_snapshot_error": {
+    "status": 200,
+    "body": {
+      "vin": "MRDTEST0000000001",
+      "identity": {
+        "make": "Meridian",
+        "model": "Azimuth",
+        "modelYear": 2024,
+        "bodyType": "sedan",
+        "powertrain": "bev",
+        "inServiceDate": "2024-03-15",
+        "batteryCapacityKwh": 82.5,
+        "fleetType": "rental",
+        "connectionType": "onboard"
+      },
+      "values": {
+        "odometer": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryCharge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryHealth": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryAge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "tires": null,
+        "faults": null
+      },
+      "snapshot": null,
+      "snapshotStatus": "error",
+      "faultCodes": {
+        "status": "ok",
+        "data": [
+          {
+            "code": "P0AA0",
+            "firstSeen": "2026-09-01",
+            "lastSeen": "2026-10-04",
+            "occurrences": 3,
+            "severityBand": "p3",
+            "system": "battery",
+            "componentId": "BAT-001",
+            "status": "open",
+            "repairedOn": null
+          }
+        ],
+        "dataAsOf": "2026-10-04"
+      },
+      "findings": {
+        "status": "ok",
+        "data": [
+          {
+            "kind": "health.battery",
+            "severity": "warning",
+            "headline": "Battery charge dropping faster than expected",
+            "computedAt": "2026-10-04T01:00:00+00:00",
+            "expiresAt": "2026-11-04T01:00:00+00:00"
+          }
+        ]
+      },
+      "recalls": {
+        "status": "ok",
+        "computedAt": "2026-10-05T00:00:00+00:00",
+        "data": [
+          {
+            "campaignId": "NHTSA-2026-001",
+            "recallClass": "safety",
+            "doNotDrive": true,
+            "parkOutside": false,
+            "safetyText": "Stop driving immediately and park outside",
+            "component": "battery",
+            "remedyAvailableFrom": "2026-11-01",
+            "receivedDate": "2026-09-15",
+            "matchBasis": "vin",
+            "confirmingCode": "P0AA0",
+            "confirmingSeenOn": "2026-10-01",
+            "remedied": false,
+            "remediedOn": null
+          }
+        ]
+      },
+      "dataCollection": {
+        "covered": true,
+        "campaigns": [
+          {
+            "campaignId": "cam-veh-001",
+            "campaignName": "Battery Telemetry",
+            "target": "vehicle",
+            "signalCount": 2,
+            "createdAt": "2026-09-01T00:00:00+00:00"
+          },
+          {
+            "campaignId": "cam-all-002",
+            "campaignName": "Motor Diagnostics",
+            "target": "all",
+            "signalCount": 1,
+            "createdAt": "2026-09-15T00:00:00+00:00"
+          }
+        ]
+      },
+      "sourceLine": {
+        "kind": "unknown",
+        "device": null,
+        "lastReceivedAt": null
+      }
+    }
+  },
+  "record_onboard_last": {
+    "status": 200,
+    "body": {
+      "vin": "MRDTEST0000000001",
+      "identity": {
+        "make": "Meridian",
+        "model": "Azimuth",
+        "modelYear": 2024,
+        "bodyType": null,
+        "powertrain": null,
+        "inServiceDate": null,
+        "batteryCapacityKwh": null,
+        "fleetType": "field",
+        "connectionType": "onboard"
+      },
+      "values": {
+        "odometer": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryCharge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryHealth": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryAge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "tires": null,
+        "faults": null
+      },
+      "snapshot": null,
+      "snapshotStatus": "none",
+      "faultCodes": {
+        "status": "ok",
+        "data": [],
+        "dataAsOf": null
+      },
+      "findings": {
+        "status": "ok",
+        "data": []
+      },
+      "recalls": {
+        "status": "unavailable",
+        "computedAt": null,
+        "data": null
+      },
+      "dataCollection": {
+        "covered": false,
+        "campaigns": [
+          {
+            "campaignId": "cam-veh-003",
+            "campaignName": "Health Monitor",
+            "target": "vehicle",
+            "signalCount": 0,
+            "createdAt": "2026-10-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "sourceLine": {
+        "kind": "onboard_last",
+        "device": "simulator",
+        "lastReceivedAt": "2026-10-02T02:00:00.000Z"
+      }
+    }
+  },
+  "record_cloud_feed": {
+    "status": 200,
+    "body": {
+      "vin": "MRDTEST0000000001",
+      "identity": {
+        "make": "Meridian",
+        "model": "Azimuth",
+        "modelYear": 2024,
+        "bodyType": null,
+        "powertrain": null,
+        "inServiceDate": null,
+        "batteryCapacityKwh": null,
+        "fleetType": "public",
+        "connectionType": "cloud"
+      },
+      "values": {
+        "odometer": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryCharge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryHealth": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryAge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "tires": null,
+        "faults": null
+      },
+      "snapshot": null,
+      "snapshotStatus": "none",
+      "faultCodes": {
+        "status": "ok",
+        "data": [],
+        "dataAsOf": null
+      },
+      "findings": {
+        "status": "ok",
+        "data": []
+      },
+      "recalls": {
+        "status": "not_in_cohort",
+        "computedAt": null,
+        "data": null
+      },
+      "dataCollection": {
+        "covered": null,
+        "campaigns": []
+      },
+      "sourceLine": {
+        "kind": "feed",
+        "device": null,
+        "lastReceivedAt": "2026-10-04T02:00:00.000Z"
+      }
+    }
+  },
+  "record_cloud_nothing_yet": {
+    "status": 200,
+    "body": {
+      "vin": "MRDTEST0000000001",
+      "identity": {
+        "make": "Meridian",
+        "model": "Azimuth",
+        "modelYear": 2024,
+        "bodyType": null,
+        "powertrain": null,
+        "inServiceDate": null,
+        "batteryCapacityKwh": null,
+        "fleetType": "city",
+        "connectionType": "cloud"
+      },
+      "values": {
+        "odometer": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryCharge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryHealth": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "batteryAge": {
+          "value": null,
+          "asOf": null,
+          "basis": null
+        },
+        "tires": null,
+        "faults": null
+      },
+      "snapshot": null,
+      "snapshotStatus": "none",
+      "faultCodes": {
+        "status": "ok",
+        "data": [],
+        "dataAsOf": null
+      },
+      "findings": {
+        "status": "ok",
+        "data": []
+      },
+      "recalls": {
+        "status": "unavailable",
+        "computedAt": null,
+        "data": null
+      },
+      "dataCollection": {
+        "covered": null,
+        "campaigns": []
+      },
+      "sourceLine": {
+        "kind": "feed",
+        "device": null,
+        "lastReceivedAt": null
+      }
+    }
+  },
+  "record_400": {
+    "status": 400,
+    "body": {
+      "error": "Invalid vin"
+    }
+  },
+  "record_404": {
+    "status": 404,
+    "body": {
+      "error": "No vehicle record for this VIN"
+    }
+  },
+  "record_503": {
+    "status": 503,
+    "body": {
+      "error": "Vehicle registry unavailable"
+    }
+  },
+  "list_all": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "vin": "MRDTEST0000000001",
+          "make": "Meridian",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "fleetType": "rental",
+          "connectionType": "onboard"
+        },
+        {
+          "vin": "MRDTEST0000000002",
+          "make": "Meridian",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "fleetType": "rental",
+          "connectionType": "cloud"
+        },
+        {
+          "vin": "MRDTEST0000000003",
+          "make": "Meridian",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "fleetType": "rental",
+          "connectionType": "cloud"
+        },
+        {
+          "vin": "ZZZTEST0000000004",
+          "make": "Meridian",
+          "model": "Courier",
+          "modelYear": 2023,
+          "fleetType": "delivery",
+          "connectionType": "onboard"
+        },
+        {
+          "vin": "ZZZTEST0000000005",
+          "make": "Meridian",
+          "model": "Courier",
+          "modelYear": 2023,
+          "fleetType": "delivery",
+          "connectionType": "cloud"
+        }
+      ],
+      "total": 5,
+      "nextPageToken": null
+    }
+  },
+  "list_first_page": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "vin": "MRDTEST0000000001",
+          "make": "Meridian",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "fleetType": "rental",
+          "connectionType": "onboard"
+        },
+        {
+          "vin": "MRDTEST0000000002",
+          "make": "Meridian",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "fleetType": "rental",
+          "connectionType": "cloud"
+        }
+      ],
+      "total": 5,
+      "nextPageToken": "eyJvIjogMiwgImMiOiAiNzJhNmM0NWY3MmI5YTBiZDA2NWE1OWQ4MWY5ZDBiODEifQ"
+    }
+  },
+  "list_one_match": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "vin": "MRDTEST0000000001",
+          "make": "Meridian",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "fleetType": "rental",
+          "connectionType": "onboard"
+        }
+      ],
+      "total": 1,
+      "nextPageToken": null
+    }
+  },
+  "list_two_matches": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "vin": "ZZZTEST0000000004",
+          "make": "Meridian",
+          "model": "Courier",
+          "modelYear": 2023,
+          "fleetType": "delivery",
+          "connectionType": "onboard"
+        },
+        {
+          "vin": "ZZZTEST0000000005",
+          "make": "Meridian",
+          "model": "Courier",
+          "modelYear": 2023,
+          "fleetType": "delivery",
+          "connectionType": "cloud"
+        }
+      ],
+      "total": 2,
+      "nextPageToken": null
+    }
+  },
+  "list_zero": {
+    "status": 200,
+    "body": {
+      "data": [],
+      "total": 0,
+      "nextPageToken": null
+    }
+  },
+  "list_400": {
+    "status": 400,
+    "body": {
+      "error": "Invalid vin"
+    }
+  },
+  "list_503": {
+    "status": 503,
+    "body": {
+      "error": "Vehicle list unavailable"
+    }
+  }
+}

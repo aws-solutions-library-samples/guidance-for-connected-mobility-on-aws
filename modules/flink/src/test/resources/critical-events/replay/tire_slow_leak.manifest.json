@@ -1,0 +1,111 @@
+{
+  "compressed": false,
+  "profile": "tire_slow_leak",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolantTemp": {
+        "max_60s_slide_f": 27.2,
+        "max_60s_window": 12.2,
+        "overall": -1.6821
+      },
+      "coolant_temp": {
+        "max_60s_slide_f": 27.2,
+        "max_60s_window": 12.2,
+        "overall": -1.6821
+      },
+      "engCoolantTemp": {
+        "max_60s_slide_f": 13.4,
+        "max_60s_window": 8.05,
+        "overall": 0.6872
+      },
+      "eng_temp": {
+        "max_60s_slide_f": 6.6,
+        "max_60s_window": 5.45,
+        "overall": 0.6359
+      },
+      "engineTemp": {
+        "max_60s_slide_f": 6.6,
+        "max_60s_window": 5.45,
+        "overall": 0.6359
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 2.6,
+        "max_60s_window": 2.45,
+        "overall": 1.9692
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": -0.0615
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.1,
+        "overall": -0.0205
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.4,
+        "max_60s_window": 0.25,
+        "overall": 0.0821
+      },
+      "tpmsFlPress": {
+        "max_60s_slide_psi": 2.6365,
+        "max_60s_window": 2.4634,
+        "overall": 1.9696
+      },
+      "tpmsFrPress": {
+        "max_60s_slide_psi": 0.2068,
+        "max_60s_window": 0.0786,
+        "overall": -0.0575
+      },
+      "tpmsRlPress": {
+        "max_60s_slide_psi": 0.211,
+        "max_60s_window": 0.1187,
+        "overall": -0.019
+      },
+      "tpmsRrPress": {
+        "max_60s_slide_psi": 0.3845,
+        "max_60s_window": 0.2489,
+        "overall": 0.0831
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tireTempMaxExp": {
+        "max_60s_slide_f": 36.0,
+        "max_60s_window": 8.0,
+        "overall": 2.6667
+      },
+      "tire_temp_max": {
+        "max_60s_slide_f": 27.0,
+        "max_60s_window": 12.0,
+        "overall": 1.3333
+      },
+      "tpmsFlTemp": {
+        "max_60s_slide_f": 34.0,
+        "max_60s_window": 13.0,
+        "overall": 0.6154
+      },
+      "tpmsFrTemp": {
+        "max_60s_slide_f": 32.0,
+        "max_60s_window": 20.75,
+        "overall": 0.7179
+      },
+      "tpmsRlTemp": {
+        "max_60s_slide_f": 34.0,
+        "max_60s_window": 11.0,
+        "overall": -0.2051
+      },
+      "tpmsRrTemp": {
+        "max_60s_slide_f": 30.0,
+        "max_60s_window": 10.0,
+        "overall": 0.7179
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 40,
+  "scenario": "tire_slow_leak",
+  "seed": 100
+}

@@ -1,0 +1,12 @@
+{
+  "source": "~/cms-wt-vss-61, commit 26de6d143, .kiro/specs/2026-12-07-vss-6-1-signal-alignment/conversions-6.1.json",
+  "196": {"from_unit": "PSI",  "to_unit": "kPa",     "factor": 6.894757293168361,  "offset": 0.0},
+  "197": {"from_unit": "°F",   "to_unit": "Celsius",  "factor": 0.5555555555555556, "offset": -17.77777777777778},
+  "199": {"from_unit": "PSI",  "to_unit": "kPa",     "factor": 6.894757293168361,  "offset": 0.0},
+  "200": {"from_unit": "°F",   "to_unit": "Celsius",  "factor": 0.5555555555555556, "offset": -17.77777777777778},
+  "202": {"from_unit": "PSI",  "to_unit": "kPa",     "factor": 6.894757293168361,  "offset": 0.0},
+  "203": {"from_unit": "°F",   "to_unit": "Celsius",  "factor": 0.5555555555555556, "offset": -17.77777777777778},
+  "205": {"from_unit": "PSI",  "to_unit": "kPa",     "factor": 6.894757293168361,  "offset": 0.0},
+  "206": {"from_unit": "°F",   "to_unit": "Celsius",  "factor": 0.5555555555555556, "offset": -17.77777777777778},
+  "257": {"from_unit": "°F",   "to_unit": "Celsius",  "factor": 0.5555555555555556, "offset": -17.77777777777778}
+}

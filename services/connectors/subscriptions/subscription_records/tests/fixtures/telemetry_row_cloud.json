@@ -1,0 +1,806 @@
+{
+ "captured": "cms-staging-storage-telemetry 2026-11-10: newest row of a cloud-telemetry car",
+ "item": {
+  "abs_act": {
+   "N": "0"
+  },
+  "accIsActive": {
+   "N": "0"
+  },
+  "accTargetDistance": {
+   "N": "62.5"
+  },
+  "acceleration": {
+   "N": "0"
+  },
+  "acceleration2": {
+   "N": "0"
+  },
+  "adasFollowDist": {
+   "N": "33"
+  },
+  "adasSpeedLimit": {
+   "N": "65"
+  },
+  "aebIsActive": {
+   "N": "1"
+  },
+  "aebIsEngaged": {
+   "N": "0"
+  },
+  "aeb_act": {
+   "N": "0"
+  },
+  "air_pressure": {
+   "N": "106"
+  },
+  "airbag_warn": {
+   "N": "0"
+  },
+  "alarmTriggered": {
+   "N": "0"
+  },
+  "alarm_armed": {
+   "N": "0"
+  },
+  "allDoorsLocked": {
+   "N": "1"
+  },
+  "altVoltage": {
+   "N": "14"
+  },
+  "alternator_output": {
+   "N": "14.2"
+  },
+  "ambientColor": {
+   "N": "0"
+  },
+  "battHVVoltage": {
+   "N": "0"
+  },
+  "battHealth": {
+   "N": "0"
+  },
+  "battRegenPower": {
+   "N": "0"
+  },
+  "battSOC": {
+   "N": "0"
+  },
+  "battTempAvg": {
+   "N": "0"
+  },
+  "battTempMax": {
+   "N": "0"
+  },
+  "batteryVoltage": {
+   "N": "13.8"
+  },
+  "bluetooth_devices": {
+   "N": "1"
+  },
+  "bodyTrunkLocked": {
+   "N": "1"
+  },
+  "brakeAirPress": {
+   "N": "106"
+  },
+  "brakeHydPress": {
+   "N": "2081"
+  },
+  "brake_wear": {
+   "N": "93.1"
+  },
+  "bsdLeftWarning": {
+   "N": "0"
+  },
+  "bsdRightWarning": {
+   "N": "0"
+  },
+  "btPairedDevices": {
+   "N": "1"
+  },
+  "cabin_temp": {
+   "N": "68"
+  },
+  "catalystTemp": {
+   "N": "0"
+  },
+  "ccIsActive": {
+   "N": "0"
+  },
+  "ccSpeedSet": {
+   "N": "0"
+  },
+  "cellNetType": {
+   "N": "1"
+  },
+  "cellSignal": {
+   "N": "79"
+  },
+  "chargeDoorOpen": {
+   "N": "0"
+  },
+  "chargeLimit": {
+   "N": "0"
+  },
+  "chargeRate": {
+   "N": "0"
+  },
+  "chargeScheduled": {
+   "N": "0"
+  },
+  "chargeStartStop": {
+   "N": "0"
+  },
+  "chargeTimeLeft": {
+   "N": "0"
+  },
+  "chargeType": {
+   "N": "0"
+  },
+  "combIntakeTemp": {
+   "N": "75.5"
+  },
+  "combThrottle": {
+   "N": "0"
+  },
+  "coolant_temp": {
+   "N": "187.6"
+  },
+  "cruise_control": {
+   "N": "0"
+  },
+  "curfewActive": {
+   "N": "0"
+  },
+  "curfewEnd": {
+   "N": "0"
+  },
+  "curfewStart": {
+   "N": "0"
+  },
+  "curfewViolated": {
+   "N": "0"
+  },
+  "deceleration": {
+   "N": "-1.4"
+  },
+  "deceleration2": {
+   "N": "-1.4"
+  },
+  "diagDTCActive": {
+   "N": "0"
+  },
+  "doorLFChildLock": {
+   "N": "0"
+  },
+  "doorLFLocked": {
+   "N": "1"
+  },
+  "doorLFOpen": {
+   "N": "0"
+  },
+  "doorLRChildLock": {
+   "N": "0"
+  },
+  "doorLRLocked": {
+   "N": "1"
+  },
+  "doorLROpen": {
+   "N": "0"
+  },
+  "doorRFChildLock": {
+   "N": "0"
+  },
+  "doorRFLocked": {
+   "N": "1"
+  },
+  "doorRFOpen": {
+   "N": "0"
+  },
+  "doorRRChildLock": {
+   "N": "0"
+  },
+  "doorRRLocked": {
+   "N": "1"
+  },
+  "doorRROpen": {
+   "N": "0"
+  },
+  "driverAttention": {
+   "N": "95"
+  },
+  "driverDrowsinessLevel": {
+   "N": "0"
+  },
+  "driverDrowsy": {
+   "N": "0"
+  },
+  "driverFastened": {
+   "N": "1"
+  },
+  "driverHeatLevel": {
+   "N": "1"
+  },
+  "driverId": {
+   "S": "DRV-0004"
+  },
+  "driverPhone": {
+   "N": "1"
+  },
+  "driverSeatbelt": {
+   "N": "0"
+  },
+  "dtc_codes_active": {
+   "N": "0"
+  },
+  "emotorSpeed": {
+   "N": "0"
+  },
+  "emotorTemp": {
+   "N": "0"
+  },
+  "emotorTorque": {
+   "N": "0"
+  },
+  "engCoolantTemp": {
+   "N": "185.1"
+  },
+  "engHoursTotal": {
+   "N": "2899.6"
+  },
+  "engIdleHours": {
+   "N": "1878"
+  },
+  "engIntakeTemp": {
+   "N": "60.9"
+  },
+  "eng_temp": {
+   "N": "195.3"
+  },
+  "engineEvent": {
+   "S": "ENGINE_STOP"
+  },
+  "engineRPM": {
+   "N": "0"
+  },
+  "engineTemp": {
+   "N": "195.3"
+  },
+  "engine_hours_total": {
+   "N": "7202"
+  },
+  "esc_act": {
+   "N": "0"
+  },
+  "ev_battery_temp_max": {
+   "N": "0"
+  },
+  "exhaustTemp": {
+   "N": "0"
+  },
+  "extAirTemp": {
+   "N": "58.5"
+  },
+  "extBarometric": {
+   "N": "29.7"
+  },
+  "extHumidity": {
+   "N": "30"
+  },
+  "extLight": {
+   "N": "1143"
+  },
+  "extRain": {
+   "N": "0"
+  },
+  "fcwWarning": {
+   "N": "1"
+  },
+  "filter_life": {
+   "N": "91"
+  },
+  "findMyVehicle": {
+   "N": "0"
+  },
+  "fleetSpeedLimit": {
+   "N": "75"
+  },
+  "followingDistance": {
+   "N": "1.1"
+  },
+  "forwardCollisionDistance": {
+   "N": "1.1"
+  },
+  "frontDefroster": {
+   "N": "0"
+  },
+  "frontDistance": {
+   "N": "46.6"
+  },
+  "frontLightsOn": {
+   "N": "0"
+  },
+  "fuelDoorOpen": {
+   "N": "0"
+  },
+  "fuelLevel": {
+   "N": "68.5"
+  },
+  "fuelPressure": {
+   "N": "41.7"
+  },
+  "fuelSysRate": {
+   "N": "0"
+  },
+  "fuelType": {
+   "N": "1"
+  },
+  "fuel_lvl": {
+   "N": "66"
+  },
+  "fuel_pressure": {
+   "N": "0"
+  },
+  "fuel_rate": {
+   "N": "13.9"
+  },
+  "geoLat": {
+   "N": "47.62801"
+  },
+  "geoLng": {
+   "N": "-122.36701"
+  },
+  "geofenceActive": {
+   "N": "0"
+  },
+  "geofenceRadius": {
+   "N": "0"
+  },
+  "geofenceViolated": {
+   "N": "0"
+  },
+  "gloveBoxLight": {
+   "N": "0"
+  },
+  "harsh_acc": {
+   "N": "0"
+  },
+  "harsh_brk": {
+   "N": "1.4"
+  },
+  "harsh_turn": {
+   "N": "0"
+  },
+  "hazardSignaling": {
+   "N": "0"
+  },
+  "hazard_lights": {
+   "N": "0"
+  },
+  "heading": {
+   "N": "101.9"
+  },
+  "headlights": {
+   "N": "2"
+  },
+  "headlightsMode": {
+   "N": "1"
+  },
+  "highBeamOn": {
+   "N": "0"
+  },
+  "hoodOpen": {
+   "N": "0"
+  },
+  "hornActive": {
+   "N": "0"
+  },
+  "hvacActive": {
+   "N": "1"
+  },
+  "hvacAmbientTemp": {
+   "N": "77.7"
+  },
+  "hvacCabinTemp": {
+   "N": "68"
+  },
+  "hvacMode": {
+   "N": "2"
+  },
+  "hvacRecirc": {
+   "N": "0"
+  },
+  "hvacRemotePrecond": {
+   "N": "0"
+  },
+  "hvacTargetTemp": {
+   "N": "70"
+  },
+  "hvac_on": {
+   "N": "1"
+  },
+  "hydraulic_pressure": {
+   "N": "2081"
+  },
+  "idle_hours_total": {
+   "N": "7567"
+  },
+  "ignitionOn": {
+   "BOOL": false
+  },
+  "immobilizerActive": {
+   "N": "0"
+  },
+  "infoNavActive": {
+   "N": "0"
+  },
+  "infoPhoneConn": {
+   "N": "1"
+  },
+  "isCharging": {
+   "N": "0"
+  },
+  "is_ev": {
+   "BOOL": false
+  },
+  "keylessProximity": {
+   "N": "0"
+  },
+  "keyless_entry": {
+   "N": "1"
+  },
+  "laneDepartActive": {
+   "N": "1"
+  },
+  "laneDepartWarning": {
+   "N": "1"
+  },
+  "laneDepartureWarning": {
+   "N": "0"
+  },
+  "lat": {
+   "N": "47.62801"
+  },
+  "lateralAccel": {
+   "N": "-1.77"
+  },
+  "lateralAcceleration": {
+   "N": "0"
+  },
+  "leftFanSpeed": {
+   "N": "3"
+  },
+  "leftHeating": {
+   "N": "0"
+  },
+  "leftTemp": {
+   "N": "74.8"
+  },
+  "leftVent": {
+   "N": "1"
+  },
+  "lightsHazard": {
+   "N": "0"
+  },
+  "lightsTurnSignal": {
+   "N": "1"
+  },
+  "lng": {
+   "N": "-122.36701"
+  },
+  "ltTireTread": {
+   "N": "5.7"
+  },
+  "ltWindowPos": {
+   "N": "0"
+  },
+  "messageType": {
+   "S": "TELEMETRY"
+  },
+  "mirrorLFolded": {
+   "N": "0"
+  },
+  "mirrorLHeating": {
+   "N": "0"
+  },
+  "mirrorRFolded": {
+   "N": "0"
+  },
+  "mirrorRHeating": {
+   "N": "0"
+  },
+  "mirrorsAllFolded": {
+   "N": "0"
+  },
+  "navigation_active": {
+   "N": "0"
+  },
+  "odometer": {
+   "N": "50003.5"
+  },
+  "odometer2": {
+   "N": "863.5"
+  },
+  "oilPressure": {
+   "N": "29.5"
+  },
+  "oil_life": {
+   "N": "100"
+  },
+  "oil_press": {
+   "N": "0"
+  },
+  "otaAvailable": {
+   "N": "0"
+  },
+  "otaProgress": {
+   "N": "0"
+  },
+  "panicMode": {
+   "N": "0"
+  },
+  "parkAssistActive": {
+   "N": "1"
+  },
+  "parkBrakeActive": {
+   "N": "1"
+  },
+  "parking_brake": {
+   "N": "1"
+  },
+  "phoneConnected": {
+   "BOOL": true
+  },
+  "phone_use": {
+   "N": "1"
+  },
+  "pwrRemoteStart": {
+   "N": "0"
+  },
+  "rearDefroster": {
+   "N": "0"
+  },
+  "rearDistance": {
+   "N": "42.5"
+  },
+  "rearLightsOn": {
+   "N": "0"
+  },
+  "rearLocked": {
+   "N": "1"
+  },
+  "rearOpen": {
+   "N": "0"
+  },
+  "rearWiping": {
+   "N": "0"
+  },
+  "regenLevel": {
+   "N": "0"
+  },
+  "remoteStartActive": {
+   "N": "0"
+  },
+  "rightHeating": {
+   "N": "0"
+  },
+  "rightTemp": {
+   "N": "73.5"
+  },
+  "rtTireTread": {
+   "N": "6.8"
+  },
+  "rtTireTread2": {
+   "N": "7.8"
+  },
+  "rtWindowPos": {
+   "N": "0"
+  },
+  "rtWindowPos2": {
+   "N": "0"
+  },
+  "safetyAirbag": {
+   "N": "0"
+  },
+  "safetyHarshAcc": {
+   "N": "0"
+  },
+  "safetyHarshBrk": {
+   "N": "-1.4"
+  },
+  "safetyHarshTurn": {
+   "N": "0"
+  },
+  "safetySpeedViol": {
+   "N": "0"
+  },
+  "seat_heat_driver": {
+   "N": "0"
+  },
+  "seatbelt": {
+   "N": "1"
+  },
+  "seatbeltStatus": {
+   "BOOL": true
+  },
+  "shadePos": {
+   "N": "0"
+  },
+  "socCurrent": {
+   "N": "0"
+  },
+  "softwareVersion": {
+   "N": "1"
+  },
+  "speed": {
+   "N": "0"
+  },
+  "speedLimitViolated": {
+   "N": "0"
+  },
+  "stabControlActive": {
+   "N": "1"
+  },
+  "stability_control": {
+   "N": "1"
+  },
+  "steeringWheelHeat": {
+   "N": "0"
+  },
+  "sunroofPos": {
+   "N": "0"
+  },
+  "target_temp": {
+   "N": "70"
+  },
+  "timestamp": {
+   "N": "1790877436124"
+  },
+  "tireTempMaxExp": {
+   "N": "120"
+  },
+  "tireTreadDepth": {
+   "N": "9"
+  },
+  "tire_pressure_fl": {
+   "N": "32"
+  },
+  "tire_pressure_fr": {
+   "N": "31.9"
+  },
+  "tire_pressure_rl": {
+   "N": "32.1"
+  },
+  "tire_pressure_rr": {
+   "N": "31.9"
+  },
+  "tire_temp_max": {
+   "N": "120"
+  },
+  "tire_tread_fl": {
+   "N": "6.7"
+  },
+  "tire_tread_fr": {
+   "N": "10.4"
+  },
+  "tire_tread_rl": {
+   "N": "9.2"
+  },
+  "tire_tread_rr": {
+   "N": "14.7"
+  },
+  "tpmsFlPress": {
+   "N": "31.967829307599466"
+  },
+  "tpmsFlTemp": {
+   "N": "104"
+  },
+  "tpmsFrPress": {
+   "N": "31.907584434916682"
+  },
+  "tpmsFrTemp": {
+   "N": "109"
+  },
+  "tpmsRlPress": {
+   "N": "32.060872948311854"
+  },
+  "tpmsRlTemp": {
+   "N": "92"
+  },
+  "tpmsRrPress": {
+   "N": "31.90056475162606"
+  },
+  "tpmsRrTemp": {
+   "N": "129"
+  },
+  "tractBattCurrent": {
+   "N": "0"
+  },
+  "tractBattEnergy": {
+   "N": "0"
+  },
+  "tractBattRange": {
+   "N": "0"
+  },
+  "tractBattVoltage": {
+   "N": "0"
+  },
+  "traction_control": {
+   "N": "1"
+  },
+  "transCurrentGear": {
+   "N": "0"
+  },
+  "transDriveMode": {
+   "N": "1"
+  },
+  "transGearPos": {
+   "N": "2"
+  },
+  "tripId": {
+   "S": "VEH-MRDN-0011-1790877165588-fc264b"
+  },
+  "trunk_locked": {
+   "N": "1"
+  },
+  "tsrSign": {
+   "N": "0"
+  },
+  "tsrSpeedLimit": {
+   "N": "65"
+  },
+  "turboBoost": {
+   "N": "0"
+  },
+  "turbo_boost": {
+   "N": "0"
+  },
+  "turn_signal_active": {
+   "N": "1"
+  },
+  "typeIsEV": {
+   "N": "0"
+  },
+  "valetActive": {
+   "N": "0"
+  },
+  "valetSpeedLimit": {
+   "N": "25"
+  },
+  "vehicleId": {
+   "S": "MRDN0000000000013"
+  },
+  "vin": {
+   "S": "MRDN0000000000013"
+  },
+  "washerFluid": {
+   "N": "50"
+  },
+  "washer_fluid_level": {
+   "N": "63"
+  },
+  "wifiConn": {
+   "N": "1"
+  },
+  "wifi_connected": {
+   "N": "0"
+  },
+  "windowPos": {
+   "N": "0"
+  },
+  "windowsAllClosed": {
+   "N": "0"
+  },
+  "windows_up": {
+   "N": "0"
+  },
+  "wipingActive": {
+   "N": "0"
+  },
+  "wipingMode": {
+   "N": "0"
+  }
+ }
+}

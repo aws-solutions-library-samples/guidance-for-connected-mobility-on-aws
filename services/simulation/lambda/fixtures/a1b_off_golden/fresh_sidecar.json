@@ -1,0 +1,292 @@
+[
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":vid": "MRDN0000000000014"
+   },
+   "FilterExpression": "assignedVehicleId = :vid",
+   "ProjectionExpression": "driverId, safetyScore"
+  },
+  "op": "scan",
+  "resource": "cms-test-storage-drivers",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":t": "vehicle:VINTEST0001"
+   },
+   "IndexName": "targetArn-index",
+   "KeyConditionExpression": "targetArn = :t"
+  },
+  "op": "query",
+  "resource": "cms-test-campaigns",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   },
+   "ProjectionExpression": "vehicleId, vin, thingName, certificateId, certificateArn, certSecretArn, certSecretCertificateId"
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicle-certificates",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "endpointType": "iot:Data-ATS"
+  },
+  "op": "describe_endpoint",
+  "resource": null,
+  "service": "iot"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "fleetId": "demo-fleet-test",
+    "locationId": "loc-pdx-south"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-fleet-locations",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "desiredStatus": "RUNNING"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "desiredStatus": "STOPPED"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "desiredStatus": "STOPPED",
+   "family": "cms-test-fwe-agent"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "desiredStatus": "RUNNING",
+   "family": "cms-test-fwe-simulator"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "desiredStatus": "STOPPED",
+   "family": "cms-test-fwe-simulator"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeNames": {
+    "#s": "status"
+   },
+   "ExpressionAttributeValues": {
+    ":running": "RUNNING",
+    ":t": "vehicle:VINTEST0001"
+   },
+   "FilterExpression": "#s = :running",
+   "IndexName": "targetArn-index",
+   "KeyConditionExpression": "targetArn = :t"
+  },
+  "op": "query",
+  "resource": "cms-test-campaigns",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "capacityProviderStrategy": [],
+   "cluster": "test-cluster",
+   "overrides": {
+    "containerOverrides": [
+     {
+      "environment": [
+       {
+        "name": "CERT_SECRET_ARN",
+        "value": "arn:aws:secretsmanager:us-west-2:111111111111:secret:cms/test/vehicle-cert/MRDN0000000000014-AbCdEf"
+       },
+       {
+        "name": "EXPECTED_CERTIFICATE_ID",
+        "value": "abc1234567890abcdef"
+       }
+      ],
+      "name": "cert-init"
+     },
+     {
+      "environment": [
+       {
+        "name": "VEHICLE_NAME",
+        "value": "VINTEST0001"
+       },
+       {
+        "name": "CAN_BUS0",
+        "value": "vcan0"
+       },
+       {
+        "name": "ENDPOINT_URL",
+        "value": "test.iot.test"
+       },
+       {
+        "name": "TOPIC_PREFIX",
+        "value": "cms/fleetwise/"
+       }
+      ],
+      "name": "fwe-agent"
+     },
+     {
+      "command": [
+       "python3",
+       "realtime_telemetry_simulator.py",
+       "--mode",
+       "can",
+       "--skip-mqtt",
+       "--commands-mqtt",
+       "--trips",
+       "0",
+       "--vehicles",
+       "1",
+       "--vehicle-config",
+       "[{\"vehicleId\": \"MRDN0000000000014\", \"vin\": \"VINTEST0001\", \"fuelType\": \"electric\"}]",
+       "--city-lat",
+       "45.49",
+       "--city-lng",
+       "-122.66"
+      ],
+      "environment": [
+       {
+        "name": "CAN_BUS0",
+        "value": "vcan0"
+       }
+      ],
+      "name": "vehicle-ecu"
+     }
+    ]
+   },
+   "startedBy": "cms-start-agent",
+   "taskDefinition": "cms-test-fwe-agent"
+  },
+  "op": "run_task",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":i": {
+     "agentTaskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-aaa",
+     "chargePlan": null,
+     "city": "seattle",
+     "cityLat": null,
+     "cityLng": null,
+     "maintenanceScenarios": [],
+     "maxCoolantC": null,
+     "maxOilC": null,
+     "minSocPct": null,
+     "progressiveDegradation": true,
+     "randomMaintenanceRate": "0.0",
+     "requestedAt": "2024-01-01T00:00:00+00:00",
+     "routeLength": 0,
+     "safetyRate": null,
+     "safetyScenarios": [],
+     "scenario": "",
+     "scenarioSeed": "1455161157.0",
+     "simulationId": "00010203",
+     "startOdometerMi": null,
+     "startSocPct": null,
+     "startTreadMm": null,
+     "tripMiles": null,
+     "tripsCount": 1,
+     "uds_dtc_map": ""
+    }
+   },
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   },
+   "UpdateExpression": "SET tripIntent = :i"
+  },
+  "op": "update_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Item": {
+    "agentTaskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-aaa",
+    "config": "{\"mode\": \"fwe\", \"trips\": 1, \"vehicles\": [{\"vehicleId\": \"MRDN0000000000014\", \"vin\": \"VINTEST0001\", \"fuelType\": \"electric\"}], \"scenario\": \"\", \"city\": \"seattle\", \"progressiveDegradation\": true, \"_agent_task_arn\": \"arn:aws:ecs:us-west-2:111:task/cl/agent-aaa\"}",
+    "simulationId": "00010203",
+    "startTime": "2024-01-01T00:00:00+00:00",
+    "status": "intent_pending",
+    "taskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-aaa",
+    "tripsAtStart": 42,
+    "ttl": 1704153600,
+    "vehicleIdForTrips": "MRDN0000000000014"
+   }
+  },
+  "op": "put_item",
+  "resource": "cms-test-simulations",
+  "service": "dynamodb"
+ }
+]

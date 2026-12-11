@@ -1,0 +1,66 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Per-model decoder manifest content configuration.
+# Spec: .kiro/specs/2026-12-01-fwe-per-model-manifests § D4
+#
+# Top-level alwaysKeep: signals added to every non-baseline manifest regardless of group.
+# - 300–324: Vehicle.MultiRisingEdgeTrigger (324) and D10 fault/status signals (300–323).
+#   324 is a CUSTOM_DECODING_SIGNAL row; Meridian manifests need it for 2a trigger names.
+# - 901–909: DTC signals; generator-added, not SIGNAL_DECODER# rows.
+alwaysKeep:
+  ranges:
+    - [300, 324]
+    - [901, 909]
+    - [1300, 1350]
+
+models:
+  # Baseline model: keeps every row; no group filter applied.
+  CMS-FLEET-MODEL:
+    baseline: true
+    decoderManifestRef: cms-fleet-v3
+
+  # Hybrid: superset of EV + ICE signal groups. All 287 baseline rows kept.
+  MERIDIAN-AZIMUTH:
+    powertrain: HYBRID
+    decoderManifestRef: meridian-azimuth-v1
+
+  # EV models: keep EV signal groups plus override 282 (Vehicle.Powertrain.Transmission.DriveMode).
+  MERIDIAN-WINDROSE:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-windrose-v1
+
+  MERIDIAN-TRAILWIND:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-trailwind-v1
+
+  MERIDIAN-CRESTWIND:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-crestwind-v1
+
+  MERIDIAN-ZEPHYR:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-zephyr-v1
+
+  # ICE gasoline: keep ICE signal groups plus override 45 (Vehicle.Powertrain.Battery.Voltage —
+  # the 12 V battery, catalogued under ev_charging but present on all vehicles).
+  MERIDIAN-MISTRAL:
+    powertrain: ICE_GASOLINE
+    keepSignals: [45]
+    dropSignals: []
+    decoderManifestRef: meridian-mistral-v1
+
+  # ICE diesel: same 45 override as gasoline.
+  MERIDIAN-SIROCCO:
+    powertrain: ICE_DIESEL
+    keepSignals: [45]
+    dropSignals: []
+    decoderManifestRef: meridian-sirocco-v1

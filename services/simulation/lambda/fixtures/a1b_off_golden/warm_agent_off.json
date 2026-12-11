@@ -1,0 +1,179 @@
+[
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":vid": "MRDN0000000000014"
+   },
+   "FilterExpression": "assignedVehicleId = :vid",
+   "ProjectionExpression": "driverId, safetyScore"
+  },
+  "op": "scan",
+  "resource": "cms-test-storage-drivers",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":t": "vehicle:VINTEST0001"
+   },
+   "IndexName": "targetArn-index",
+   "KeyConditionExpression": "targetArn = :t"
+  },
+  "op": "query",
+  "resource": "cms-test-campaigns",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   },
+   "ProjectionExpression": "vehicleId, vin, thingName, certificateId, certificateArn, certSecretArn, certSecretCertificateId"
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicle-certificates",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "endpointType": "iot:Data-ATS"
+  },
+  "op": "describe_endpoint",
+  "resource": null,
+  "service": "iot"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster"
+  },
+  "op": "list_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "tasks": [
+    "arn:aws:ecs:us-west-2:111:task/cl/agent-running"
+   ]
+  },
+  "op": "describe_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeNames": {
+    "#s": "status"
+   },
+   "ExpressionAttributeValues": {
+    ":running": "RUNNING",
+    ":t": "vehicle:VINTEST0001"
+   },
+   "FilterExpression": "#s = :running",
+   "IndexName": "targetArn-index",
+   "KeyConditionExpression": "targetArn = :t"
+  },
+  "op": "query",
+  "resource": "cms-test-campaigns",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "cluster": "test-cluster",
+   "tasks": [
+    "arn:aws:ecs:us-west-2:111:task/cl/agent-running"
+   ]
+  },
+  "op": "describe_tasks",
+  "resource": null,
+  "service": "ecs"
+ },
+ {
+  "kwargs": {
+   "ExpressionAttributeValues": {
+    ":i": {
+     "agentTaskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-running",
+     "chargePlan": null,
+     "city": "",
+     "cityLat": null,
+     "cityLng": null,
+     "maintenanceScenarios": [],
+     "maxCoolantC": null,
+     "maxOilC": null,
+     "minSocPct": null,
+     "progressiveDegradation": false,
+     "randomMaintenanceRate": "0.0",
+     "requestedAt": "2024-01-01T00:00:00+00:00",
+     "routeLength": 0,
+     "safetyRate": null,
+     "safetyScenarios": [],
+     "scenario": "",
+     "scenarioSeed": "1455161157.0",
+     "simulationId": "00010203",
+     "startOdometerMi": null,
+     "startSocPct": null,
+     "startTreadMm": null,
+     "tripMiles": null,
+     "tripsCount": 1,
+     "uds_dtc_map": ""
+    }
+   },
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   },
+   "UpdateExpression": "SET tripIntent = :i"
+  },
+  "op": "update_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Key": {
+    "vehicleId": "MRDN0000000000014"
+   }
+  },
+  "op": "get_item",
+  "resource": "cms-test-storage-vehicles",
+  "service": "dynamodb"
+ },
+ {
+  "kwargs": {
+   "Item": {
+    "agentTaskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-running",
+    "config": "{\"mode\": \"fwe\", \"trips\": 1, \"vehicles\": [{\"vehicleId\": \"MRDN0000000000014\", \"vin\": \"VINTEST0001\", \"fuelType\": \"electric\"}], \"realistic_bus\": \"off\", \"scenario\": \"\", \"_agent_task_arn\": \"arn:aws:ecs:us-west-2:111:task/cl/agent-running\"}",
+    "simulationId": "00010203",
+    "startTime": "2024-01-01T00:00:00+00:00",
+    "status": "intent_pending",
+    "taskArn": "arn:aws:ecs:us-west-2:111:task/cl/agent-running",
+    "tripsAtStart": 42,
+    "ttl": 1704153600,
+    "vehicleIdForTrips": "MRDN0000000000014"
+   }
+  },
+  "op": "put_item",
+  "resource": "cms-test-simulations",
+  "service": "dynamodb"
+ }
+]

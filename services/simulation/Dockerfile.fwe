@@ -1,0 +1,295 @@
+FROM ubuntu:22.04 AS builder
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y git sudo
+
+# FWE v1.3.5 (2026-05-21; tag commit below). Upstream is in maintenance mode since
+# v1.3.3. v1.3.2 -> v1.3.5 changes, in what CMS builds: a re-sent Last Known State
+# template with an existing ID now replaces the held one (was skipped), plus a root-CA
+# change in the S3 credentials provider, which CMS does not compile (no S3 feature).
+# Of the five files the patches below edit, only IoTFleetWiseEngine.cpp changed, away
+# from patch 1's lines; every anchor count is the same. See docs/tech.md "FWE agent v1.3.2 -> v1.3.5" (spec 2026-12-01-fwe-agent-v1-3-5).
+ARG FWE_VERSION=v1.3.5
+ARG FWE_COMMIT=d5933ee25f097f95f991fb66b243f88637705ddc
+WORKDIR /build
+RUN git clone --depth 1 --branch ${FWE_VERSION} https://github.com/aws/aws-iot-fleetwise-edge.git
+WORKDIR /build/aws-iot-fleetwise-edge
+
+# Fail-fast: the tag must still name the commit the patches were checked against.
+# A tag can be moved upstream; a moved tag would otherwise build unreviewed source.
+RUN test "$(git rev-parse HEAD)" = "${FWE_COMMIT}" \
+    || (echo "ERROR: ${FWE_VERSION} is $(git rev-parse HEAD), expected ${FWE_COMMIT}" && exit 1)
+
+# Every patch below has a fail-fast check that COUNTS what it changed, before and
+# after. A sed whose pattern no longer matches exits 0 and ships an unpatched
+# binary, and a presence check can pass against unpatched source.
+
+# Patch 1: remove command response accepted/rejected subscriptions (cause 143 errors with custom prefix)
+# These are multi-line assignments so we delete the assignment line and the following createReceiver line
+RUN test "$(grep -c 'receiverAcceptedCommandResponse =$' src/IoTFleetWiseEngine.cpp)" = "1" \
+    && test "$(grep -c 'receiverRejectedCommandResponse =$' src/IoTFleetWiseEngine.cpp)" = "1" \
+    && test "$(grep -c 'createReceiver( mTopicConfig->commandResponseAcceptedTopic );' src/IoTFleetWiseEngine.cpp)" = "1" \
+    && test "$(grep -c 'createReceiver( mTopicConfig->commandResponseRejectedTopic );' src/IoTFleetWiseEngine.cpp)" = "1" \
+    || (echo 'ERROR: patch 1 anchors changed; expected one accepted and one rejected command-response receiver in IoTFleetWiseEngine.cpp' && exit 1)
+RUN sed -i '/receiverAcceptedCommandResponse =$/{N;d;}' src/IoTFleetWiseEngine.cpp \
+    && sed -i '/receiverRejectedCommandResponse =$/{N;d;}' src/IoTFleetWiseEngine.cpp
+RUN test "$(grep -c 'commandResponseAcceptedTopic' src/IoTFleetWiseEngine.cpp)" = "0" \
+    && test "$(grep -c 'commandResponseRejectedTopic' src/IoTFleetWiseEngine.cpp)" = "0" \
+    || (echo 'ERROR: patch 1 did not apply; a command-response receiver is still created' && exit 1)
+
+# Patch 2: extend RemoteDiagnosticDataSource::mSignalNames from 3 hardcoded entries
+# (ECU1/ECU2/ECU3) to 9, matching our 9-ECU decoder manifest (CP3) + static config
+# (CP6). FWE v1.3.2 through v1.3.5 hardcode this list in the header — there's no
+# runtime configuration for it. Without this patch, DTC_QUERY on signals ECU4_DTC_INFO
+# through ECU9_DTC_INFO silently returns FetchErrorCode::SIGNAL_NOT_FOUND.
+#
+# See RemoteDiagnosticDataSource.cpp::DTC_QUERY: it iterates `mSignalNames`
+# calling NamedSignalDataSource::getNamedSignalID on each, matching the first
+# entry whose resolved ID equals the received signal ID. So if signal 904
+# (Vehicle.ECU4.DTC_INFO) gets fetched but "Vehicle.ECU4.DTC_INFO" isn't in
+# mSignalNames, the loop exits with found=false and logs "No decoding rules set".
+#
+# Upstream issue tracking: none filed yet — a demo-specific limitation. If a newer
+# FWE makes the list configurable, the sed stops matching and the count check below
+# fails the build: remove the patch then, don't loosen the check.
+RUN sed -i 's#std::vector<std::string> mSignalNames{ "Vehicle.ECU1.DTC_INFO", "Vehicle.ECU2.DTC_INFO", "Vehicle.ECU3.DTC_INFO" };#std::vector<std::string> mSignalNames{ "Vehicle.ECU1.DTC_INFO", "Vehicle.ECU2.DTC_INFO", "Vehicle.ECU3.DTC_INFO", "Vehicle.ECU4.DTC_INFO", "Vehicle.ECU5.DTC_INFO", "Vehicle.ECU6.DTC_INFO", "Vehicle.ECU7.DTC_INFO", "Vehicle.ECU8.DTC_INFO", "Vehicle.ECU9.DTC_INFO" };#' include/aws/iotfleetwise/RemoteDiagnosticDataSource.h
+
+# Fail-fast: exactly one mSignalNames line, and it names all nine ECUs.
+RUN test "$(grep -c 'mSignalNames{ "Vehicle.ECU1.DTC_INFO", "Vehicle.ECU2.DTC_INFO", "Vehicle.ECU3.DTC_INFO", "Vehicle.ECU4.DTC_INFO", "Vehicle.ECU5.DTC_INFO", "Vehicle.ECU6.DTC_INFO", "Vehicle.ECU7.DTC_INFO", "Vehicle.ECU8.DTC_INFO", "Vehicle.ECU9.DTC_INFO" };' include/aws/iotfleetwise/RemoteDiagnosticDataSource.h)" = "1" \
+    && test "$(grep -c 'mSignalNames{' include/aws/iotfleetwise/RemoteDiagnosticDataSource.h)" = "1" \
+    || (echo 'ERROR: patch 2 (mSignalNames) did not apply; FWE source may have changed.' && exit 1)
+
+# Patch 3: set mIsExtendedId=true for 29-bit extended CAN IDs (> 0x7FF).
+# openCANChannelPort() builds ISOTPOverCANSenderReceiverOptions but never
+# sets mIsExtendedId, so the linux can-isotp bind() call uses standard-ID
+# format for all ECUs. ECU9 uses 29-bit IDs (0x18DA09F1 / 0x18DAF109),
+# which are silently rejected by the kernel without CAN_ISOTP_EXTENDED_FORMAT.
+# Fix: after setting mSourceCANId, also set mIsExtendedId based on whether
+# the source ID exceeds the 11-bit standard-ID range (0x7FF).
+# See: ISOTPOverCANOptions.h — mIsExtendedId is already wired into the
+# setsockopt call, so this is the only line needed.
+RUN sed -i 's/optionsECU\.mP2TimeoutMs = 10000;/optionsECU.mP2TimeoutMs = 10000;\n    optionsECU.mIsExtendedId = ( optionsECU.mSourceCANId > 0x7FFU );/' \
+    src/ExampleUDSInterface.cpp
+
+# Fail-fast: exactly one mIsExtendedId line in the UDS interface, and it is ours
+# (upstream sets none in this file).
+RUN test "$(grep -c 'optionsECU.mIsExtendedId = ( optionsECU.mSourceCANId > 0x7FFU );' src/ExampleUDSInterface.cpp)" = "1" \
+    && test "$(grep -c 'mIsExtendedId' src/ExampleUDSInterface.cpp)" = "1" \
+    || (echo 'ERROR: patch 3 (mIsExtendedId) did not apply.' && exit 1)
+
+# Store and forward needs aws/device-storelibrary-cpp, which install-deps-native.sh
+# clones by tag (VERSION_DEVICE_STORELIBRARY_CPP) and deletes after building. Pin it by
+# commit too: the versions file must still name 1.0.0, and `git ls-remote <url> 1.0.0`
+# must return exactly the tag line naming the commit checked for spec
+# 2026-12-02-fwe-agent-feature-flags (D2). Exactly one line: upstream's `git clone -b`
+# would prefer a branch named 1.0.0 over the tag. The check shares the install-deps RUN,
+# so it can never come from a cached layer while the clone runs again; it still runs
+# seconds before upstream's clone rather than on it, and that window is accepted.
+ARG STORELIB_VERSION=1.0.0
+ARG STORELIB_COMMIT=71f1068eec3d782392d1642a617b35ac909d02de
+RUN test "$(grep -c '^export VERSION_DEVICE_STORELIBRARY_CPP="1.0.0"$' tools/install-deps-versions.sh)" = "1" \
+    || (echo 'ERROR: install-deps-versions.sh no longer pins store library 1.0.0' && exit 1)
+
+# SOME/IP (spec 2026-12-02-fwe-edge-interfaces D7) adds vsomeip, the two CommonAPI runtimes,
+# pybind11 and two CommonAPI code-generator zips. fwe_build/check_someip_pins.sh checks, in the same
+# RUN as the install, that install-deps-versions.sh still names the reviewed versions and that each
+# tag still resolves to exactly the reviewed commit. The generator zips are downloaded inside
+# install-deps-native.sh and unzipped right away, so their SHA-256 check is inserted into that script
+# after each wget, ending in `|| exit 1` so a failed download or a failed check stops the script (under
+# set -e a failure in a non-final && position would not).
+# Pins, sources and dates: docs/tech.md § "FWE edge interfaces".
+RUN test "$(grep -c '^        wget -q https://github.com/COVESA/capicxx-core-tools/releases/download/${VERSION_COMMON_API_GENERATOR}/commonapi_core_generator.zip$' tools/install-deps-native.sh)" = "1" \
+    && test "$(grep -c '^        wget -q https://github.com/COVESA/capicxx-someip-tools/releases/download/${VERSION_COMMON_API_GENERATOR}/commonapi_someip_generator.zip$' tools/install-deps-native.sh)" = "1" \
+    || (echo 'ERROR: the CommonAPI generator downloads in install-deps-native.sh changed; re-check their checksums' && exit 1)
+RUN sed -i 's#^\(        wget -q https://github.com/COVESA/capicxx-core-tools/.*/commonapi_core_generator\.zip\)$#\1 \&\& echo "ffe593c94f98078edcddcfd322f2cda34c0433f978c912c8e5db803a4a118702  commonapi_core_generator.zip" | sha256sum -c - || exit 1#' tools/install-deps-native.sh \
+    && sed -i 's#^\(        wget -q https://github.com/COVESA/capicxx-someip-tools/.*/commonapi_someip_generator\.zip\)$#\1 \&\& echo "587123eaf7d4b95fab83fd6667076a71195f04364e066d53124ba7ebec69f859  commonapi_someip_generator.zip" | sha256sum -c - || exit 1#' tools/install-deps-native.sh
+RUN test "$(grep -c 'commonapi_core_generator.zip \&\& echo "ffe593c94f98078edcddcfd322f2cda34c0433f978c912c8e5db803a4a118702  commonapi_core_generator.zip" | sha256sum -c - || exit 1$' tools/install-deps-native.sh)" = "1" \
+    && test "$(grep -c 'commonapi_someip_generator.zip \&\& echo "587123eaf7d4b95fab83fd6667076a71195f04364e066d53124ba7ebec69f859  commonapi_someip_generator.zip" | sha256sum -c - || exit 1$' tools/install-deps-native.sh)" = "1" \
+    || (echo 'ERROR: the generator checksum lines were not inserted into install-deps-native.sh' && exit 1)
+COPY fwe_build/check_someip_pins.sh /tmp/
+
+# Install build dependencies (plus the store library, for store and forward, and the SOME/IP stack)
+RUN (test "$(git ls-remote https://github.com/aws/device-storelibrary-cpp.git ${STORELIB_VERSION})" = "$(printf '%s\trefs/tags/%s' "${STORELIB_COMMIT}" "${STORELIB_VERSION}")" \
+        || (echo "ERROR: store library ${STORELIB_VERSION} no longer resolves to exactly the tag at ${STORELIB_COMMIT}" && exit 1)) \
+    && sh /tmp/check_someip_pins.sh \
+    && ./tools/install-deps-native.sh --with-store-and-forward-support --with-someip-support
+
+# Patch 4: close the ISO-TP socket on the UDS request error paths.
+#
+# ExampleUDSInterface::executeRequest() opens one ISO-TP socket per UDS request,
+# then returns false on a sendPDU()/receivePDU() failure WITHOUT calling
+# disconnect(). ~ISOTPOverCANSenderReceiver() is `= default`, so nothing closes
+# the descriptor. Every DTC read that an ECU does not answer — the normal case for
+# a no-fault poll — leaks one bound socket, and each one pins ~256 KB of
+# unreclaimable kernel memory (two 66000-byte buffers in struct isotp_sock land in
+# the order-6 kmalloc cache). Measured ~185/hour on this simulation host: after
+# ~2.5 days the kernel has 3.09 GB SUnreclaim, socket() starts failing with ENOMEM,
+# and UDS fault injection stops while ECS still reports the host healthy.
+# ISOTPOverCANSenderReceiver::connect() has the same omission on its setsockopt
+# failure return.
+#
+# Issue: issues/2026-08-04-can-rcvlist-orphaned-filter-leak/
+# Spec:  .kiro/specs/2026-09-28-fwe-host-isotp-leak/ (D5)
+#
+# Applied with `git apply` rather than sed: three separate hunks across two files,
+# and a silently non-matching sed is how a patch ships as a no-op. Placed after
+# install-deps-native.sh so editing the patch does not invalidate the dependency
+# layer. The same diff is the upstream PR — see fwe_patches/README.md.
+COPY fwe_patches/0004-close-isotp-socket-on-uds-error-paths.patch /tmp/
+RUN git apply --verbose /tmp/0004-close-isotp-socket-on-uds-error-paths.patch
+
+# Fail-fast: confirm patch 4 landed, by COUNT not presence.
+# `grep -q disconnect` would pass against unpatched source — the success path
+# already calls disconnect() — so the check counts occurrences: 3 in the UDS
+# interface (1 pre-existing success path + 2 new error paths) and 2 closes in the
+# sender/receiver (1 pre-existing bind failure + 1 new setsockopt failure).
+RUN test "$(grep -c 'phyInfo.isotpSenderReceiver->disconnect();' src/ExampleUDSInterface.cpp)" = "3" \
+    || (echo 'ERROR: patch 4 did not apply — expected 3 disconnect() calls in ExampleUDSInterface.cpp' && exit 1)
+RUN test "$(grep -c 'close( mSocket );' src/ISOTPOverCANSenderReceiver.cpp)" = "2" \
+    || (echo 'ERROR: patch 4 did not apply — expected 2 close( mSocket ) calls in ISOTPOverCANSenderReceiver.cpp' && exit 1)
+
+# Patch 5: store and forward without IoT Jobs.
+#
+# With FWE_FEATURE_STORE_AND_FORWARD and persistency on (CMS passes --persistency-path),
+# IoTFleetWiseEngine always creates eight receivers on IoT Jobs topics and constructs
+# IoTJobsDataRequestHandler. One topic, $aws/events/job/+/cancellation_in_progress,
+# ignores jobsTopicPrefix. CMS's device policy grants none of them, so upstream logs a
+# rejected subscription for each on every retry, forever, and the edge carries an IoT
+# Jobs code path the scope rule excludes (PRD: nothing may make the edge depend on IoT
+# Jobs). The patch deletes both blocks; StreamManager and StreamForwarder stay, so
+# partitions and upload conditions evaluated on the car work as before. Only on-demand
+# upload through IoT Jobs is gone.
+#
+# Spec: .kiro/specs/2026-12-02-fwe-agent-feature-flags/ (D3). Applied after
+# install-deps-native.sh, like patch 4, so editing it keeps the dependency layer.
+COPY fwe_patches/0005-no-iot-jobs-on-demand-upload.patch /tmp/
+RUN git apply --verbose /tmp/0005-no-iot-jobs-on-demand-upload.patch
+
+# Fail-fast: no Jobs-topic receiver and no Jobs handler left (8 and 1 before), and
+# store and forward itself still constructed once each.
+RUN test "$(grep -c 'mTopicConfig->[a-zA-Z]*[Jj]ob' src/IoTFleetWiseEngine.cpp)" = "0" \
+    && test "$(grep -c 'IoTJobsDataRequestHandler>(' src/IoTFleetWiseEngine.cpp)" = "0" \
+    && test "$(grep -c 'make_unique<Aws::IoTFleetWise::Store::StreamManager>(' src/IoTFleetWiseEngine.cpp)" = "1" \
+    && test "$(grep -c 'make_unique<Aws::IoTFleetWise::Store::StreamForwarder>(' src/IoTFleetWiseEngine.cpp)" = "1" \
+    || (echo 'ERROR: patch 5 did not apply; an IoT Jobs receiver or handler is still created, or store and forward was removed' && exit 1)
+
+# Patch 6: a window-function-only condition must not be static.
+#
+# In buildExpressionNodeMapAndVector (src/InspectionMatrixExtractor.cpp:209-212),
+# isStaticCondition starts true and is only reset to false for SIGNAL nodes.
+# A WINDOW_FUNCTION node carries its signal ID in the node itself — it has no
+# SIGNAL child — so a condition like `last_window_avg(signal(66), 5000) > 20`
+# (tree: COMPARE_BIGGER(WINDOW_FUNCTION(66, LAST_WINDOW_AVG), 20.0)) stays static.
+# A static condition is evaluated once at matrix handover (evaluateStaticCondition,
+# CollectionInspectionEngine.cpp:223-227), when the window has no data, so the result
+# is false. The re-evaluation path at :637 is guarded by `!isStaticCondition`, so
+# even though window updates set mConditionsWithInputSignalChanged, the condition is
+# never re-examined and never fires.
+#
+# Fix: treat WINDOW_FUNCTION like SIGNAL in that check (3 lines in one file).
+#
+# Issue: issues/2026-12-05-fwe-window-condition-never-fires/
+# Spec:  .kiro/specs/2026-12-02-fwe-campaign-expressiveness/
+COPY fwe_patches/0006-window-function-condition-not-static.patch /tmp/
+RUN git apply --verbose /tmp/0006-window-function-condition-not-static.patch
+
+# Fail-fast: confirm patch 6 landed, by COUNT not presence.
+# ExpressionNodeType::WINDOW_FUNCTION does not appear in InspectionMatrixExtractor.cpp
+# before the patch (0 occurrences in d5933ee25f09); it appears exactly once after.
+RUN test "$(grep -c 'ExpressionNodeType::WINDOW_FUNCTION' src/InspectionMatrixExtractor.cpp)" = "1" \
+    || (echo 'ERROR: patch 6 did not apply — expected 1 WINDOW_FUNCTION in InspectionMatrixExtractor.cpp' && exit 1)
+
+# Patch 7: SOME/IP without Device Shadow.
+#
+# With FWE_FEATURE_SOMEIP, IoTFleetWiseEngine constructs DeviceShadowOverSomeip and subscribes to
+# deviceShadowTopicPrefix + "#" whenever staticConfig has a deviceShadowOverSomeip member. Upstream's
+# config has none, but one key would turn it on, and the edge must not depend on AWS IoT Device Shadow
+# (PRD § Scope rule). The patch deletes that bootstrap block; the SOME/IP data source and command
+# dispatcher stay.
+#
+# Spec: .kiro/specs/2026-12-02-fwe-edge-interfaces/ (D8). Applied after patch 5, which edits the same
+# file, and after 2a's patch 6.
+COPY fwe_patches/0007-no-device-shadow-over-someip.patch /tmp/
+RUN git apply --verbose /tmp/0007-no-device-shadow-over-someip.patch
+
+# Fail-fast: no Device Shadow proxy and no shadow-topic receiver (1 and 1 before), and the SOME/IP
+# data source and command dispatcher still constructed once each.
+RUN test "$(grep -c 'make_shared<DeviceShadowOverSomeip>(' src/IoTFleetWiseEngine.cpp)" = "0" \
+    && test "$(grep -c 'deviceShadowPrefix + "#"' src/IoTFleetWiseEngine.cpp)" = "0" \
+    && test "$(grep -c 'make_unique<SomeipDataSource>(' src/IoTFleetWiseEngine.cpp)" = "1" \
+    && test "$(grep -c 'make_shared<SomeipCommandDispatcher>(' src/IoTFleetWiseEngine.cpp)" = "1" \
+    || (echo 'ERROR: patch 7 did not apply; Device Shadow over SOME/IP is still constructed, or SOME/IP collection or commands were removed' && exit 1)
+
+# Build with remote commands, LKS, the UDS-DTC example interface, the custom function
+# examples, store and forward and SOME/IP (FWE's example interface; patch 7 removes its
+# Device Shadow part). Not with Greengrass, ROS 2 / vision system data or the Python script
+# engine (S3 + credentials provider): the scope rule keeps the edge off other AWS IoT services.
+# --with-uds-dtc-example compiles in the ExampleUDSInterface + DTC_QUERY custom function
+# which the CampaignSyncProcessor emits as signalsToFetch actions. Without it, FWE will
+# silently ignore DTC_QUERY campaign actions even though the decoder manifest has the
+# CUSTOM_DECODING_SIGNAL entries pointing at the UDS_DTC interface.
+# --with-custom-function-examples registers abs, min, max, pow, log, ceil, floor and
+# MULTI_RISING_EDGE_TRIGGER. --with-store-and-forward-support compiles src/snf/ and links
+# the store library (static). --with-someip-support also builds someipigen.so, the SOME/IP
+# simulator module (tools/someipigen/), from the same generated code.
+RUN ./tools/build-fwe-native.sh --with-remote-commands-support --with-lks-support --with-uds-dtc-example \
+    --with-custom-function-examples --with-store-and-forward-support --with-someip-support
+
+# --- Final image (same structure as official) ---
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y ca-certificates iproute2 jq python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# The agent binary lives in /usr/libexec; /usr/bin/aws-iot-fleetwise-edge is CMS's launcher, which
+# starts the SOME/IP simulator and then execs the binary (spec 2026-12-02-fwe-edge-interfaces D7).
+COPY --from=builder /build/aws-iot-fleetwise-edge/build/aws-iot-fleetwise-edge /usr/libexec/aws-iot-fleetwise/
+COPY fwe_someip/cms-fwe-launcher.sh /usr/bin/aws-iot-fleetwise-edge
+COPY --from=builder /build/aws-iot-fleetwise-edge/tools/someipigen/someipigen.so /usr/lib/cms-someip/
+COPY fwe_someip/cms_someip_sim.py /usr/lib/cms-someip/
+COPY fwe_someip/vsomeip.conf /usr/share/cms-someip/vsomeip.json
+COPY fwe_someip/commonapi.ini /usr/share/cms-someip/
+COPY --from=builder /build/aws-iot-fleetwise-edge/tools/configure-fwe.sh /usr/bin/
+COPY --from=builder /build/aws-iot-fleetwise-edge/tools/container/start-fwe.sh /usr/bin/
+COPY --from=builder /build/aws-iot-fleetwise-edge/configuration/static-config.json /usr/share/aws-iot-fleetwise/
+COPY --from=builder /build/aws-iot-fleetwise-edge/LICENSE /usr/share/doc/aws-iot-fleetwise-edge/
+COPY --from=builder /build/aws-iot-fleetwise-edge/THIRD-PARTY-LICENSES /usr/share/doc/aws-iot-fleetwise-edge/
+
+# Two agent settings travel in the image, so a new agent image needs no task-definition
+# change (spec 2026-12-02-fwe-agent-feature-flags D4):
+# - ENABLE_NAMED_SIGNAL_INTERFACE: configure-fwe.sh reads its options from the
+#   environment first, and this one adds {"interfaceId": "NAMED_SIGNAL", "type":
+#   "namedSignalInterface"}. MULTI_RISING_EDGE_TRIGGER reports which condition fired
+#   through it (Vehicle.MultiRisingEdgeTrigger).
+# - staticConfig.storeAndForward: forward stored records at 10 per second at most.
+#   FWE's default (100) equals IoT Core's 100 publishes per second per connection,
+#   which live uploads and check-ins share. configure-fwe.sh copies staticConfig
+#   through from this file.
+ENV ENABLE_NAMED_SIGNAL_INTERFACE=true
+# SOME/IP (spec 2026-12-02-fwe-edge-interfaces D7): configure-fwe.sh adds someipCollectionInterface
+# and someipCommandInterface (both interface ID SOMEIP). vsomeip runs local-only: its config sets no
+# unicast address, so the agent and the simulator talk over UNIX sockets in this container's /tmp.
+ENV ENABLE_SOMEIP_INTERFACE=true \
+    VSOMEIP_CONFIGURATION=/usr/share/cms-someip/vsomeip.json \
+    COMMONAPI_CONFIG=/usr/share/cms-someip/commonapi.ini \
+    PYTHONPATH=/usr/lib/cms-someip
+RUN jq '.staticConfig.storeAndForward = {"forwardMaxTokens": 10, "forwardTokenRefillsPerSecond": 10}' \
+        /usr/share/aws-iot-fleetwise/static-config.json > /tmp/static-config.json \
+    && mv /tmp/static-config.json /usr/share/aws-iot-fleetwise/static-config.json
+RUN test "$(jq -c .staticConfig.storeAndForward /usr/share/aws-iot-fleetwise/static-config.json)" = '{"forwardMaxTokens":10,"forwardTokenRefillsPerSecond":10}' \
+    || (echo 'ERROR: storeAndForward settings missing from static-config.json' && exit 1)
+# Condition-based fetches trigger at most once per 5 s per fetch (spec 2026-12-02-fwe-edge-interfaces
+# D5; deployment/config/fwe_agent.yaml fetch.min_trigger_interval_ms). FWE's default is 1000 ms.
+RUN jq '.staticConfig.internalParameters.minFetchTriggerIntervalMs = 5000' \
+        /usr/share/aws-iot-fleetwise/static-config.json > /tmp/static-config.json \
+    && mv /tmp/static-config.json /usr/share/aws-iot-fleetwise/static-config.json
+RUN test "$(jq -c .staticConfig.internalParameters.minFetchTriggerIntervalMs /usr/share/aws-iot-fleetwise/static-config.json)" = '5000' \
+    || (echo 'ERROR: minFetchTriggerIntervalMs missing from static-config.json' && exit 1)
+RUN chmod 0755 /usr/bin/aws-iot-fleetwise-edge \
+    && test -x /usr/libexec/aws-iot-fleetwise/aws-iot-fleetwise-edge \
+    && python3 -c "import sys; sys.path.insert(0, '/usr/lib/cms-someip'); import someipigen" \
+    || (echo 'ERROR: launcher, agent binary or someipigen module unusable in the final image' && exit 1)
+
+ENTRYPOINT ["/usr/bin/start-fwe.sh"]

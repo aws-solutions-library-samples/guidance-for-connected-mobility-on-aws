@@ -1,0 +1,513 @@
+{
+  "patterns_ok": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "patternId": "pat-test-001",
+          "codeFamily": "P0AA",
+          "topCause": {
+            "cohortDimension": "supplier_lot",
+            "cohortValue": "SUP-B/L-2024-07-CGA",
+            "candidateRank": 1,
+            "rateRatio": 6.0,
+            "pValue": 0.0004
+          },
+          "candidateCount": 1,
+          "vehiclesAffected": 42,
+          "vehiclesInService": 700,
+          "rate": 0.06,
+          "firstDetectedMonth": "2026-08-01",
+          "trend": "rising",
+          "method": "poisson_bonferroni",
+          "computedAt": "2026-10-05T01:00:00+00:00",
+          "parametersVersion": "1.0.0"
+        }
+      ],
+      "nextPageToken": null,
+      "computedAt": "2026-10-05T01:00:00+00:00",
+      "facets": {
+        "models": [
+          "Azimuth"
+        ],
+        "modelYears": [
+          2024
+        ],
+        "plants": [
+          "CGA"
+        ],
+        "supplierIds": [
+          "SUP-B"
+        ]
+      }
+    }
+  },
+  "patterns_unavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null
+    }
+  },
+  "pattern_detail_ok": {
+    "status": 200,
+    "body": {
+      "patternId": "pat-test-001",
+      "codeFamily": "P0AA",
+      "topCause": {
+        "cohortDimension": "supplier_lot",
+        "cohortValue": "SUP-B/L-2024-07-CGA",
+        "candidateRank": 1,
+        "rateRatio": 6.0,
+        "pValue": 0.0004
+      },
+      "candidateCount": 1,
+      "vehiclesAffected": 42,
+      "vehiclesInService": 700,
+      "rate": 0.06,
+      "firstDetectedMonth": "2026-08-01",
+      "trend": "rising",
+      "method": "poisson_bonferroni",
+      "computedAt": "2026-10-05T01:00:00+00:00",
+      "parametersVersion": "1.0.0",
+      "candidates": [
+        {
+          "cohortDimension": "supplier_lot",
+          "cohortValue": "SUP-B/L-2024-07-CGA",
+          "candidateRank": 1,
+          "patternGroupId": "pat-test-001",
+          "vehiclesAffected": 42,
+          "vehiclesInService": 700,
+          "rate": 0.06,
+          "rateRest": 0.01,
+          "rateRatio": 6.0,
+          "pValue": 0.0004,
+          "trend": "rising"
+        }
+      ],
+      "affectedVinsSample": [
+        {
+          "vin": "MRDNAZ2024000001",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "assemblyPlant": "CGA",
+          "buildMonth": "2024-07",
+          "componentLot": "L-2024-07-CGA"
+        }
+      ],
+      "investigation": null,
+      "investigationLookup": "ok"
+    }
+  },
+  "pattern_detail_unavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null
+    }
+  },
+  "pattern_detail_with_investigation": {
+    "status": 200,
+    "body": {
+      "patternId": "pat-test-001",
+      "codeFamily": "P0AA",
+      "topCause": {
+        "cohortDimension": "supplier_lot",
+        "cohortValue": "SUP-B/L-2024-07-CGA",
+        "candidateRank": 1,
+        "rateRatio": 6.0,
+        "pValue": 0.0004
+      },
+      "candidateCount": 1,
+      "vehiclesAffected": 42,
+      "vehiclesInService": 700,
+      "rate": 0.06,
+      "firstDetectedMonth": "2026-08-01",
+      "trend": "rising",
+      "method": "poisson_bonferroni",
+      "computedAt": "2026-10-05T01:00:00+00:00",
+      "parametersVersion": "1.0.0",
+      "candidates": [
+        {
+          "cohortDimension": "supplier_lot",
+          "cohortValue": "SUP-B/L-2024-07-CGA",
+          "candidateRank": 1,
+          "patternGroupId": "pat-test-001",
+          "vehiclesAffected": 42,
+          "vehiclesInService": 700,
+          "rate": 0.06,
+          "rateRest": 0.01,
+          "rateRatio": 6.0,
+          "pValue": 0.0004,
+          "trend": "rising"
+        }
+      ],
+      "affectedVinsSample": [
+        {
+          "vin": "MRDNAZ2024000001",
+          "model": "Azimuth",
+          "modelYear": 2024,
+          "assemblyPlant": "CGA",
+          "buildMonth": "2024-07",
+          "componentLot": "L-2024-07-CGA"
+        }
+      ],
+      "investigation": {
+        "investigationId": "3f1c2b9a-7d4e-4c1a-9b2f-5e6d7c8a9b0c",
+        "status": "queued",
+        "requestedAt": "2026-10-05T01:50:00+00:00"
+      },
+      "investigationLookup": "ok"
+    }
+  },
+  "signals_ok": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "codeFamily": "C0561",
+          "cohortDimension": "build_window_2m",
+          "cohortValue": "2026-02:2026-03",
+          "rate30d": 0.05,
+          "rate90d": 0.04,
+          "riseRatio": 1.2,
+          "events30d": 18,
+          "vehiclesAffected30d": 15,
+          "firstSignalDate": "2026-08-01",
+          "parametersVersion": "1.0.0"
+        }
+      ],
+      "nextPageToken": null,
+      "computedAt": "2026-10-05T01:00:00+00:00"
+    }
+  },
+  "signals_unavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null
+    }
+  },
+  "health_rollup_ok": {
+    "status": 200,
+    "body": {
+      "cohortDimension": "model",
+      "data": [
+        {
+          "cohortValue": "Azimuth",
+          "kindCounts": {
+            "brakes": {
+              "soon": 3
+            },
+            "tires": {
+              "attention": 1
+            }
+          }
+        }
+      ],
+      "totalManagedVins": 2500,
+      "computedAt": "2026-10-05T01:00:00+00:00"
+    }
+  },
+  "health_rollup_unavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null,
+      "cohortDimension": "model"
+    }
+  },
+  "threads_ok": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "threadId": "thr-test-001",
+          "version": null,
+          "codeFamily": "P0AA",
+          "causeDimension": "supplier_lot",
+          "causeValue": "SUP-B/L-2024-07-CGA",
+          "detectionMethod": null,
+          "rateRatio": null,
+          "pValue": null,
+          "optionId": null,
+          "optionRemedyType": null,
+          "decidedAt": "2026-10-01T12:00:00+00:00",
+          "affectedVinsCount": 42,
+          "affectedVinsSha256": null,
+          "affectedVinsS3Key": null,
+          "softwareCampaignId": null,
+          "recallCampaignId": null,
+          "status": "decided",
+          "decisionOutcome": null,
+          "campaignType": null,
+          "campaignStatus": null,
+          "decidedByKind": "engineer",
+          "notes": null
+        }
+      ],
+      "nextPageToken": null,
+      "computedAt": "2026-10-05T01:00:00+00:00"
+    }
+  },
+  "threads_unavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null
+    }
+  },
+  "thread_detail_ok": {
+    "status": 200,
+    "body": {
+      "threadId": "thr-test-001",
+      "version": 1,
+      "codeFamily": "P0AA",
+      "causeDimension": "supplier_lot",
+      "causeValue": "SUP-B/L-2024-07-CGA",
+      "detectionMethod": null,
+      "rateRatio": null,
+      "pValue": null,
+      "optionId": null,
+      "optionRemedyType": null,
+      "decidedAt": null,
+      "affectedVinsCount": null,
+      "affectedVinsSha256": null,
+      "affectedVinsS3Key": null,
+      "softwareCampaignId": null,
+      "recallCampaignId": null,
+      "status": "decided",
+      "decisionOutcome": null,
+      "campaignType": null,
+      "campaignStatus": null,
+      "decidedByKind": "engineer",
+      "notes": null,
+      "investigationFindingId": null,
+      "rootCauseCandidateId": null,
+      "failureModeId": null,
+      "agentVersion": null,
+      "partsCostedPerVehicleUsd": null,
+      "laborHoursPerVehicle": null,
+      "leadTimeWeeks": null,
+      "overTheAir": null,
+      "patternId": null,
+      "evidenceRefs": [],
+      "diagnosisSource": null,
+      "decision": {
+        "version": 1,
+        "decidedAt": null,
+        "decidedByKind": "engineer"
+      },
+      "history": [
+        {
+          "version": 1,
+          "status": "decided",
+          "campaignType": null,
+          "campaignStatus": null,
+          "decidedAt": null,
+          "decidedByKind": "engineer"
+        }
+      ]
+    }
+  },
+  "campaigns_ok": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "campaignId": "MRD-SW-2026-001",
+          "campaignName": null,
+          "status": "approved",
+          "releaseVersion": "v2.1.0",
+          "targetModels": [
+            "Azimuth"
+          ],
+          "targetModelYearMin": 2024,
+          "targetModelYearMax": 2025,
+          "targetPlants": null,
+          "targetComponentLots": null,
+          "targetBuildFrom": null,
+          "targetBuildTo": null,
+          "targetSoftwareVersions": null,
+          "overTheAir": true,
+          "leadTimeWeeks": null,
+          "affectedVinsCount": 42,
+          "threadId": "thr-test-001",
+          "issuedAt": null,
+          "createdAt": "2026-10-01T00:00:00+00:00"
+        }
+      ],
+      "nextPageToken": null,
+      "computedAt": "2026-10-05T01:00:00+00:00"
+    }
+  },
+  "campaigns_unavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null
+    }
+  },
+  "investigation_queued": {
+    "status": 200,
+    "body": {
+      "investigationId": "3f1c2b9a-7d4e-4c1a-9b2f-5e6d7c8a9b0c",
+      "patternId": "pat-test-001",
+      "status": "queued",
+      "requestedAt": "2026-10-05T01:50:00+00:00",
+      "startedAt": null,
+      "completedAt": null,
+      "findingId": null,
+      "failureReason": null,
+      "result": null,
+      "resultLookup": null
+    }
+  },
+  "investigation_failed_stale": {
+    "status": 200,
+    "body": {
+      "investigationId": "3f1c2b9a-7d4e-4c1a-9b2f-5e6d7c8a9b0c",
+      "patternId": "pat-test-001",
+      "status": "failed",
+      "requestedAt": "2026-10-04T23:00:00+00:00",
+      "startedAt": "2026-10-04T23:00:00+00:00",
+      "completedAt": null,
+      "findingId": null,
+      "failureReason": "The investigation could not finish. Start it again.",
+      "result": null,
+      "resultLookup": null
+    }
+  },
+  "investigation_completed": {
+    "status": 200,
+    "body": {
+      "investigationId": "3f1c2b9a-7d4e-4c1a-9b2f-5e6d7c8a9b0c",
+      "patternId": "pat-test-001",
+      "status": "completed",
+      "requestedAt": "2026-10-05T00:30:00+00:00",
+      "startedAt": null,
+      "completedAt": null,
+      "findingId": "FIND-test-0001",
+      "failureReason": null,
+      "result": {
+        "findingId": "FIND-test-0001",
+        "headline": "Investigation of P0AA: traces to lot L",
+        "severity": "soon",
+        "confidence": "medium",
+        "computedAt": "2026-10-05T09:14:23+00:00",
+        "expiresAt": "2026-10-12T09:14:23+00:00",
+        "diagnosisSource": "model",
+        "rootCause": {
+          "candidateId": "cand-1",
+          "failureModeId": "fm-1",
+          "reasoning": "Lot L shows the coolant pump wear.",
+          "confidence": "medium"
+        },
+        "failureMode": {
+          "failureModeId": null,
+          "component": null,
+          "mechanism": null,
+          "symptomCodes": null
+        },
+        "candidates": [],
+        "options": [
+          {
+            "remedyOptionId": "opt-1",
+            "remedyType": "hardware_recall",
+            "partsCostPerVehicleUsd": 480.0,
+            "laborHoursPerVehicle": 2.5,
+            "totalVehicles": 42,
+            "totalRemedyCostUsd": 20160.0,
+            "leadTimeWeeks": 8,
+            "overTheAir": false,
+            "recommended": true,
+            "tradeoffs": "Replaces the pump."
+          }
+        ],
+        "affectedVins": {
+          "count": null,
+          "sample": []
+        },
+        "controls": {
+          "count": null,
+          "sample": []
+        },
+        "recommendedOptionId": "opt-1",
+        "vehicleReads": null
+      },
+      "resultLookup": "ok"
+    }
+  },
+  "start_investigation_ok": {
+    "status": 202,
+    "body": {
+      "investigationId": "3f1c2b9a-7d4e-4c1a-9b2f-5e6d7c8a9b0c",
+      "patternId": "pat-test-001",
+      "status": "queued",
+      "requestedAt": "2026-10-05T09:00:00+00:00",
+      "existing": false
+    }
+  },
+  "decision_ok": {
+    "status": 200,
+    "body": {
+      "actionId": "act-001",
+      "actionKind": "record_engineering_decision",
+      "status": "approved",
+      "decision": "approved",
+      "failureReason": null
+    }
+  },
+  "decline_ok": {
+    "status": 200,
+    "body": {
+      "actionId": "act-002",
+      "actionKind": "record_engineering_decision",
+      "status": "declined",
+      "decision": "declined",
+      "failureReason": null
+    }
+  },
+  "issue_ok": {
+    "status": 200,
+    "body": {
+      "actionId": "act-003",
+      "actionKind": "issue_recall",
+      "status": "approved",
+      "decision": "approved",
+      "failureReason": null
+    }
+  },
+  "post_403_start_investigation": {
+    "status": 403,
+    "body": {
+      "error": "Not authorized for the requested population scope"
+    }
+  },
+  "post_409_issue_no_draft": {
+    "status": 409,
+    "body": {
+      "error": "The draft isn't ready to issue yet."
+    }
+  },
+  "post_409_issue_second_engineer_required": {
+    "status": 409,
+    "body": {
+      "error": "second_engineer_required",
+      "avxStatus": 409
+    }
+  },
+  "post_409_issue_decider_not_recorded": {
+    "status": 409,
+    "body": {
+      "error": "decider_not_recorded",
+      "avxStatus": 409
+    }
+  }
+}
