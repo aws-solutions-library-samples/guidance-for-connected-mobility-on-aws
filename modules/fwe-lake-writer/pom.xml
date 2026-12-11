@@ -20,7 +20,7 @@
         <maven.compiler.target>11</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Pinned to match modules/flink/pom.xml (dependency-versions.md). -->
-        <flink.version>1.20.1</flink.version>
+        <flink.version>1.20.4</flink.version>
         <iceberg.version>1.10.2</iceberg.version>
         <msk.iam.version>2.3.3</msk.iam.version>
     </properties>
