@@ -23,7 +23,7 @@
         <!-- Pinned to match modules/flink/pom.xml (dependency-versions.md). -->
         <protobuf.version>3.25.1</protobuf.version>
         <snappy.version>1.1.10.5</snappy.version>
-        <jackson.version>2.15.2</jackson.version>
+        <jackson.version>2.18.11</jackson.version>
         <aws.sdk.version>2.20.26</aws.sdk.version>
     </properties>
 
