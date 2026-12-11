@@ -1,0 +1,49 @@
+{
+  "name_query": {
+    "campaigns": [
+      {
+        "campaignId": "CAMP-GPS-1",
+        "campaignName": "gps",
+        "targetArn": "template"
+      }
+    ],
+    "carCountsByModel": [
+      {
+        "byReason": {},
+        "byStatus": {
+          "HEALTHY": 1,
+          "PENDING": 1
+        },
+        "cars": 2,
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      }
+    ],
+    "count": 1
+  },
+  "vehicle_query": {
+    "campaigns": [],
+    "carStatus": {
+      "CAMP-GPS-1": {
+        "campaignName": "gps",
+        "decoderManifestSyncId": "dms-abc",
+        "lastCheckinAt": 1700000100,
+        "manifestFallback": null,
+        "modelManifestName": "MERIDIAN-AZIMUTH",
+        "restrictToDecoderManifest": null,
+        "syncId": "sid-abc",
+        "syncStatus": "HEALTHY",
+        "targetArn": "all",
+        "undecodableSignals": []
+      }
+    },
+    "count": 0,
+    "fleetWideCampaigns": [
+      {
+        "campaignId": "CAMP-GPS-1",
+        "campaignName": "gps",
+        "status": "RUNNING",
+        "targetArn": "all"
+      }
+    ]
+  }
+}

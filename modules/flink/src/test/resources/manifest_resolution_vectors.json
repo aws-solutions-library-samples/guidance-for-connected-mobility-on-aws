@@ -1,0 +1,635 @@
+{
+  "_about": "Shared contract for the per-car decoder-manifest resolution (spec 2026-12-01-fwe-per-model-manifests D2, D3, D7). Read by PerCarManifestResolverTest.java (Flink) and services/commands/tests/test_manifest_for_vehicle.py (commands Lambda). Lookups: vehicle row (vehicleId = VIN) -> modelManifestName; model manifest (highest ACTIVE modelManifestVersion, int compare with lexical fallback, as main_api._load_model_manifest) -> decoderManifestRef; pointer DECODER#{ref}#1 / CURRENT_BUILD -> syncId, s3Key (a pointer without s3Key means the legacy key); the object at s3Key must parse to the pointer's syncId. Any of the first three not resolving falls back to the baseline with fallbackReason. A published pointer whose object is missing or parses to another sync_id is a broken build: outcome SKIP (no sync this check-in, DecoderManifestFetchFailed logged); this also applies to the baseline when a car falls back to it. 'objects' maps an S3 key to the sync_id its bytes parse to; a key not listed does not exist. The commands Lambda reads no S3 object, so it follows steps 1-3 only: expectCommandsSyncId is the pointer syncId it names (null where it must fall back to the bare baseline name because no baseline pointer exists).",
+  "baseline": "cms-fleet-v3",
+  "legacyKey": "fwe-config/DecoderManifest.bin",
+  "fallbackReasons": {
+    "noModel": "no model",
+    "unknownModel": "unknown model {model}",
+    "noRef": "model has no decoderManifestRef",
+    "notPublished": "{ref} not published"
+  },
+  "skipReasons": {
+    "objectMissing": "object missing: {s3Key}",
+    "syncIdMismatch": "object at {s3Key} is {parsed}, pointer says {syncId}"
+  },
+  "vectors": [
+    {
+      "name": "azimuth published",
+      "vin": "VEH-TEST-AZ0000001",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-AZ0000001",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin": "meridian-azimuth-v1@3f1c2a9b7e04"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "meridian-azimuth-v1",
+        "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+        "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin",
+        "fallbackReason": null
+      },
+      "expectCommandsSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+    },
+    {
+      "name": "azimuth unpublished falls back to baseline",
+      "vin": "VEH-TEST-AZ0000002",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-AZ0000002",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "meridian-azimuth-v1 not published"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "today's staging: every pointer legacy, baseline only",
+      "vin": "VEH-TEST-WR0000001",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-WR0000001",
+        "modelManifestName": "MERIDIAN-WINDROSE"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-WINDROSE",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-windrose-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5"
+        }
+      },
+      "objects": {
+        "fwe-config/DecoderManifest.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-config/DecoderManifest.bin",
+        "fallbackReason": "meridian-windrose-v1 not published"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "no vehicle row",
+      "vin": "VEH-TEST-NO0000001",
+      "vehicle": null,
+      "models": [],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "no model"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "vehicle row without modelManifestName",
+      "vin": "VEH-TEST-NO0000002",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-NO0000002"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin": "meridian-azimuth-v1@3f1c2a9b7e04"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "no model"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "unknown model (only an INACTIVE row)",
+      "vin": "VEH-TEST-UK0000001",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-UK0000001",
+        "modelManifestName": "MERIDIAN-GALE"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-GALE",
+          "modelManifestVersion": "1",
+          "status": "INACTIVE",
+          "decoderManifestRef": "meridian-gale-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-gale-v1": {
+          "syncId": "meridian-gale-v1@5e5e5e5e5e5e",
+          "s3Key": "fwe-manifests/meridian-gale-v1/5e5e5e5e5e5e.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-gale-v1/5e5e5e5e5e5e.bin": "meridian-gale-v1@5e5e5e5e5e5e"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "unknown model MERIDIAN-GALE"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "model with empty decoderManifestRef",
+      "vin": "VEH-TEST-NR0000001",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-NR0000001",
+        "modelManifestName": "MERIDIAN-TRAILWIND"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-TRAILWIND",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": ""
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "model has no decoderManifestRef"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "highest ACTIVE version wins by integer compare (10 beats 2; INACTIVE 11 ignored)",
+      "vin": "VEH-TEST-AZ0000003",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-AZ0000003",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "2",
+          "status": "ACTIVE",
+          "decoderManifestRef": "cms-fleet-v3"
+        },
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "10",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        },
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "11",
+          "status": "INACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v2"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        },
+        "meridian-azimuth-v2": {
+          "syncId": "meridian-azimuth-v2@7a7a7a7a7a7a",
+          "s3Key": "fwe-manifests/meridian-azimuth-v2/7a7a7a7a7a7a.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin": "meridian-azimuth-v1@3f1c2a9b7e04",
+        "fwe-manifests/meridian-azimuth-v2/7a7a7a7a7a7a.bin": "meridian-azimuth-v2@7a7a7a7a7a7a"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "meridian-azimuth-v1",
+        "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+        "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin",
+        "fallbackReason": null
+      },
+      "expectCommandsSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+    },
+    {
+      "name": "CMS-FLEET-MODEL car uses the baseline (not a fallback)",
+      "vin": "VEH-TEST-CF0000001",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-CF0000001",
+        "modelManifestName": "CMS-FLEET-MODEL"
+      },
+      "models": [
+        {
+          "modelManifestName": "CMS-FLEET-MODEL",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "cms-fleet-v3"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": null
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "published pointer, object missing: SKIP, not baseline",
+      "vin": "VEH-TEST-AZ0000004",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-AZ0000004",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "SKIP",
+        "baseName": "meridian-azimuth-v1",
+        "skipReason": "object missing: fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+      },
+      "expectCommandsSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+    },
+    {
+      "name": "published pointer, object parses to another sync_id: SKIP",
+      "vin": "VEH-TEST-AZ0000005",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-AZ0000005",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin": "meridian-azimuth-v1@000000000000"
+      },
+      "expect": {
+        "outcome": "SKIP",
+        "baseName": "meridian-azimuth-v1",
+        "skipReason": "object at fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin is meridian-azimuth-v1@000000000000, pointer says meridian-azimuth-v1@3f1c2a9b7e04"
+      },
+      "expectCommandsSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+    },
+    {
+      "name": "Meridian pointer without s3Key reads the legacy key, which holds the baseline: SKIP",
+      "vin": "VEH-TEST-WR0000002",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-WR0000002",
+        "modelManifestName": "MERIDIAN-WINDROSE"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-WINDROSE",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-windrose-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5"
+        },
+        "meridian-windrose-v1": {
+          "syncId": "meridian-windrose-v1@9d2e55c0a1b7"
+        }
+      },
+      "objects": {
+        "fwe-config/DecoderManifest.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "SKIP",
+        "baseName": "meridian-windrose-v1",
+        "skipReason": "object at fwe-config/DecoderManifest.bin is cms-fleet-v3@d709385d19c5, pointer says meridian-windrose-v1@9d2e55c0a1b7"
+      },
+      "expectCommandsSyncId": "meridian-windrose-v1@9d2e55c0a1b7"
+    },
+    {
+      "name": "fallback target broken too: baseline object missing gives SKIP",
+      "vin": "VEH-TEST-NO0000003",
+      "vehicle": null,
+      "models": [],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        }
+      },
+      "objects": {},
+      "expect": {
+        "outcome": "SKIP",
+        "baseName": "cms-fleet-v3",
+        "skipReason": "object missing: fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "no baseline pointer at all (pre-versioning): legacy key, parsed sync_id accepted",
+      "vin": "VEH-TEST-NO0000004",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-NO0000004",
+        "modelManifestName": "CMS-FLEET-MODEL"
+      },
+      "models": [
+        {
+          "modelManifestName": "CMS-FLEET-MODEL",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "cms-fleet-v3"
+        }
+      ],
+      "pointers": {},
+      "objects": {
+        "fwe-config/DecoderManifest.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-config/DecoderManifest.bin",
+        "fallbackReason": "cms-fleet-v3 not published"
+      },
+      "expectCommandsSyncId": null
+    },
+    {
+      "name": "model named by the car has no rows at all (staging's CMS-Fleet-Default case)",
+      "vin": "VEH-TEST-DF0000001",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-DF0000001",
+        "modelManifestName": "CMS-Fleet-Default"
+      },
+      "models": [],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "unknown model CMS-Fleet-Default"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "non-integer version loses to an integer one (lexical fallback ranks below every integer)",
+      "vin": "VEH-TEST-AZ0000006",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-AZ0000006",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "beta",
+          "status": "ACTIVE",
+          "decoderManifestRef": "cms-fleet-v3"
+        },
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin": "meridian-azimuth-v1@3f1c2a9b7e04"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "meridian-azimuth-v1",
+        "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+        "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin",
+        "fallbackReason": null
+      },
+      "expectCommandsSyncId": "meridian-azimuth-v1@3f1c2a9b7e04"
+    },
+    {
+      "name": "model row without a decoderManifestRef attribute (absent, not blank) falls back",
+      "vin": "VEH-TEST-NR0000002",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-NR0000002",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "modelManifestName": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "MERIDIAN-AZIMUTH": {
+          "syncId": "MERIDIAN-AZIMUTH@6b6b6b6b6b6b",
+          "s3Key": "fwe-manifests/MERIDIAN-AZIMUTH/6b6b6b6b6b6b.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/MERIDIAN-AZIMUTH/6b6b6b6b6b6b.bin": "MERIDIAN-AZIMUTH@6b6b6b6b6b6b"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "model has no decoderManifestRef"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    },
+    {
+      "name": "model row with name but no modelManifestName: unknown model, falls back to baseline",
+      "vin": "VEH-TEST-NR0000003",
+      "vehicle": {
+        "vehicleId": "VEH-TEST-NR0000003",
+        "modelManifestName": "MERIDIAN-AZIMUTH"
+      },
+      "models": [
+        {
+          "name": "MERIDIAN-AZIMUTH",
+          "modelManifestVersion": "1",
+          "status": "ACTIVE",
+          "decoderManifestRef": "meridian-azimuth-v1"
+        }
+      ],
+      "pointers": {
+        "cms-fleet-v3": {
+          "syncId": "cms-fleet-v3@d709385d19c5",
+          "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin"
+        },
+        "meridian-azimuth-v1": {
+          "syncId": "meridian-azimuth-v1@3f1c2a9b7e04",
+          "s3Key": "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin"
+        }
+      },
+      "objects": {
+        "fwe-manifests/cms-fleet-v3/d709385d19c5.bin": "cms-fleet-v3@d709385d19c5",
+        "fwe-manifests/meridian-azimuth-v1/3f1c2a9b7e04.bin": "meridian-azimuth-v1@3f1c2a9b7e04"
+      },
+      "expect": {
+        "outcome": "RESOLVED",
+        "baseName": "cms-fleet-v3",
+        "syncId": "cms-fleet-v3@d709385d19c5",
+        "s3Key": "fwe-manifests/cms-fleet-v3/d709385d19c5.bin",
+        "fallbackReason": "unknown model MERIDIAN-AZIMUTH"
+      },
+      "expectCommandsSyncId": "cms-fleet-v3@d709385d19c5"
+    }
+  ]
+}

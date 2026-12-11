@@ -1,0 +1,495 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.cms</groupId>
+    <artifactId>fwe-lake-writer</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>FWE Sample Lake Writer</name>
+    <description>Flink 1.20 app: decodes fw-telemetry-raw, routes samples to Iceberg tables
+    signal_samples and location_samples (or sample_errors for implausible samples).
+    spec: 2026-12-01-fwe-every-sample-stored T6.1 / T6.2 / T7.1</description>
+
+    <properties>
+        <!-- Java 11: Managed Flink 1.20 runtime (docs/tech.md § (a)).
+             Iceberg 1.11.0+ dropped Java 11; pin 1.10.2 (docs/tech.md § (b)). -->
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Pinned to match modules/flink/pom.xml (dependency-versions.md). -->
+        <flink.version>1.20.1</flink.version>
+        <iceberg.version>1.10.2</iceberg.version>
+        <msk.iam.version>2.3.3</msk.iam.version>
+    </properties>
+
+    <!-- T7.1a: pin all AWS SDK v2 modules to the version aws-msk-iam-auth 2.3.3 bundles.
+         Verified: unzip -p ~/.m2/.../aws-msk-iam-auth-2.3.3.jar
+                   META-INF/maven/software.amazon.awssdk/sdk-core/pom.properties
+         → version=2.32.26.
+         iceberg-aws-bundle 1.10.2 bundled SDK 2.33.0 (sdk-core pom.properties inside the
+         bundle reports 2.33.0). Replacing the bundle with iceberg-aws (unbundled) + this BOM
+         gives one SDK version on the runtime classpath. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>2.32.26</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- fwe-decode: proto classes (VehicleData etc.) and upload decoder. -->
+        <dependency>
+            <groupId>com.cms</groupId>
+            <artifactId>fwe-decode</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- ── Flink (provided by Managed Flink runtime) ────────────────────── -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-streaming-java</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-clients</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ── Kafka connector (Flink 1.20; bundled in fat-jar) ─────────────── -->
+        <!-- docs/tech.md § (a): 3.4.0-1.20 for Flink 1.20. -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-connector-kafka</artifactId>
+            <version>3.4.0-1.20</version>
+        </dependency>
+
+        <!-- ── MSK IAM auth (same pin as flink module) ──────────────────────── -->
+        <!-- This jar bundles SDK 2.32.26 classes unshaded (758 core classes).
+             Its Maven deps also pull in 25 SDK 2.32.26 jars.
+             netty-nio-client excluded: nothing in this job builds an async SDK client;
+             without the exclusion the services file inside aws-msk-iam-auth registers
+             NettySdkAsyncHttpService, leaking it into the shaded jar's service loader
+             entries even though no io/netty/* classes are present (W-FIX). -->
+        <dependency>
+            <groupId>software.amazon.msk</groupId>
+            <artifactId>aws-msk-iam-auth</artifactId>
+            <version>${msk.iam.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>software.amazon.awssdk</groupId>
+                    <artifactId>netty-nio-client</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- ── Iceberg Flink runtime fat-jar ────────────────────────────────── -->
+        <!-- Java 11 compatible; 1.11.0 dropped Java 11 (docs/tech.md § (b)).
+             Bundles Iceberg core + AWS integration classes (GlueCatalog, S3FileIO)
+             but does NOT bundle the AWS SDK. -->
+        <dependency>
+            <groupId>org.apache.iceberg</groupId>
+            <artifactId>iceberg-flink-runtime-1.20</artifactId>
+            <version>${iceberg.version}</version>
+        </dependency>
+
+        <!-- ── Iceberg AWS integration (unbundled) ───────────────────────────── -->
+        <!-- T7.1a: replace iceberg-aws-bundle (which bundled SDK 2.33.0 unshaded)
+             with iceberg-aws (no bundled SDK) so the BOM above governs every SDK dep.
+             GlueCatalog and S3FileIO classes are already in iceberg-flink-runtime-1.20;
+             iceberg-aws is added explicitly so Maven resolves the SDK service deps. -->
+        <dependency>
+            <groupId>org.apache.iceberg</groupId>
+            <artifactId>iceberg-aws</artifactId>
+            <version>${iceberg.version}</version>
+        </dependency>
+
+        <!-- ── AWS SDK service clients (versions from the BOM above: 2.32.26) ── -->
+        <!-- glue: GlueCatalog; s3: S3FileIO; sts: AssumeRole credentials;
+             kms: KMS encryption on S3; dynamodb: DynamoDB lock manager (Iceberg). -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>glue</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sts</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>kms</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>dynamodb</artifactId>
+        </dependency>
+        <!-- apache-client: HTTP client for all SDK service calls.
+             Iceberg's docs list it as the default for Glue/S3 operations.
+             Also declared (runtime) by msk-iam-auth; the BOM pins it to 2.32.26. -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>apache-client</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ── Kinesis Analytics Runtime (Managed Flink app config) ─────────── -->
+        <dependency>
+            <groupId>com.amazonaws</groupId>
+            <artifactId>aws-kinesisanalytics-runtime</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+
+        <!-- ── Flink table-common (GenericRowData, StringData, TimestampData) ── -->
+        <!-- Provided by the Managed Flink 1.20 runtime.  Added as provided here
+             so SampleRows.java can use these Flink table types at compile time.
+             The jar is in the local repo via flink-test-utils (test scope dep). -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-table-common</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- ── Flink table-runtime (SortedMapTypeInfo, InternalTypeInfo) ────── -->
+        <!-- FlinkSink (the stable Iceberg sink, replacing the experimental
+             IcebergSink) references SortedMapTypeInfo and InternalTypeInfo
+             in IcebergFilesCommitter.  Provided by Managed Flink 1.20 runtime;
+             available on the test classpath via provided scope (same as
+             flink-streaming-java and flink-table-common above).
+             F10.1 must: flink-table-runtime 1.20.1 provided, as in the AWS
+             sample IcebergDataStreamSink (docs/tech.md § (b)). -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-table-runtime</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- ── Flink Hadoop S3 filesystem plugin (provides Hadoop FS classes) ── -->
+        <!-- F10.1 must: flink-s3-fs-hadoop 1.20.1 compile-scoped, included in
+             the shade artifactSet, per docs/tech.md § (b).  Provides
+             org.apache.hadoop.conf.Configuration and other Hadoop FS classes
+             in the shaded fat-jar so the job can reference CatalogLoader
+             without declaring a separate hadoop-common dep at runtime.
+             Managed Flink provides hadoop-common on its classpath; bundling it
+             here ensures the class is in the fat-jar as required by the Verify
+             step (unzip -l ... | grep org/apache/hadoop/conf/Configuration.class).
+             Log4j excluded to avoid conflicts with slf4j-simple. -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-s3-fs-hadoop</artifactId>
+            <version>${flink.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>log4j</groupId>
+                    <artifactId>log4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-reload4j</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- ── SLF4J ────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+
+        <!-- ── Tests ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>1.7.36</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ── Flink operator test harness (KeyedOneInputStreamOperatorTestHarness) ── -->
+        <!-- brief: "add flink-streaming-java test-jar and flink-test-utils 1.20.1, test scope" -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-streaming-java</artifactId>
+            <version>${flink.version}</version>
+            <classifier>tests</classifier>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-test-utils</artifactId>
+            <version>${flink.version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <!-- avoid log4j conflicts with slf4j-simple -->
+                <exclusion>
+                    <groupId>log4j</groupId>
+                    <artifactId>log4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-reload4j</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- F11.2: flink-connector-base is provided by flink-connector-kafka but not on
+             the test classpath. Required by KafkaSource.builder().build() in the Kafka
+             source unit tests (no MiniCluster; no broker). -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-connector-base</artifactId>
+            <version>${flink.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ── Iceberg core + Hadoop for HadoopCatalog-based TableCheck tests ── -->
+        <!-- iceberg-core provides HadoopCatalog, Schema, Types etc. directly (not shaded) -->
+        <dependency>
+            <groupId>org.apache.iceberg</groupId>
+            <artifactId>iceberg-core</artifactId>
+            <version>${iceberg.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- HadoopCatalog requires hadoop-common for FileSystem / Configuration.
+             F10.1: test scope only — org.apache.hadoop.conf.Configuration reaches
+             the main compile classpath via flink-s3-fs-hadoop's transitive dep
+             (compile scope → hadoop-common transitive) and is bundled in the
+             shaded fat-jar via the flink-s3-fs-hadoop artifactSet entry.
+             Keeping hadoop-common:test makes it available to HadoopCatalog-based
+             tests (FweSampleLakeWriterTest) and IcebergGenerics.read() calls. -->
+        <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-common</artifactId>
+            <version>3.3.4</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>log4j</groupId>
+                    <artifactId>log4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-reload4j</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- F10.1: IcebergGenerics.read() uses Parquet I/O via Hadoop InputFormat.
+             hadoop-mapreduce-client-core is required at test time for the
+             org.apache.hadoop.mapreduce.lib.input.FileInputFormat class that
+             Iceberg's Parquet reader initialises on the first read call.
+             Not in the shade — Managed Flink provides it at runtime. -->
+        <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-mapreduce-client-core</artifactId>
+            <version>3.3.4</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>log4j</groupId>
+                    <artifactId>log4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-reload4j</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- Make the fwe-decode fixture JSONL accessible as fwe-uploads/staging-*.jsonl
+             on the test classpath (same pattern as modules/flink, F7.1b C2). -->
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+            </testResource>
+            <testResource>
+                <directory>../fwe-decode/src/test/resources/fwe-uploads</directory>
+                <targetPath>fwe-uploads</targetPath>
+            </testResource>
+        </testResources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+                <configuration>
+                    <!-- Flink's test harness uses reflection on java.util / java.lang types
+                         which is blocked by JPMS on Java 11+.  Open the minimum required. -->
+                    <argLine>
+                        --add-opens java.base/java.util=ALL-UNNAMED
+                        --add-opens java.base/java.lang=ALL-UNNAMED
+                        --add-opens java.base/java.io=ALL-UNNAMED
+                        --add-opens java.base/java.util.concurrent=ALL-UNNAMED
+                        --add-opens java.base/java.nio=ALL-UNNAMED
+                    </argLine>
+                </configuration>
+            </plugin>
+
+            <!-- T7.1a: shaded fat-JAR for deployment.  Iceberg-flink-runtime-1.20 bundles
+                 Iceberg + its AWS classes; SDK 2.32.26 jars come from the explicit deps above.
+                 msk-iam-auth also bundles 2.32.26 classes — same version, so the shade sees
+                 duplicate entries that are byte-identical (first occurrence wins).
+                 iceberg-aws duplicates the AWS integration classes already in the runtime jar,
+                 also at 1.10.2; removing from includes removes the
+                 ordering dependency (review suggestion § pom:347-349). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.4.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <artifactSet>
+                                <includes>
+                                    <!-- Iceberg runtime (Flink connectors + all Iceberg core + AWS classes,
+                                         including GlueCatalog and S3FileIO, bundled inside this fat-jar) -->
+                                    <include>org.apache.iceberg:iceberg-flink-runtime-1.20</include>
+                                    <!-- iceberg-aws removed from includes (review W-FIX §pom:347-349):
+                                         GlueCatalog and S3FileIO are already bundled in iceberg-flink-runtime;
+                                         keeping the dependency (for SDK dep resolution) but not in the shade
+                                         eliminates the class-ordering dependency between the two iceberg jars. -->
+                                    <!-- MSK IAM auth (bundles SDK 2.32.26 unshaded; same version as explicit SDK jars) -->
+                                    <include>software.amazon.msk:aws-msk-iam-auth</include>
+                                    <!-- Flink Kafka connector -->
+                                    <include>org.apache.flink:flink-connector-kafka</include>
+                                    <include>org.apache.kafka:*</include>
+                                    <!-- Kinesis Analytics application properties -->
+                                    <include>com.amazonaws:aws-kinesisanalytics-runtime</include>
+                                    <!-- AWS SDK 2.32.26 service and core jars (all pinned by the BOM) -->
+                                    <include>software.amazon.awssdk:*</include>
+                                    <!-- JSON / proto support -->
+                                    <include>com.fasterxml.jackson.core:*</include>
+                                    <include>org.xerial.snappy:snappy-java</include>
+                                    <include>com.google.protobuf:protobuf-java</include>
+                                    <!-- fwe-decode: proto classes and upload decoder -->
+                                    <include>com.cms:fwe-decode</include>
+                                    <!-- reactive-streams (SDK async client dep) -->
+                                    <include>org.reactivestreams:reactive-streams</include>
+                                    <!-- F10.1: flink-s3-fs-hadoop is a fat plugin-jar that already bundles
+                                         org.apache.hadoop.conf.Configuration and the other Hadoop FS classes
+                                         it needs. Bundling here keeps the fat-jar self-contained for local/dev
+                                         runs and for the BuiltJarIT test that asserts Configuration.class is
+                                         present (W-M3: removing this entry fails the IT).
+                                         hadoop-common is test-scoped above (review W-FIX §pom:393): the
+                                         explicit hadoop-common shade include does nothing because test-scoped
+                                         deps are not on the shade classpath. Configuration.class is present
+                                         because flink-s3-fs-hadoop bundles it inside its own fat-jar. -->
+                                    <include>org.apache.flink:flink-s3-fs-hadoop</include>
+                                </includes>
+                                <excludes>
+                                    <!-- W-FIX: exclude netty-nio-client and its transitive io.netty/* jars.
+                                         Nothing in this job builds an async SDK client.
+                                         Without this exclusion:
+                                         (a) aws-msk-iam-auth's services file registers NettySdkAsyncHttpService
+                                             even though no io/netty/* classes are present (the filter handles this);
+                                         (b) AWS SDK service clients (e.g. glue) transitively bring
+                                             netty-nio-client:runtime which also carries that services file.
+                                         Excluding both via artifactSet prevents either source from leaking
+                                         into the shaded jar or its merged service-loader entries. -->
+                                    <exclude>software.amazon.awssdk:netty-nio-client</exclude>
+                                    <exclude>io.netty:*</exclude>
+                                </excludes>
+                            </artifactSet>
+                            <transformers>
+                                <!-- Merge SdkHttpService and other service-loader entries so
+                                     apache-client wins over any stale entry in msk-iam-auth. -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <!-- main class defined in T7.1c; placeholder until then -->
+                                    <mainClass>com.cms.fwelakewriter.FweSampleLakeWriter</mainClass>
+                                </transformer>
+                            </transformers>
+                            <filters>
+                                <!-- strip signature files from bundled jars to avoid JAR security errors -->
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                                <!-- W-FIX: exclude the async HTTP service registration from aws-msk-iam-auth.
+                                     That jar registers NettySdkAsyncHttpService even though no io/netty/*
+                                     classes are present in the shade (netty-nio-client excluded above).
+                                     The ServicesResourceTransformer would otherwise merge that entry into
+                                     META-INF/services/software.amazon.awssdk.http.async.SdkAsyncHttpService,
+                                     causing the BuiltJarIT service-file assertion to fail. -->
+                                <filter>
+                                    <artifact>software.amazon.msk:aws-msk-iam-auth</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/services/software.amazon.awssdk.http.async.SdkAsyncHttpService</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- F11.2: failsafe IT verifies the built fat-JAR contains the required classes
+                 and no Netty classes (Mutant W-M3: drop flink-s3-fs-hadoop from shade includes
+                 → BuiltJarIT fails on missing Configuration.class). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.1.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                        <configuration>
+                            <!-- same JVM opens needed as surefire: Flink internals use reflection -->
+                            <argLine>
+                                --add-opens java.base/java.util=ALL-UNNAMED
+                                --add-opens java.base/java.lang=ALL-UNNAMED
+                                --add-opens java.base/java.io=ALL-UNNAMED
+                            </argLine>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

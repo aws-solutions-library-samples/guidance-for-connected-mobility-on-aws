@@ -1,0 +1,768 @@
+{
+ "vehicleId": "MRDAZ01S0RC0170H0",
+ "capturedAt": "2026-10-30T14:45Z",
+ "metaLastSeenAt": "1793369260705",
+ "telemetrySource": "simulator",
+ "liveSignals": [
+  {
+   "signalId": 45,
+   "name": "batteryVoltage",
+   "vssPath": "Vehicle.Powertrain.Battery.Voltage",
+   "value": "13.6",
+   "unit": "V",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 193,
+   "name": "seatbeltStatus",
+   "vssPath": "Vehicle.Cabin.Seatbelt.Driver.Fastened",
+   "value": "true",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 195,
+   "name": "windows_up",
+   "vssPath": "Vehicle.Cabin.Windows.AllClosed",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 196,
+   "name": "tire_pressure_fl",
+   "vssPath": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Pressure",
+   "value": "32.0",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 152,
+   "name": "washer_fluid_level",
+   "vssPath": "Vehicle.Body.Windshield.Front.WasherFluid.Level",
+   "value": "74",
+   "unit": "%",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 198,
+   "name": "tire_tread_fl",
+   "vssPath": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepth",
+   "value": "10.0",
+   "unit": "mm",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 199,
+   "name": "tire_pressure_fr",
+   "vssPath": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.Pressure",
+   "value": "32.0",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 112,
+   "name": "followingDistance",
+   "vssPath": "Vehicle.ADAS.FollowingDistance",
+   "value": "10.0",
+   "unit": "m",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 310,
+   "name": "traction_control",
+   "vssPath": "Vehicle.ADAS.TractionControl.FaultStatus",
+   "value": "1",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 156,
+   "name": "allDoorsLocked",
+   "vssPath": "Vehicle.Cabin.Door.AllLocked",
+   "value": "1",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 158,
+   "name": "doorLFLocked",
+   "vssPath": "Vehicle.Cabin.Door.Row1.Left.IsLocked",
+   "value": "1",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 279,
+   "name": "ev_battery_temp_max",
+   "vssPath": "Vehicle.Powertrain.TractionBattery.Temperature.Max",
+   "value": "35.6",
+   "unit": "\u00b0C",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 118,
+   "name": "harsh_acc",
+   "vssPath": "Vehicle.ADAS.Safety.HarshAcceleration",
+   "value": "0.0",
+   "unit": "g",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 119,
+   "name": "harsh_brk",
+   "vssPath": "Vehicle.ADAS.Safety.HarshBraking",
+   "value": "3.6",
+   "unit": "g",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 55,
+   "name": "oilPressure",
+   "vssPath": "Vehicle.Powertrain.Engine.OilPressure",
+   "value": "35.1",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 56,
+   "name": "engineRPM",
+   "vssPath": "Vehicle.Powertrain.Engine.RPM",
+   "value": "0",
+   "unit": "rpm",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 57,
+   "name": "engineTemp",
+   "vssPath": "Vehicle.Powertrain.Engine.Temperature",
+   "value": "194.0",
+   "unit": "\u00b0F",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 13,
+   "name": "bodyTrunkLocked",
+   "vssPath": "Vehicle.Body.TrunkLocked",
+   "value": "1",
+   "unit": "",
+   "dataType": "FLOAT64",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 59,
+   "name": "fuelLevel",
+   "vssPath": "Vehicle.Powertrain.FuelLevel",
+   "value": "45.9",
+   "unit": "%",
+   "dataType": "FLOAT64",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 162,
+   "name": "doorRFLocked",
+   "vssPath": "Vehicle.Cabin.Door.Row1.Right.IsLocked",
+   "value": "1",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 284,
+   "name": "is_ev",
+   "vssPath": "Vehicle.Powertrain.Type.IsEV",
+   "value": "true",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 120,
+   "name": "harsh_turn",
+   "vssPath": "Vehicle.ADAS.Safety.HarshTurn",
+   "value": "0.0",
+   "unit": "deg/s",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 285,
+   "name": "airbag_warn",
+   "vssPath": "Vehicle.Safety.Airbag.Warning",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 286,
+   "name": "phone_use",
+   "vssPath": "Vehicle.Safety.Driver.PhoneUsage",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 243,
+   "name": "odometer",
+   "vssPath": "Vehicle.Odometer",
+   "value": "50010.5",
+   "unit": "miles",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 287,
+   "name": "seatbelt",
+   "vssPath": "Vehicle.Safety.Driver.SeatbeltViolation",
+   "value": "1",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 166,
+   "name": "doorLRLocked",
+   "vssPath": "Vehicle.Cabin.Door.Row2.Left.IsLocked",
+   "value": "1",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 2,
+   "name": "aeb_act",
+   "vssPath": "Vehicle.ADAS.AEB.Active",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 123,
+   "name": "stability_control",
+   "vssPath": "Vehicle.ADAS.StabilityControl.Active",
+   "value": "1",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 244,
+   "name": "alternator_output",
+   "vssPath": "Vehicle.Powertrain.Alternator.Voltage",
+   "value": "13.9",
+   "unit": "V",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 3,
+   "name": "cruise_control",
+   "vssPath": "Vehicle.ADAS.CruiseControl.Active",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 245,
+   "name": "volt",
+   "vssPath": "Vehicle.Powertrain.Battery.HVVoltage",
+   "value": "411.9",
+   "unit": "V",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 201,
+   "name": "tire_tread_fr",
+   "vssPath": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.TreadDepth",
+   "value": "10.0",
+   "unit": "mm",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 202,
+   "name": "tire_pressure_rl",
+   "vssPath": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.Pressure",
+   "value": "32.0",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 4,
+   "name": "esc_act",
+   "vssPath": "Vehicle.ADAS.ESC.Active",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 246,
+   "name": "regen_pwr",
+   "vssPath": "Vehicle.Powertrain.Battery.RegenPower",
+   "value": "0",
+   "unit": "kW",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 126,
+   "name": "acceleration",
+   "vssPath": "Vehicle.Acceleration",
+   "value": "0.0",
+   "unit": "m/s\u00b2",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 247,
+   "name": "soc",
+   "vssPath": "Vehicle.Powertrain.Battery.StateOfCharge",
+   "value": "45.86136416666668",
+   "unit": "%",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 6,
+   "name": "alarm_armed",
+   "vssPath": "Vehicle.Body.Alarm.Armed",
+   "value": "1",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 204,
+   "name": "tire_tread_rl",
+   "vssPath": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.TreadDepth",
+   "value": "10.0",
+   "unit": "mm",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 205,
+   "name": "tire_pressure_rr",
+   "vssPath": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.Pressure",
+   "value": "32.0",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 207,
+   "name": "tire_tread_rr",
+   "vssPath": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.TreadDepth",
+   "value": "10.0",
+   "unit": "mm",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 60,
+   "name": "ignitionOn",
+   "vssPath": "Vehicle.Powertrain.IgnitionOn",
+   "value": "false",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 208,
+   "name": "air_pressure",
+   "vssPath": "Vehicle.Chassis.Brake.AirPressure",
+   "value": "113",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 209,
+   "name": "hydraulic_pressure",
+   "vssPath": "Vehicle.Chassis.Brake.HydraulicPressure",
+   "value": "1974",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 66,
+   "name": "speed",
+   "vssPath": "Vehicle.Speed",
+   "value": "0",
+   "unit": "mph",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 23,
+   "name": "hvacCabinTemp",
+   "vssPath": "Vehicle.HVAC.CabinTemp",
+   "value": "69",
+   "unit": "",
+   "dataType": "FLOAT64",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 26,
+   "name": "hvacTargetTemp",
+   "vssPath": "Vehicle.HVAC.TargetTemp",
+   "value": "76",
+   "unit": "",
+   "dataType": "FLOAT64",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 170,
+   "name": "doorRRLocked",
+   "vssPath": "Vehicle.Cabin.Door.Row2.Right.IsLocked",
+   "value": "1",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 173,
+   "name": "hvac_on",
+   "vssPath": "Vehicle.Cabin.HVAC.Active",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 130,
+   "name": "chargeDoorOpen",
+   "vssPath": "Vehicle.Body.ChargeDoor.IsOpen",
+   "value": "0",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 175,
+   "name": "cabin_temp",
+   "vssPath": "Vehicle.Cabin.HVAC.CabinTemperature",
+   "value": "69",
+   "unit": "\u00b0F",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 210,
+   "name": "parking_brake",
+   "vssPath": "Vehicle.Chassis.ParkingBrake.Active",
+   "value": "1",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 211,
+   "name": "tire_temp_max",
+   "vssPath": "Vehicle.Chassis.Tire.TemperatureMax",
+   "value": "127",
+   "unit": "\u00b0F",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 134,
+   "name": "keyless_entry",
+   "vssPath": "Vehicle.Body.KeylessEntry.Proximity",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 257,
+   "name": "coolant_temp",
+   "vssPath": "Vehicle.Powertrain.Engine.CoolantTemperature",
+   "value": "204.1",
+   "unit": "\u00b0F",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 258,
+   "name": "engine_hours_total",
+   "vssPath": "Vehicle.Powertrain.Engine.HoursTotal",
+   "value": "6624",
+   "unit": "hrs",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 259,
+   "name": "idle_hours_total",
+   "vssPath": "Vehicle.Powertrain.Engine.IdleHoursTotal",
+   "value": "6658",
+   "unit": "hrs",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 218,
+   "name": "wifi_connected",
+   "vssPath": "Vehicle.Connectivity.WiFi.Connected",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 219,
+   "name": "lat",
+   "vssPath": "Vehicle.CurrentLocation.Latitude",
+   "value": "45.50376530588574",
+   "unit": "deg",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 31,
+   "name": "brake_wear",
+   "vssPath": "Vehicle.Maintenance.BrakeWear",
+   "value": "86.7",
+   "unit": "%",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 32,
+   "name": "filter_life",
+   "vssPath": "Vehicle.Maintenance.FilterLife",
+   "value": "33",
+   "unit": "%",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 35,
+   "name": "oil_life",
+   "vssPath": "Vehicle.Maintenance.OilLife",
+   "value": "99.8",
+   "unit": "%",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 36,
+   "name": "heading",
+   "vssPath": "Vehicle.Navigation.Heading",
+   "value": "325.8",
+   "unit": "deg",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 184,
+   "name": "target_temp",
+   "vssPath": "Vehicle.Cabin.HVAC.TargetTemperature",
+   "value": "76",
+   "unit": "\u00b0F",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 261,
+   "name": "fuel_rate",
+   "vssPath": "Vehicle.Powertrain.FuelSystem.FuelRate",
+   "value": "null",
+   "unit": "L/h",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 185,
+   "name": "navigation_active",
+   "vssPath": "Vehicle.Cabin.Infotainment.Navigation.Active",
+   "value": "0",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 263,
+   "name": "fuel_pressure",
+   "vssPath": "Vehicle.Powertrain.FuelSystem.Pressure",
+   "value": "0",
+   "unit": "PSI",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 186,
+   "name": "phoneConnected",
+   "vssPath": "Vehicle.Cabin.Infotainment.PhoneConnected",
+   "value": "false",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 220,
+   "name": "lng",
+   "vssPath": "Vehicle.CurrentLocation.Longitude",
+   "value": "-122.78366020702364",
+   "unit": "deg",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 221,
+   "name": "deceleration",
+   "vssPath": "Vehicle.Deceleration",
+   "value": "-3.6",
+   "unit": "m/s\u00b2",
+   "dataType": "float",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 265,
+   "name": "remoteStartActive",
+   "vssPath": "Vehicle.Powertrain.RemoteStart.IsActive",
+   "value": "0",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 189,
+   "name": "seat_heat_driver",
+   "vssPath": "Vehicle.Cabin.Seat.Driver.HeatingLevel",
+   "value": "0",
+   "unit": "level",
+   "dataType": "integer",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 301,
+   "name": "abs_act",
+   "vssPath": "Vehicle.ADAS.ABS.FaultStatus",
+   "value": "0",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 149,
+   "name": "trunk_locked",
+   "vssPath": "Vehicle.Body.Trunk.Locked",
+   "value": "1",
+   "unit": "bool",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  },
+  {
+   "signalId": 304,
+   "name": "dtc_codes_active",
+   "vssPath": "Vehicle.Diagnostics.MIL.Status",
+   "value": "0",
+   "unit": "",
+   "dataType": "boolean",
+   "timestamp": 1793369260705,
+   "ageMs": 3923486
+  }
+ ]
+}

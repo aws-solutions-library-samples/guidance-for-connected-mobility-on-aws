@@ -1,0 +1,29 @@
+/*
+ * Header.css — CMS console header stylesheet.
+ *
+ * 2026-10-26: the hand-built dark band (.cms-header, .cms-header-content,
+ * .cms-header-title-section, etc.) has been replaced by Cloudscape's
+ * ContentLayout / AppLayout headerVariant="high-contrast" mechanism.
+ * See issues/2026-10-26-cms-high-contrast-header/.
+ *
+ * The viewport-arithmetic rules (width: 100vw; left: 50%; margin-left: -50vw;
+ * margin-bottom: -25px; --awsui-main-offset-left) are removed. On a 1920px
+ * screen they positioned the band 155px into the side nav on wide monitors.
+ *
+ * Only genuinely unrelated rules remain below.
+ */
+
+/* Fix StatusIndicator styling in table cells: Cloudscape renders a StatusIndicator
+   inside a <span class*="awsui_container"> which inherits the full-width container
+   rule in App.tsx's global style block. This targeted override resets those properties
+   so the status indicator renders inline without a viewport-wide background. */
+[class*="awsui_body-cell"] [class*="awsui_container"][class*="display-inline-block"] {
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  position: static !important;
+  z-index: auto !important;
+  width: auto !important;
+  max-width: none !important;
+}

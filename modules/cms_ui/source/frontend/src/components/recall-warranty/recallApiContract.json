@@ -1,0 +1,431 @@
+{
+  "recalls": {
+    "flt-contract": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "managed_as_of": "2026-10-09",
+        "fleet_id": "flt-contract",
+        "campaigns": [
+          {
+            "campaign_id": "MRD-2026-004",
+            "recall_class": "safety",
+            "component": "High-voltage battery module",
+            "do_not_drive": true,
+            "park_outside": false,
+            "safety_text": "Do not drive.\n\nThe component may fail without warning.\n\nDealer fix available.",
+            "remedy_available_from": "2026-09-01",
+            "received_date": "2026-08-15",
+            "catalog_version": "3",
+            "confirmed": 3,
+            "population": 7,
+            "remedied": 1,
+            "completion_pct": 9.09,
+            "grounded": 0
+          }
+        ],
+        "grounded_vehicles": 0
+      }
+    }
+  },
+  "recallCampaignVehicles": {
+    "MRD-2026-004": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "campaign_id": "MRD-2026-004",
+        "vehicles": [
+          {
+            "campaign_id": "MRD-2026-004",
+            "vin": "MRDAZ2024CGA00001",
+            "vehicle_id": "VEH-CONTRACT-R1",
+            "fleet_id": "flt-contract",
+            "match_basis": "CONFIRMED",
+            "confirming_code": "P0AB6",
+            "confirming_seen_on": "2026-09-20",
+            "confirming_source": "service_records",
+            "remedied": false,
+            "remedy_ref": null,
+            "remedied_on": null,
+            "grounded": false
+          },
+          {
+            "campaign_id": "MRD-2026-004",
+            "vin": "MRDAZ2024CGA00002",
+            "vehicle_id": "VEH-CONTRACT-R2",
+            "fleet_id": "flt-contract",
+            "match_basis": "POPULATION",
+            "confirming_code": null,
+            "confirming_seen_on": null,
+            "confirming_source": null,
+            "remedied": false,
+            "remedy_ref": null,
+            "remedied_on": null,
+            "grounded": false
+          }
+        ]
+      }
+    }
+  },
+  "vehicleRecalls": {
+    "MRDAZ2024CGA00001": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "vin": "MRDAZ2024CGA00001",
+        "campaigns": [
+          {
+            "campaign_id": "MRD-2026-004",
+            "recall_class": "safety",
+            "do_not_drive": true,
+            "park_outside": false,
+            "safety_text": "Do not drive.\n\nThe component may fail without warning.\n\nDealer fix available.",
+            "component": "High-voltage battery module",
+            "remedy_available_from": "2026-09-01",
+            "received_date": "2026-08-15",
+            "vin": "MRDAZ2024CGA00001",
+            "vehicle_id": "VEH-CONTRACT-R1",
+            "fleet_id": "flt-contract",
+            "match_basis": "CONFIRMED",
+            "confirming_code": "P0AB6",
+            "confirming_seen_on": "2026-09-20",
+            "confirming_source": "service_records",
+            "remedied": false,
+            "remedy_ref": null,
+            "remedied_on": null
+          }
+        ],
+        "grounding": {
+          "grounded": false,
+          "open": [],
+          "history": []
+        }
+      }
+    },
+    "MRDAZ2024CGA00002": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "vin": "MRDAZ2024CGA00002",
+        "campaigns": [
+          {
+            "campaign_id": "MRD-2026-004",
+            "recall_class": "safety",
+            "do_not_drive": true,
+            "park_outside": false,
+            "safety_text": "Do not drive.\n\nThe component may fail without warning.\n\nDealer fix available.",
+            "component": "High-voltage battery module",
+            "remedy_available_from": "2026-09-01",
+            "received_date": "2026-08-15",
+            "vin": "MRDAZ2024CGA00002",
+            "vehicle_id": "VEH-CONTRACT-R2",
+            "fleet_id": "flt-contract",
+            "match_basis": "POPULATION",
+            "confirming_code": null,
+            "confirming_seen_on": null,
+            "confirming_source": null,
+            "remedied": false,
+            "remedy_ref": null,
+            "remedied_on": null
+          }
+        ],
+        "grounding": {
+          "grounded": true,
+          "open": [
+            {
+              "action_id": "ACT-CONTRACT-001",
+              "campaign_id": "MRD-2026-004",
+              "finding_id": "FIND-CONTRACT-001",
+              "grounded_at": "2026-10-09T10:00:00+00:00",
+              "reason": "recall",
+              "fault_codes": []
+            }
+          ],
+          "history": []
+        }
+      }
+    },
+    "MRDAZ2024CGA00003": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "vin": "MRDAZ2024CGA00003",
+        "campaigns": [],
+        "grounding": {
+          "grounded": false,
+          "open": [],
+          "history": []
+        }
+      }
+    },
+    "MRDAZ2024CGA00004": {
+      "status": 200,
+      "body": {
+        "available": false,
+        "reason": "not_in_cohort",
+        "grounding": {
+          "grounded": false,
+          "open": [],
+          "history": []
+        }
+      }
+    },
+    "MRDAZ2024CGA00005": {
+      "status": 200,
+      "body": {
+        "available": false,
+        "reason": "not_in_cohort",
+        "grounding": {
+          "grounded": true,
+          "open": [
+            {
+              "action_id": "ACT-CONTRACT-NC-001",
+              "campaign_id": "MRD-2026-004",
+              "finding_id": "FIND-CONTRACT-NC-001",
+              "grounded_at": "2026-10-09T10:00:00+00:00",
+              "reason": "recall",
+              "fault_codes": []
+            }
+          ],
+          "history": []
+        }
+      }
+    },
+    "MRDAZ2024CGA00006": {
+      "status": 503,
+      "body": {
+        "available": false,
+        "error": "Fleet Intelligence data is not available yet. It is recomputed every hour.",
+        "reason": "stale",
+        "lastComputedAt": "2026-10-08T10:00:00+00:00",
+        "grounding": {
+          "grounded": true,
+          "open": [
+            {
+              "action_id": "ACT-CONTRACT-503-001",
+              "campaign_id": "MRD-2026-004",
+              "finding_id": "FIND-CONTRACT-503-001",
+              "grounded_at": "2026-10-09T10:00:00+00:00",
+              "reason": "recall",
+              "fault_codes": []
+            }
+          ],
+          "history": []
+        }
+      }
+    }
+  },
+  "vehicleCoverage": {
+    "MRDAZ2024CGA00001": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "vin": "MRDAZ2024CGA00001",
+        "coverage": [
+          {
+            "vin": "MRDAZ2024CGA00001",
+            "fleet_id": "flt-contract",
+            "coverage_group": "basic",
+            "in_service_date": "2024-03-15",
+            "managed_as_of": "2026-10-09",
+            "not_in_service": false,
+            "miles_to_date": 2000,
+            "ends_on": "2028-03-15",
+            "miles_limit": 50000,
+            "miles_left": 48000,
+            "daily_avg_miles_30d": 31.5,
+            "expires_within_30d": true
+          }
+        ]
+      }
+    }
+  },
+  "warrantySummary": {
+    "flt-contract": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "recovered_ytd_usd": 750.0,
+        "recovered_by_month": [
+          {
+            "month": "2026-01",
+            "usd": 750.0
+          },
+          {
+            "month": "2026-02",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-03",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-04",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-05",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-06",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-07",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-08",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-09",
+            "usd": 0.0
+          },
+          {
+            "month": "2026-10",
+            "usd": 0.0
+          }
+        ],
+        "coverage_expiring_30d_vehicles": 1
+      }
+    }
+  },
+  "warrantyClaims": {
+    "flt-contract": {
+      "status": 200,
+      "body": {
+        "available": true,
+        "source_read": true,
+        "computed_at": "2026-10-10T10:00:00+00:00",
+        "claims": [
+          {
+            "claim_id": "CLM-CONTRACT-001",
+            "ro_id": "RO-CONTRACT-001",
+            "line_no": 1,
+            "vin": "MRDAZ2024CGA00001",
+            "dealer_id": "dealer-contract",
+            "labor_op": "EV-MOTOR-REPLACE",
+            "fault_code": "P1A0F",
+            "status": "Paid",
+            "verdict": "approved",
+            "verdict_reason": "valid claim — part within coverage window",
+            "claimed_amount_usd": 850.0,
+            "paid_amount_usd": 750.0,
+            "paid_at": "2026-01-22",
+            "terms_version": "1.0.0",
+            "vehicle_id": "VEH-CONTRACT-R1"
+          },
+          {
+            "claim_id": "CLM-CONTRACT-002",
+            "ro_id": "RO-CONTRACT-002",
+            "line_no": 1,
+            "vin": "MRDAZ2024CGA00001",
+            "dealer_id": "dealer-contract",
+            "labor_op": "EV-BATTERY-DIAG",
+            "fault_code": "P9A7F",
+            "status": "Pending",
+            "verdict": "requires_review",
+            "verdict_reason": "additional documentation requested",
+            "claimed_amount_usd": 320.0,
+            "paid_amount_usd": null,
+            "paid_at": null,
+            "terms_version": "1.0.0",
+            "vehicle_id": "VEH-CONTRACT-R1"
+          }
+        ],
+        "candidates": [
+          {
+            "ro_id": "RO-CONTRACT-003",
+            "line_no": 1,
+            "vin": "MRDAZ2024CGA00001",
+            "dealer_id": "dealer-contract",
+            "labor_op": "EV-BATTERY-REPLACE",
+            "fault_code": "P1E00",
+            "coverage_group": "hv_battery",
+            "in_service_date": "2024-03-15",
+            "odometer_km": 80000,
+            "repair_date": "2026-09-25",
+            "verdict": "approved",
+            "verdict_reason": "part eligible for reimbursement",
+            "matched_rule_id": "RULE-TERM-HV_BATTERY",
+            "claimed": false,
+            "vehicle_id": "VEH-CONTRACT-R1"
+          }
+        ]
+      }
+    }
+  },
+  "groundingsCreate201": {
+    "status": 201,
+    "body": {
+      "vehicleId": "VEH-CONTRACT-R1",
+      "actionId": "ACT-CONTRACT-POST-001",
+      "vin": "MRDAZ2024CGA00001",
+      "fleetId": "flt-contract",
+      "openFleetId": "flt-contract",
+      "campaignId": "MRD-2026-004",
+      "findingId": "FIND-CONTRACT-POST-001",
+      "approverSub": "sub-contract",
+      "groundedAt": "2026-10-10T12:00:00+00:00"
+    }
+  },
+  "groundingsRts200": {
+    "status": 200,
+    "body": {
+      "returnedAt": "2026-10-10T12:00:00+00:00"
+    }
+  },
+  "groundingsRts409": {
+    "not_grounded": {
+      "status": 409,
+      "body": {
+        "reason": "not_grounded",
+        "message": "No open grounding found for this vehicle.",
+        "campaign_ids": []
+      }
+    },
+    "recall_status_unavailable": {
+      "status": 409,
+      "body": {
+        "reason": "recall_status_unavailable",
+        "message": "Recall status could not be determined; return to service refused.",
+        "campaign_ids": []
+      }
+    },
+    "open_safety_recall": {
+      "status": 409,
+      "body": {
+        "reason": "open_safety_recall",
+        "message": "Vehicle has open safety recall(s) that prevent return to service.",
+        "campaign_ids": [
+          "MRD-2026-004"
+        ]
+      }
+    }
+  },
+  "unavailable503": {
+    "status": 503,
+    "body": {
+      "available": false,
+      "error": "Fleet Intelligence data is not available yet. It is recomputed every hour.",
+      "reason": "stale",
+      "lastComputedAt": "2026-10-08T10:00:00+00:00"
+    }
+  }
+}

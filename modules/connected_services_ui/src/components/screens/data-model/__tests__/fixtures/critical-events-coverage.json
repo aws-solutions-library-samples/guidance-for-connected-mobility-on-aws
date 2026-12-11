@@ -1,0 +1,154 @@
+{
+  "_contract": "Shape of GET /api/v1/critical-events/coverage: one COV# item per car and event. Stored fields from EpisodeStore.CoverageItem (spec D9, D12): vehicleId, episodeKey (COV#<event_id>), ruleVersion, formInUse, writtenAtMs, forms. eventId is derived by the API route from episodeKey (the part after COV#) and is not stored by the engine. SIGNAL_MISSING is derived by the API from lastSeenAtCarMs (24 h) and is not in this fixture. T4.5's backend tests must produce this shape.",
+  "coverage": [
+    {
+      "vehicleId": "VEH-TEST-000001",
+      "episodeKey": "COV#critical_event.tire_overheat",
+      "eventId": "critical_event.tire_overheat",
+      "ruleVersion": 1,
+      "formInUse": "per_wheel",
+      "writtenAtMs": 1700000000000,
+      "forms": {
+        "per_wheel": {
+          "state": "RUNNABLE",
+          "reason": null,
+          "lastSeenAtCarMs": {
+            "197": 1700000000000,
+            "200": 1700000000000,
+            "203": 1700000000000,
+            "206": 1700000000000,
+            "196": 1700000000000,
+            "199": 1700000000000,
+            "202": 1700000000000,
+            "205": 1700000000000
+          },
+          "medianIntervalMs": {
+            "197": 15000,
+            "200": 15000,
+            "203": 15000,
+            "206": 15000,
+            "196": 15000,
+            "199": 15000,
+            "202": 15000,
+            "205": 15000
+          }
+        },
+        "car_wide": {
+          "state": "RUNNABLE",
+          "reason": null,
+          "lastSeenAtCarMs": {
+            "211": 1700000000000,
+            "196": 1700000000000,
+            "199": 1700000000000,
+            "202": 1700000000000,
+            "205": 1700000000000
+          },
+          "medianIntervalMs": {
+            "211": 15000,
+            "196": 15000,
+            "199": 15000,
+            "202": 15000,
+            "205": 15000
+          }
+        }
+      }
+    },
+    {
+      "vehicleId": "VEH-TEST-000002",
+      "episodeKey": "COV#critical_event.tire_overheat",
+      "eventId": "critical_event.tire_overheat",
+      "ruleVersion": 1,
+      "formInUse": "car_wide",
+      "writtenAtMs": 1700000000000,
+      "forms": {
+        "per_wheel": {
+          "state": "NOT_RECEIVED",
+          "reason": "per-wheel tire temperatures not received",
+          "lastSeenAtCarMs": {
+            "196": 1700000000000,
+            "199": 1700000000000,
+            "202": 1700000000000,
+            "205": 1700000000000
+          },
+          "medianIntervalMs": {
+            "196": 15000,
+            "199": 15000,
+            "202": 15000,
+            "205": 15000
+          }
+        },
+        "car_wide": {
+          "state": "RUNNABLE",
+          "reason": null,
+          "lastSeenAtCarMs": {
+            "211": 1700000000000,
+            "196": 1700000000000,
+            "199": 1700000000000,
+            "202": 1700000000000,
+            "205": 1700000000000
+          },
+          "medianIntervalMs": {
+            "211": 15000,
+            "196": 15000,
+            "199": 15000,
+            "202": 15000,
+            "205": 15000
+          }
+        }
+      }
+    },
+    {
+      "vehicleId": "VEH-TEST-000003",
+      "episodeKey": "COV#critical_event.tire_overheat",
+      "eventId": "critical_event.tire_overheat",
+      "ruleVersion": 1,
+      "formInUse": "car_wide",
+      "writtenAtMs": 1700000000000,
+      "forms": {
+        "per_wheel": {
+          "state": "TOO_SLOW",
+          "reason": "sent too slowly (FL 45 s)",
+          "lastSeenAtCarMs": {
+            "197": 1700000000000,
+            "200": 1700000000000,
+            "203": 1700000000000,
+            "206": 1700000000000,
+            "196": 1700000000000,
+            "199": 1700000000000,
+            "202": 1700000000000,
+            "205": 1700000000000
+          },
+          "medianIntervalMs": {
+            "196": 15000,
+            "199": 15000,
+            "202": 15000,
+            "205": 15000,
+            "197": 45000,
+            "200": 45000,
+            "203": 45000,
+            "206": 45000
+          }
+        },
+        "car_wide": {
+          "state": "RUNNABLE",
+          "reason": null,
+          "lastSeenAtCarMs": {
+            "211": 1700000000000,
+            "196": 1700000000000,
+            "199": 1700000000000,
+            "202": 1700000000000,
+            "205": 1700000000000
+          },
+          "medianIntervalMs": {
+            "211": 15000,
+            "196": 15000,
+            "199": 15000,
+            "202": 15000,
+            "205": 15000
+          }
+        }
+      }
+    }
+  ],
+  "count": 3
+}

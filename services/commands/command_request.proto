@@ -1,0 +1,56 @@
+syntax = "proto3";
+option java_package = "com.amazonaws.iot.autobahn.schemas";
+package Aws.IoTFleetWise.Schemas.Commands;
+
+// Subset of FWE v1.3.5 interfaces/protobuf/schemas/cloudToEdge/command_request.proto (tag commit
+// d5933ee25f097f95f991fb66b243f88637705ddc). Field numbers and types match FWE; ActuatorCommand carries only the value
+// types CMS sends. LastKnownStateCommand (field 19) is copied whole for spec 2026-12-01-fwe-last-known-state.
+// Updated spec 2026-12-02-fwe-edge-interfaces T12.2a: added sint64 int64_value=11 and float float_value=13 for
+// SOME/IP actuators (Vehicle.actuator2 INT64, Vehicle.actuator4 FLOAT).
+
+message CommandRequest {
+  string command_id = 16;
+  uint64 timeout_ms = 17;
+  oneof Command {
+    ActuatorCommand actuator_command = 18;
+    LastKnownStateCommand last_known_state_command = 19;
+  }
+  uint64 issued_timestamp_ms = 20;
+}
+
+message ActuatorCommand {
+  uint32 signal_id = 1;
+  string decoder_manifest_sync_id = 2;
+  oneof SignalValue {
+    double double_value = 3;
+    bool boolean_value = 4;
+    sint32 int32_value = 9;
+    sint64 int64_value = 11;
+    float float_value = 13;
+    string string_value = 14;
+  }
+}
+
+// Operates on state templates already on the car: activate (optionally auto-deactivating), deactivate, or fetch one
+// snapshot. FWE answers once per StateTemplateInformation entry, each answer carrying this request's command_id.
+message LastKnownStateCommand {
+  repeated StateTemplateInformation state_template_information = 1;
+
+  message StateTemplateInformation {
+    string state_template_sync_id = 1;
+    oneof Operation {
+      ActivateOperation activate_operation = 2;
+      DeactivateOperation deactivate_operation = 3;
+      FetchSnapshotOperation fetch_snapshot_operation = 4;
+    }
+  }
+
+  message ActivateOperation {
+    // Relative to when FWE receives the command; 0 or omitted means never.
+    uint32 deactivate_after_seconds = 1;
+  }
+
+  message DeactivateOperation {}
+
+  message FetchSnapshotOperation {}
+}

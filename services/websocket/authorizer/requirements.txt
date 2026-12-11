@@ -1,0 +1,9 @@
+# Exact pins for every package the deployed authorizer carries: the live package's
+# *.dist-info set, read 2026-10-05 (issue 2026-10-05-cms-lambda-unpinned-requirements).
+# PyJWT[crypto] alone left cryptography (a native library on the WebSocket auth
+# boundary) and cffi to resolve to whatever was newest at build time.
+# Guarded by deployment/stacks/tests/test_lambda_requirements_pinned.py.
+PyJWT[crypto]==2.13.0
+cryptography==49.0.0
+cffi==2.1.0
+pycparser==3.0

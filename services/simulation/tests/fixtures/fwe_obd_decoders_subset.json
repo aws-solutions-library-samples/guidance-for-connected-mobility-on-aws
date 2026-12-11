@@ -1,0 +1,213 @@
+{
+  "source": "Rows of tools/cloud/obd-decoders.json from aws/aws-iot-fleetwise-edge v1.3.5 (commit d5933ee25f097f95f991fb66b243f88637705ddc), Apache License 2.0. Used to decode what services/simulation/obd_pids.py encodes.",
+  "rows": [
+    {
+      "fullyQualifiedName": "Vehicle.OBD.PidsA",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 4,
+        "offset": 0,
+        "pid": 0,
+        "pidResponseLength": 4,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.EngineLoad",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": 0,
+        "pid": 4,
+        "pidResponseLength": 1,
+        "scaling": 0.39215686274509803,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.CoolantTemperature",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": -40,
+        "pid": 5,
+        "pidResponseLength": 1,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.EngineSpeed",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 2,
+        "offset": 0,
+        "pid": 12,
+        "pidResponseLength": 2,
+        "scaling": 0.25,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.Speed",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": 0,
+        "pid": 13,
+        "pidResponseLength": 1,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.IntakeTemp",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": -40,
+        "pid": 15,
+        "pidResponseLength": 1,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.ThrottlePosition",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": 0,
+        "pid": 17,
+        "pidResponseLength": 1,
+        "scaling": 0.39215686274509803,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.PidsB",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 4,
+        "offset": 0,
+        "pid": 32,
+        "pidResponseLength": 4,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.FuelLevel",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": 0,
+        "pid": 47,
+        "pidResponseLength": 1,
+        "scaling": 0.39215686274509803,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.PidsC",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 4,
+        "offset": 0,
+        "pid": 64,
+        "pidResponseLength": 4,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.ControlModuleVoltage",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 2,
+        "offset": 0,
+        "pid": 66,
+        "pidResponseLength": 2,
+        "scaling": 0.001,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.AmbientAirTemperature",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": -40,
+        "pid": 70,
+        "pidResponseLength": 1,
+        "scaling": 1,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    },
+    {
+      "fullyQualifiedName": "Vehicle.OBD.HybridBatteryRemaining",
+      "interfaceId": "0",
+      "type": "OBD_SIGNAL",
+      "obdSignal": {
+        "byteLength": 1,
+        "offset": 0,
+        "pid": 91,
+        "pidResponseLength": 1,
+        "scaling": 0.39215686274509803,
+        "serviceMode": 1,
+        "startByte": 0,
+        "bitMaskLength": 8,
+        "bitRightShift": 0
+      }
+    }
+  ]
+}

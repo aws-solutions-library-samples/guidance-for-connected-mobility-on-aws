@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "name": "collision_avoidance",
+  "title": "Automatic emergency braking",
+  "description": "The car ahead stops suddenly while this car drives at 45-50 mph. The forward-collision warning comes on, then automatic emergency braking engages and brakes at about 7 m/s\u00b2, slowing the car to about 15 mph. Both release as the gap reopens, and the driver drives on.",
+  "minTripSeconds": 240,
+  "motion": "route",
+  "steady": {},
+  "events": [
+    {
+      "name": "aeb",
+      "atTripFraction": 0.5,
+      "entrySpeedMph": [45, 50],
+      "leadInSeconds": 15,
+      "durationSeconds": 3.8,
+      "acceleration": {
+        "keys": [
+          [0.0, 0.0],
+          [1.05, 0.0],
+          [1.35, -7.0],
+          [2.95, -7.0],
+          [3.25, -2.0],
+          [3.8, 0.0]
+        ]
+      },
+      "tracks": {
+        "Vehicle.ADAS.FCW.IsWarning": {
+          "interp": "step",
+          "keys": [
+            [0.4, 1],
+            [3.6, 0]
+          ]
+        },
+        "Vehicle.ADAS.AEB.Active": {
+          "interp": "step",
+          "keys": [
+            [1.0, 1],
+            [3.6, 0]
+          ]
+        },
+        "Vehicle.Safety.FollowingDistance": {
+          "interp": "linear",
+          "keys": [
+            [0.0, null],
+            [1.0, 9.0],
+            [3.8, 12.0]
+          ]
+        }
+      }
+    }
+  ]
+}

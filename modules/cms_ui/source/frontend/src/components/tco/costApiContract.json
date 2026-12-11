@@ -1,0 +1,95 @@
+{
+  "_comment": "Canonical response bodies. cost/flt-contract and cpmOutliers/flt-contract are builder output on _contract_snapshot() from test_cost_source.py; compared byte-for-byte in test_cost_api_contract_file_matches_builders. cost/unknown-fleet is the /cost route body for a fleet absent from the CPM manifest. costActions is the GET /cost-actions route body on a fixed _CostActionsTable in the same test. To regenerate: update _contract_snapshot() in test_cost_source.py, run the builders and the GET /cost-actions handler, and copy the outputs here.",
+  "snapshotReadAt": "2026-10-10T13:00:00+00:00",
+  "dataMonth": "2026-09",
+  "cost": {
+    "flt-contract": {
+      "dataMonth": "2026-09",
+      "summary": {
+        "yearMonth": "2026-09",
+        "totalCost": 1205.0,
+        "avgCostPerVehicle": 602.5,
+        "maintenanceRatio": 0.17427385892116182,
+        "vehicleCount": 2
+      },
+      "breakdown": {
+        "yearMonth": "2026-09",
+        "energy": 420.0,
+        "maintenance": 210.0,
+        "lease": 500.0,
+        "insurance": 75.0,
+        "totalCost": 1205.0
+      },
+      "trend": [
+        {
+          "yearMonth": "2026-08",
+          "energy": 300.0,
+          "maintenance": 150.0,
+          "lease": 500.0,
+          "insurance": 75.0,
+          "totalCost": 1025.0,
+          "vehicleCount": 2
+        },
+        {
+          "yearMonth": "2026-09",
+          "energy": 420.0,
+          "maintenance": 210.0,
+          "lease": 500.0,
+          "insurance": 75.0,
+          "totalCost": 1205.0,
+          "vehicleCount": 2
+        }
+      ],
+      "provenance": "simulated"
+    },
+    "unknown-fleet": {
+      "dataMonth": null,
+      "summary": null,
+      "breakdown": null,
+      "trend": [],
+      "provenance": "unknown",
+      "computedAt": "2026-10-10T13:00:00+00:00"
+    }
+  },
+  "cpmOutliers": {
+    "flt-contract": {
+      "data": [
+        {
+          "group": "VEH-C1",
+          "cpm": 0.8,
+          "totalCost": 800.0,
+          "totalMiles": 1000.0,
+          "ratioCohort": 1.778,
+          "ratioCohortEnergy": 1.5,
+          "method": "cohort",
+          "yearMonth": "2026-09",
+          "fleetId": "flt-contract",
+          "flag": "energy",
+          "severity": "attention",
+          "ratioOwn": 1.333,
+          "ownMeanCpm": 0.6,
+          "cohortMedianCpm": 0.45,
+          "energyExcessUsd": 150.0,
+          "energyMethod": "own"
+        }
+      ],
+      "fleetMeanCpm": 0.5575,
+      "provenance": "simulated"
+    }
+  },
+  "costActions": {
+    "data": [
+      {
+        "recordId": "ca-contract-001",
+        "vehicleId": "VEH-C1",
+        "fleetId": "flt-contract",
+        "action": "schedule_inspection",
+        "month": "2026-09",
+        "cause": "efficiency",
+        "findingId": "fnd-contract-001",
+        "createdAt": "2026-10-09T10:00:00+00:00",
+        "decidedByYou": false
+      }
+    ]
+  }
+}

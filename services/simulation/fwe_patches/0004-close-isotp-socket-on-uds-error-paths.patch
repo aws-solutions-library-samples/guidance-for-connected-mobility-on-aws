@@ -1,0 +1,97 @@
+From: CMS simulation (AWS Guidance for Connected Mobility on AWS)
+Subject: [PATCH] Close the ISO-TP socket on the UDS request error paths
+
+ExampleUDSInterface::executeRequest() opens an ISO-TP socket per UDS request via
+openCANChannelPort(), then returns false on a sendPDU() or receivePDU() failure
+without calling disconnect(). ~ISOTPOverCANSenderReceiver() is `= default`, so
+nothing closes the descriptor: the socket stays open and bound for the lifetime
+of the process. The success path already calls disconnect(); only the two error
+returns are missing it.
+
+Every DTC read that an ECU does not answer therefore leaks one bound ISO-TP
+socket. That is the common case for a DTC poll against an ECU with no stored
+fault, so the leak grows with normal traffic rather than with faults.
+
+Each leaked socket is expensive. struct isotp_sock carries two MAX_MSG_LENGTH
+(66000) buffers, so af_can's proto_register(prot, 0) puts it in the generic
+kmalloc caches at order-6 — about 256 KB of unreclaimable kernel memory per
+socket, which does not appear in /proc/slabinfo.
+
+Measured on an AWS Graviton t4g.medium (4 GB) running one agent against nine
+simulated ECUs on a vcan interface, polling DTCs on a campaign schedule:
+
+  * about 185 sockets an hour, one per unanswered request;
+  * 11,689 sockets and 3.09 GB SUnreclaim after about 2.5 days, at which point
+    socket(PF_CAN, SOCK_DGRAM, CAN_ISOTP) fails with ENOMEM and the agent logs
+    "Failed to create the ISOTP rx id <id> to IF:<iface> Error: Cannot allocate
+    memory" for every ECU on every subsequent poll. UDS diagnostics stop
+    entirely, while the host still reports hundreds of MB available, because the
+    failure is order-6 fragmentation rather than exhaustion.
+
+Confirmed the count is exactly the open descriptors held by the agent: over a
+29-minute window the log had 150 "connected to IF" against 6 "disconnected from
+IF", the can_isotp module refcount was 144, the interface's kernel CAN receive
+filters numbered 144, and the process held 146 CAN socket descriptors. Note that
+`ss -f can` and /proc/net/protocols both report 0 sockets here — AF_CAN has no
+sock_diag handler — so the sockets are invisible to the usual tools.
+
+ISOTPOverCANSenderReceiver::connect() has the same omission on a smaller path:
+it returns after a setsockopt() failure without closing the socket it just
+opened. The bind() failure path below it already closes correctly.
+
+A closing destructor would be a broader fix, but ISOTPOverCANSenderReceiver is
+held by value in OBDOverCANECU, where an implicitly generated copy plus a
+closing destructor risks a double close. These three explicit closes match the
+existing style and are safe as they stand.
+
+Scope: this patch covers the targeted-address branch of executeRequest(), which is
+what a per-ECU DTC campaign drives. One same-class leak remains on the broadcast
+branch (targetAddress == -1): the `if ( openPhysicalConnection.empty() )` early
+return above the two disconnect loops returns while openFunctionalConnection may
+already hold opened sockets. It is left out here because its trigger is narrower
+(functional opens succeeding while every physical open fails) and it deserves its
+own review, but it is self-reinforcing under the ENOMEM condition this leak
+produces, since that is precisely when openCANChannelPort starts failing.
+---
+ src/ExampleUDSInterface.cpp        | 2 ++
+ src/ISOTPOverCANSenderReceiver.cpp | 1 +
+ 2 files changed, 3 insertions(+)
+
+diff --git a/src/ExampleUDSInterface.cpp b/src/ExampleUDSInterface.cpp
+--- a/src/ExampleUDSInterface.cpp
++++ b/src/ExampleUDSInterface.cpp
+@@ -219,17 +219,19 @@ ExampleUDSInterface::executeRequest( std::vector<uint8_t> &sendPDU, int32_t targ
+         EcuConnectionInfo phyInfo{ std::move( ecu ), std::move( receiver ), {} };
+ 
+         if ( !phyInfo.isotpSenderReceiver->sendPDU( sendPDU ) )
+         {
+             FWE_LOG_ERROR( "Unable to send PDU" );
++            phyInfo.isotpSenderReceiver->disconnect();
+             return false;
+         }
+ 
+         if ( !phyInfo.isotpSenderReceiver->receivePDU( phyInfo.data ) )
+         {
+             FWE_LOG_ERROR( "Failed to receive PDU for Physical Address " +
+                            std::to_string( phyInfo.communicationParams.physicalRequestID ) );
++            phyInfo.isotpSenderReceiver->disconnect();
+             return false;
+         }
+ 
+         phyInfo.isotpSenderReceiver->disconnect();
+         FWE_LOG_TRACE( "Received data: " + getStringFromBytes( phyInfo.data ) );
+diff --git a/src/ISOTPOverCANSenderReceiver.cpp b/src/ISOTPOverCANSenderReceiver.cpp
+--- a/src/ISOTPOverCANSenderReceiver.cpp
++++ b/src/ISOTPOverCANSenderReceiver.cpp
+@@ -73,10 +73,11 @@ ISOTPOverCANSenderReceiver::connect()
+         setsockopt( mSocket, SOL_CAN_ISOTP, CAN_ISOTP_RECV_FC, &frameControlFlags, sizeof( frameControlFlags ) );
+ 
+     if ( ( retOptFlag < 0 ) || ( retFrameCtrFlag < 0 ) )
+     {
+         FWE_LOG_ERROR( "Failed to set ISO-TP socket option flags" );
++        close( mSocket );
+         return false;
+     }
+     // CAN PF and Interface Index
+     interfaceAddress.can_family = AF_CAN;
+     interfaceAddress.can_ifindex =

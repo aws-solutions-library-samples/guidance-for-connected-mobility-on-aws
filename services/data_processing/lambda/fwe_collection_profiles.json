@@ -1,0 +1,97 @@
+{
+  "limits": {
+    "iot_payload_bytes": 131072,
+    "iot_metering_bytes": 5120,
+    "iot_max_publishes_per_s": 100,
+    "iot_max_bytes_per_s": 524288,
+    "fwe_sample_memory_bytes": 20971520,
+    "cms_sample_buffer_cap": 3000
+  },
+  "constants": {
+    "bytes_per_sample_wire": 17,
+    "bytes_per_sample_memory": 48,
+    "upload_header_bytes": 55,
+    "data_plan_bytes_per_month": null,
+    "fwe": {
+      "upload_split_recursion_limit": 2
+    }
+  },
+  "stress_driving_hours_per_day": 10,
+  "profiles": {
+    "routine": {
+      "description": "30-second time-based campaign, single sample per signal — the existing CMS default.  One upload per 30 s, 1 WCU per upload in DynamoDB.",
+      "trigger": "time_based",
+      "upload_interval_s": 30,
+      "signal_groups": [
+        {
+          "description": "cycle_timed_signals",
+          "count": 25,
+          "buffer_size": 1
+        }
+      ]
+    },
+    "event_capture": {
+      "description": "22 fast signals (100 ms CAN cycle) at 10 Hz collection rate, 10 s before + 5 s after a trigger event.  One upload per event.",
+      "trigger": "event",
+      "pre_trigger_s": 10,
+      "post_trigger_s": 5,
+      "signal_groups": [
+        {
+          "description": "fast_100ms_signals",
+          "count": 22,
+          "cycle_ms": 100,
+          "buffer_size": 150
+        }
+      ]
+    },
+    "continuous": {
+      "description": "Every cycle-timed signal at its CAN rate, 20-second uploads. ~6,160 samples per upload, ~104.8 KB (under IoT Core 128 KiB limit). At 30 s uploads the size would be ~157 KB (FWE splits in half).",
+      "trigger": "time_based",
+      "upload_interval_s": 20,
+      "signal_groups": [
+        {
+          "description": "100ms_signals",
+          "count": 22,
+          "cycle_ms": 100,
+          "buffer_size": 200
+        },
+        {
+          "description": "200ms_signals",
+          "count": 6,
+          "cycle_ms": 200,
+          "buffer_size": 100
+        },
+        {
+          "description": "500ms_signals",
+          "count": 21,
+          "cycle_ms": 500,
+          "buffer_size": 40
+        },
+        {
+          "description": "1000ms_signals",
+          "count": 12,
+          "cycle_ms": 1000,
+          "buffer_size": 20
+        },
+        {
+          "description": "2000ms_signals",
+          "count": 4,
+          "cycle_ms": 2000,
+          "buffer_size": 10
+        },
+        {
+          "description": "5000ms_signals",
+          "count": 10,
+          "cycle_ms": 5000,
+          "buffer_size": 4
+        }
+      ]
+    }
+  },
+  "driving_hours_per_month": {
+    "demo-lastmile-delivery": 72.86,
+    "demo-field-service": 38.27,
+    "demo-city-public": 53.57,
+    "demo-rental-carshare": 35.71
+  }
+}

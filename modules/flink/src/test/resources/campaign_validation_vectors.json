@@ -1,0 +1,8978 @@
+{
+ "_about": "Shared contract for the campaign validators (spec 2026-12-01-fwe-campaign-sync-correctness D5). Read by services/data_processing/tests/test_campaign_validation.py and modules/flink/src/test/java/com/cms/telemetry/CampaignSchemeValidatorTest.java. Signal rules: a signal is KNOWN if it is in the CMS signal catalog OR the manifest; unknown signals are refused. A known signal the manifest can't decode is a warning ('undecodable'), except a condition's signal, which must be decodable (else the campaign can never fire). 'apiOnly' cases need the catalog, which only the API has; the Java validator (no catalog) skips them. For a refusal the test asserts that 'code' is among the returned error codes (each case is built to carry one error). Numbers stand for DynamoDB N / JSON numbers, strings for S, booleans for BOOL. 'normalized' lists defaults the validator fills in. Duplicate signal IDs are a warning ('duplicates'), deduplicated first occurrence wins ('normalizedSignals'); live cms-fleet-gps-10s rows carry 7 duplicated IDs that FWE accepts today (review cycle 1). 'fweOptionKeys' are refused as FWE_OPTION_UNSUPPORTED both at content/row level and inside collectionScheme; each test iterates the list. 'names' holds sync-ID name rules that both sides enforce (the API's prefix rules are API-only and live in campaign_names.py). signalsToFetch entries: keys signalId, functionName, params (number/string/bool each), executionFrequencyMs (integer > 0), maxExecutionCount (integer >= 0); signalId must be in the manifest. A present null is refused for triggerMode, minimumIntervalMs and signalsToFetch, and reads as missing for type and periodMs. 'stringSignalIds' lists manifest signal IDs of type STRING; conditions using these are refused with CONDITION_SIGNAL_STRING. 'tree' (D2 parse-tree format, constants as floats) and 'depth' (D3 balanced-binary built depth, root=1) are required on every accepted condition. Invented CONDITION_* codes: CONDITION_DEPTH (built tree >10 levels), CONDITION_NESTING (parser recursion >32 levels before build), CONDITION_TOO_LONG (expression >2048 chars), CONDITION_NO_SIGNAL (no signal in expression), CONDITION_CONST_ZERO_DIV (constant divisor 0), CONDITION_SIGNAL_STRING (STRING signal), CONDITION_TYPE (type rule violation), CONDITION_ARITY (wrong function argument count), CONDITION_TRIGGER_DUPLICATE (duplicate mret name). 400-digit constant decision: a 400-digit integer exceeds float64 max (~1.8e308, ~309 decimal digits), so all such constants are CONDITION_VALUE_RANGE; existing stage-1 cases already cover this. Stage 4 (since \"s4\", spec 2026-12-02-fwe-edge-interfaces D3-D5, D9): OBD signals are the ID block 1000-1255 (1000 + PID) and SOME/IP signals 1300-1346; each needs its feature (obd_pids, someip_collection) in signalsToCollect and in conditions; signalsToFetch entries need uds_dtc_fetch, functionName DTC_QUERY, params of 3-5 values [target int (-1 or 0..0xFFFFFFFF), sub-function 2, 4 or 6, status mask -1 or 1..0xFE, optional DTC string, optional record number int 0..0xFF], a STRING (DTC_INFO) signal that is also collected, one entry per signal, and exactly one of executionFrequencyMs or conditionBased {conditionExpression (2a grammar, at most 400 characters, no multi_rising_edge_trigger), triggerMode RISING_EDGE (default) or ALWAYS}; conditionBased needs condition_based_fetch; ALWAYS adds the warning FETCH_ALWAYS_INTERVAL (\"warnings\" lists warning codes); diagnosticsMode SEND_ACTIVE_DTCS needs include_active_dtcs (the lake check is API-only). Three earlier vectors were amended for stage 4: string/bool fetch params are refused, the unknown fetch key is now \"foo\" (conditionBased is a key), and SEND_ACTIVE_DTCS without the feature reports FEATURE_INCLUDE_ACTIVE_DTCS. Window nodes are leaf nodes in the depth count (signal embedded, not a child tree). Architect additions (prompt 11 review of T1.2a): mixed AND/OR precedence, left-associative minus, window period bounds 100..3,600,000 (outside -> CONDITION_VALUE_RANGE), a chained comparison (CONDITION_SYNTAX: one comparison per cmp), a numeric root, NOT of a number, a name outside multi_rising_edge_trigger, a non-boolean or odd trigger argument list, a bad trigger name, unknown window/isNull functions (CONDITION_FUNCTION_UNSUPPORTED), an unclosed parenthesis, and a compound condition with an undecodable signal (CONDITION_SIGNAL_UNDECODABLE).",
+ "catalogSignalIds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  40,
+  44,
+  300,
+  301,
+  1013,
+  1300,
+  1350
+ ],
+ "manifestSignalIds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  40,
+  44,
+  901,
+  902,
+  1013,
+  1300,
+  1350
+ ],
+ "conditions": [
+  {
+   "expr": "signal(40) > 0.3",
+   "ok": true,
+   "signalId": 40,
+   "op": ">",
+   "value": 0.3,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "signal": 40
+    },
+    "right": {
+     "const": 0.3
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(44) == 1",
+   "ok": true,
+   "signalId": 44,
+   "op": "==",
+   "value": 1.0,
+   "tree": {
+    "cmp": "==",
+    "left": {
+     "signal": 44
+    },
+    "right": {
+     "const": 1.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(4) >= 120",
+   "ok": true,
+   "signalId": 4,
+   "op": ">=",
+   "value": 120.0,
+   "tree": {
+    "cmp": ">=",
+    "left": {
+     "signal": 4
+    },
+    "right": {
+     "const": 120.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(4) <= 7",
+   "ok": true,
+   "signalId": 4,
+   "op": "<=",
+   "value": 7.0,
+   "tree": {
+    "cmp": "<=",
+    "left": {
+     "signal": 4
+    },
+    "right": {
+     "const": 7.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(4) != 0",
+   "ok": true,
+   "signalId": 4,
+   "op": "!=",
+   "value": 0.0,
+   "tree": {
+    "cmp": "!=",
+    "left": {
+     "signal": 4
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(4) < 3",
+   "ok": true,
+   "signalId": 4,
+   "op": "<",
+   "value": 3.0,
+   "tree": {
+    "cmp": "<",
+    "left": {
+     "signal": 4
+    },
+    "right": {
+     "const": 3.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(5) < -20",
+   "ok": true,
+   "signalId": 5,
+   "op": "<",
+   "value": -20.0,
+   "tree": {
+    "cmp": "<",
+    "left": {
+     "signal": 5
+    },
+    "right": {
+     "const": -20.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(5) > -0.25",
+   "ok": true,
+   "signalId": 5,
+   "op": ">",
+   "value": -0.25,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "signal": 5
+    },
+    "right": {
+     "const": -0.25
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "  signal( 40 )>=0.5  ",
+   "ok": true,
+   "signalId": 40,
+   "op": ">=",
+   "value": 0.5,
+   "tree": {
+    "cmp": ">=",
+    "left": {
+     "signal": 40
+    },
+    "right": {
+     "const": 0.5
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(40) > 0",
+   "ok": true,
+   "signalId": 40,
+   "op": ">",
+   "value": 0.0,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "signal": 40
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(40) > 0.3 AND signal(44) == 1",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.3
+      }
+     },
+     {
+      "cmp": "==",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 1.0
+      }
+     }
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) > 0.3 && signal(44) == 1",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.3
+      }
+     },
+     {
+      "cmp": "==",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 1.0
+      }
+     }
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) > 0.3 OR signal(44) == 1",
+   "ok": true,
+   "tree": {
+    "or": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.3
+      }
+     },
+     {
+      "cmp": "==",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 1.0
+      }
+     }
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) > 0.3 || signal(44) == 1",
+   "ok": true,
+   "tree": {
+    "or": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.3
+      }
+     },
+     {
+      "cmp": "==",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 1.0
+      }
+     }
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "NOT signal(40) > 0.3",
+   "ok": true,
+   "tree": {
+    "not": {
+     "cmp": ">",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "const": 0.3
+     }
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) + signal(44) > 3",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "+",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "signal": 44
+     }
+    },
+    "right": {
+     "const": 3.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "foo signal(40) > 0.3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > 0.3 bar",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > 1.2.3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > .5",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > 5.",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > 1e3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) => 3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) = 3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) >",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(abc) > 3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(-4) > 3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "Vehicle.Speed > 3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(0) > 3",
+   "ok": false,
+   "code": "SIGNAL_ID_RANGE"
+  },
+  {
+   "expr": "signal(2147483648) > 3",
+   "ok": false,
+   "code": "SIGNAL_ID_RANGE"
+  },
+  {
+   "expr": "",
+   "ok": false,
+   "code": "CONDITION_MISSING"
+  },
+  {
+   "expr": "   ",
+   "ok": false,
+   "code": "CONDITION_MISSING"
+  },
+  {
+   "expr": "signal(\u0664\u0660) > 1",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > \u0663",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40)\u00a0> 1",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "NOT(signal(40) > 1)",
+   "ok": true,
+   "tree": {
+    "not": {
+     "cmp": ">",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "const": 1.0
+     }
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) > 1 AND",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(40) > 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+   "ok": false,
+   "code": "CONDITION_VALUE_RANGE"
+  },
+  {
+   "expr": "signal(40) > -9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+   "ok": false,
+   "code": "CONDITION_VALUE_RANGE"
+  },
+  {
+   "expr": "!signal(40) > 0",
+   "ok": true,
+   "tree": {
+    "not": {
+     "cmp": ">",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "const": 0.0
+     }
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "(signal(40) > 0.3) AND (signal(44) == 1)",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.3
+      }
+     },
+     {
+      "cmp": "==",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 1.0
+      }
+     }
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(1) > 0 AND (signal(2) > 0 AND signal(3) > 0)",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 0.0
+      }
+     }
+    ]
+   },
+   "depth": 4
+  },
+  {
+   "expr": "signal(40) - 0.5 > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "-",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "const": 0.5
+     }
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) * 2.0 > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "*",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "const": 2.0
+     }
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(40) / 2.0 > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "/",
+     "left": {
+      "signal": 40
+     },
+     "right": {
+      "const": 2.0
+     }
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(1) + signal(2) * 3.0 > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "+",
+     "left": {
+      "signal": 1
+     },
+     "right": {
+      "arith": "*",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 3.0
+      }
+     }
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 4
+  },
+  {
+   "expr": "last_window_avg(signal(1), 5000) > 10.0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "window": "LAST_WINDOW_AVG",
+     "signal": 1,
+     "periodMs": 5000
+    },
+    "right": {
+     "const": 10.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "prev_last_window_min(signal(40), 1000) < 5.0",
+   "ok": true,
+   "tree": {
+    "cmp": "<",
+    "left": {
+     "window": "PREV_LAST_WINDOW_MIN",
+     "signal": 40,
+     "periodMs": 1000
+    },
+    "right": {
+     "const": 5.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "last_window_avg(signal(1), 5000) - prev_last_window_avg(signal(1), 5000) < -20.0",
+   "ok": true,
+   "tree": {
+    "cmp": "<",
+    "left": {
+     "arith": "-",
+     "left": {
+      "window": "LAST_WINDOW_AVG",
+      "signal": 1,
+      "periodMs": 5000
+     },
+     "right": {
+      "window": "PREV_LAST_WINDOW_AVG",
+      "signal": 1,
+      "periodMs": 5000
+     }
+    },
+    "right": {
+     "const": -20.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "signal(1) > 0 AND signal(2) > 0 AND signal(3) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0 AND signal(1) > 1 AND signal(2) > 1 AND signal(3) > 1",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 4
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 5
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 1.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 1.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 1.0
+      }
+     }
+    ]
+   },
+   "depth": 6
+  },
+  {
+   "expr": "signal(1) + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 > 1",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "+",
+     "left": {
+      "arith": "+",
+      "left": {
+       "arith": "+",
+       "left": {
+        "arith": "+",
+        "left": {
+         "arith": "+",
+         "left": {
+          "arith": "+",
+          "left": {
+           "arith": "+",
+           "left": {
+            "arith": "+",
+            "left": {
+             "signal": 1
+            },
+            "right": {
+             "const": 0.0
+            }
+           },
+           "right": {
+            "const": 0.0
+           }
+          },
+          "right": {
+           "const": 0.0
+          }
+         },
+         "right": {
+          "const": 0.0
+         }
+        },
+        "right": {
+         "const": 0.0
+        }
+       },
+       "right": {
+        "const": 0.0
+       }
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     "right": {
+      "const": 0.0
+     }
+    },
+    "right": {
+     "const": 1.0
+    }
+   },
+   "depth": 10
+  },
+  {
+   "expr": "signal(1) + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 > 1",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "abs(abs(abs(abs(abs(abs(abs(abs(signal(1))))))))) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "abs",
+     "args": [
+      {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "abs",
+           "args": [
+            {
+             "fn": "abs",
+             "args": [
+              {
+               "fn": "abs",
+               "args": [
+                {
+                 "fn": "abs",
+                 "args": [
+                  {
+                   "fn": "abs",
+                   "args": [
+                    {
+                     "signal": 1
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 10
+  },
+  {
+   "expr": "abs(abs(abs(abs(abs(abs(abs(abs(abs(signal(1)))))))))) > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "signal(2) AND signal(3) > 0",
+   "ok": false,
+   "code": "CONDITION_TYPE"
+  },
+  {
+   "expr": "(signal(2) > 0) + signal(3) > 0",
+   "ok": false,
+   "code": "CONDITION_TYPE"
+  },
+  {
+   "expr": "1.0 > 0",
+   "ok": false,
+   "code": "CONDITION_NO_SIGNAL"
+  },
+  {
+   "expr": "signal(1) / 0 > 0",
+   "ok": false,
+   "code": "CONDITION_CONST_ZERO_DIV"
+  },
+  {
+   "expr": "-signal(1) > 0",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "abs(signal(1)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "abs",
+     "args": [
+      {
+       "signal": 1
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "ceil(signal(1)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "ceil",
+     "args": [
+      {
+       "signal": 1
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "floor(signal(1)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "floor",
+     "args": [
+      {
+       "signal": 1
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "pow(signal(1), 2.0) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "pow",
+     "args": [
+      {
+       "signal": 1
+      },
+      {
+       "const": 2.0
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "log(10.0, signal(1)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "log",
+     "args": [
+      {
+       "const": 10.0
+      },
+      {
+       "signal": 1
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "min(signal(1), signal(2)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "min",
+     "args": [
+      {
+       "signal": 1
+      },
+      {
+       "signal": 2
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "max(signal(1), signal(2), signal(3)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "max",
+     "args": [
+      {
+       "signal": 1
+      },
+      {
+       "signal": 2
+      },
+      {
+       "signal": 3
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "abs() > 0",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "abs(signal(1), signal(2)) > 0",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "pow(signal(1)) > 0",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "min(signal(1)) > 0",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "custom_function('abs', signal(1)) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "fn": "abs",
+     "args": [
+      {
+       "signal": 1
+      }
+     ]
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 3
+  },
+  {
+   "expr": "custom_function('MULTI_RISING_EDGE_TRIGGER', 'AEB', signal(2) == 1)",
+   "ok": true,
+   "tree": {
+    "mret": [
+     [
+      "AEB",
+      {
+       "cmp": "==",
+       "left": {
+        "signal": 2
+       },
+       "right": {
+        "const": 1.0
+       }
+      }
+     ]
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "custom_function('unknown', signal(1)) > 0",
+   "ok": false,
+   "code": "CONDITION_FUNCTION_UNSUPPORTED"
+  },
+  {
+   "expr": "multi_rising_edge_trigger('AEB', signal(2) == 1)",
+   "ok": true,
+   "tree": {
+    "mret": [
+     [
+      "AEB",
+      {
+       "cmp": "==",
+       "left": {
+        "signal": 2
+       },
+       "right": {
+        "const": 1.0
+       }
+      }
+     ]
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "multi_rising_edge_trigger('AEB', signal(2) == 1, 'BRAKE', signal(40) > 0.5)",
+   "ok": true,
+   "tree": {
+    "mret": [
+     [
+      "AEB",
+      {
+       "cmp": "==",
+       "left": {
+        "signal": 2
+       },
+       "right": {
+        "const": 1.0
+       }
+      }
+     ],
+     [
+      "BRAKE",
+      {
+       "cmp": ">",
+       "left": {
+        "signal": 40
+       },
+       "right": {
+        "const": 0.5
+       }
+      }
+     ]
+    ]
+   },
+   "depth": 3
+  },
+  {
+   "expr": "multi_rising_edge_trigger('AEB', signal(2) == 1, 'AEB', signal(40) > 0.5)",
+   "ok": false,
+   "code": "CONDITION_TRIGGER_DUPLICATE"
+  },
+  {
+   "expr": "last_window_avg(signal(1), 1000) > prev_last_window_avg(signal(1), 2000)",
+   "ok": false,
+   "code": "WINDOW_PERIOD_CONFLICT"
+  },
+  {
+   "expr": "signal(901) > 0",
+   "ok": false,
+   "code": "CONDITION_SIGNAL_STRING"
+  },
+  {
+   "expr": "signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(40) > 0",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.0
+      }
+     }
+    ]
+   },
+   "depth": 9
+  },
+  {
+   "expr": "signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(1) > 0 AND signal(40) > 0 AND signal(40) > 0",
+   "ok": false,
+   "code": "CONDITION_TOO_LONG"
+  },
+  {
+   "expr": "((((((((((((((((((((((((((((((((signal(1) > 0))))))))))))))))))))))))))))))))",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "signal": 1
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "(((((((((((((((((((((((((((((((((signal(1) > 0)))))))))))))))))))))))))))))))))",
+   "ok": false,
+   "code": "CONDITION_NESTING"
+  },
+  {
+   "expr": "signal(1) > 0 OR signal(2) > 0 AND signal(3) > 0",
+   "ok": true,
+   "tree": {
+    "or": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "and": [
+       {
+        "cmp": ">",
+        "left": {
+         "signal": 2
+        },
+        "right": {
+         "const": 0.0
+        }
+       },
+       {
+        "cmp": ">",
+        "left": {
+         "signal": 3
+        },
+        "right": {
+         "const": 0.0
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "depth": 4
+  },
+  {
+   "expr": "(signal(1) > 0 OR signal(2) > 0) AND signal(3) > 0",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "or": [
+       {
+        "cmp": ">",
+        "left": {
+         "signal": 1
+        },
+        "right": {
+         "const": 0.0
+        }
+       },
+       {
+        "cmp": ">",
+        "left": {
+         "signal": 2
+        },
+        "right": {
+         "const": 0.0
+        }
+       }
+      ]
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 0.0
+      }
+     }
+    ]
+   },
+   "depth": 4
+  },
+  {
+   "expr": "signal(1) - 2 - 3 > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "arith": "-",
+     "left": {
+      "arith": "-",
+      "left": {
+       "signal": 1
+      },
+      "right": {
+       "const": 2.0
+      }
+     },
+     "right": {
+      "const": 3.0
+     }
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 4
+  },
+  {
+   "expr": "last_window_max(signal(1), 100) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "window": "LAST_WINDOW_MAX",
+     "signal": 1,
+     "periodMs": 100
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "last_window_min(signal(1), 3600000) > 0",
+   "ok": true,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "window": "LAST_WINDOW_MIN",
+     "signal": 1,
+     "periodMs": 3600000
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(1) < signal(2) < 3",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(1) + 1",
+   "ok": false,
+   "code": "CONDITION_TYPE"
+  },
+  {
+   "expr": "NOT signal(1)",
+   "ok": false,
+   "code": "CONDITION_TYPE"
+  },
+  {
+   "expr": "'AEB' == 1 AND signal(1) > 0",
+   "ok": false,
+   "code": "CONDITION_TYPE"
+  },
+  {
+   "expr": "multi_rising_edge_trigger('A', signal(1))",
+   "ok": false,
+   "code": "CONDITION_TYPE"
+  },
+  {
+   "expr": "multi_rising_edge_trigger('A')",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "multi_rising_edge_trigger('A', signal(1) > 0, 'B')",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "multi_rising_edge_trigger('a b', signal(1) > 0)",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "log(signal(1)) > 0",
+   "ok": false,
+   "code": "CONDITION_ARITY"
+  },
+  {
+   "expr": "last_window_avg(signal(1), 99) > 0",
+   "ok": false,
+   "code": "CONDITION_VALUE_RANGE"
+  },
+  {
+   "expr": "last_window_avg(signal(1), 3600001) > 0",
+   "ok": false,
+   "code": "CONDITION_VALUE_RANGE"
+  },
+  {
+   "expr": "last_window_median(signal(1), 1000) > 0",
+   "ok": false,
+   "code": "CONDITION_FUNCTION_UNSUPPORTED"
+  },
+  {
+   "expr": "isNull(signal(1))",
+   "ok": false,
+   "code": "CONDITION_FUNCTION_UNSUPPORTED"
+  },
+  {
+   "expr": "(signal(1) > 0",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "signal(1) > 0 AND signal(300) > 0",
+   "ok": false,
+   "code": "CONDITION_SIGNAL_UNDECODABLE"
+  },
+  {
+   "_comment": "--- FA.0: Critical 1 \u2014 depth overflow (never an exception, see FA.1) ---",
+   "expr": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!signal(40) > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "signal(40)+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0 > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "signal(40)*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1*1 > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "_comment": "--- FB.1: Critical 1 \u2014 composite depth; refused before 256 KiB stack overflows ---",
+   "expr": "(((((((((((((((((((((((((((((((signal(40)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)>0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(abs(signal(40)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)>0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,min(0,signal(40)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)*1*1*1*1*1*1*1*1*1*1+0+0+0+0+0+0+0+0+0+0)>0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "_comment": "--- FA.0: Warnings \u2014 Python / Java parity ---",
+   "expr": "signal(40)\u000b > 0",
+   "ok": true,
+   "signalId": 40,
+   "op": ">",
+   "value": 0.0,
+   "tree": {
+    "cmp": ">",
+    "left": {
+     "signal": 40
+    },
+    "right": {
+     "const": 0.0
+    }
+   },
+   "depth": 2
+  },
+  {
+   "expr": "signal(4\u0660) > 1",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "expr": "multi_rising_edge_trigger('A\u00c9B', signal(1) > 0)",
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "_comment": "--- FC.1 W1: flattening-aware depth check \u2014 3 inputs that are ok:true depth 10 after flattening but had balanced depth 11 in the pre-flatten intermediate node ---",
+   "expr": "signal(3) > 0 AND (signal(2) > 0 AND NOT NOT NOT NOT NOT NOT signal(1) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0)",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "not": {
+       "not": {
+        "not": {
+         "not": {
+          "not": {
+           "not": {
+            "cmp": ">",
+            "left": {
+             "signal": 1
+            },
+            "right": {
+             "const": 0.0
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 4
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 5
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.0
+      }
+     }
+    ]
+   },
+   "depth": 10
+  },
+  {
+   "expr": "signal(3) > 0 OR (signal(2) > 0 OR NOT NOT NOT NOT NOT NOT signal(1) > 0 OR signal(4) > 0 OR signal(5) > 0 OR signal(40) > 0)",
+   "ok": true,
+   "tree": {
+    "or": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "not": {
+       "not": {
+        "not": {
+         "not": {
+          "not": {
+           "not": {
+            "cmp": ">",
+            "left": {
+             "signal": 1
+            },
+            "right": {
+             "const": 0.0
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 4
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 5
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.0
+      }
+     }
+    ]
+   },
+   "depth": 10
+  },
+  {
+   "_comment": "9-in-11 case: 2 outer + 5 inner (depth-7 node + 4 shallow) = 7 total, balanced depth 10",
+   "expr": "signal(3) > 0 AND signal(2) > 0 AND (NOT NOT NOT NOT NOT signal(1) > 0 AND signal(4) > 0 AND signal(5) > 0 AND signal(40) > 0 AND signal(44) > 0)",
+   "ok": true,
+   "tree": {
+    "and": [
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 3
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 2
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "not": {
+       "not": {
+        "not": {
+         "not": {
+          "not": {
+           "cmp": ">",
+           "left": {
+            "signal": 1
+           },
+           "right": {
+            "const": 0.0
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 4
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 5
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 40
+      },
+      "right": {
+       "const": 0.0
+      }
+     },
+     {
+      "cmp": ">",
+      "left": {
+       "signal": 44
+      },
+      "right": {
+       "const": 0.0
+      }
+     }
+    ]
+   },
+   "depth": 10
+  },
+  {
+   "_comment": "--- FC.1 W2: too-deep part (depth-11 cmp) followed by other errors \u2014 CONDITION_DEPTH fires first on both sides ---",
+   "expr": "signal(1)+0+0+0+0+0+0+0+0+0 > 0 AND signal(901) > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "signal(1)+0+0+0+0+0+0+0+0+0 > 0 AND signal(300) > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "signal(1)+0+0+0+0+0+0+0+0+0 > 0 AND signal(2)",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "expr": "signal(1)+0+0+0+0+0+0+0+0+0 > 0 AND signal(2)/0 > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  },
+  {
+   "_comment": "--- FC.1 JQ1: 4 flat AND children each at depth 9 \u2192 balanced build depth 11 > 10; caught by nesting==0 balanced check ---",
+   "expr": "signal(1)+0+0+0+0+0+0+0 > 0 AND signal(2)+0+0+0+0+0+0+0 > 0 AND signal(3)+0+0+0+0+0+0+0 > 0 AND signal(4)+0+0+0+0+0+0+0 > 0",
+   "ok": false,
+   "code": "CONDITION_DEPTH"
+  }
+ ],
+ "contents": [
+  {
+   "name": "time-based ok",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     2,
+     3
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "time-based integral float period ok",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000.0
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "time-based lower bound",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 1000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "time-based upper bound",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 86400000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "period below CMS limit",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 999
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "PERIOD_RANGE"
+  },
+  {
+   "name": "period above CMS limit",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 86400001
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "PERIOD_RANGE"
+  },
+  {
+   "name": "period fractional",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000.5
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "PERIOD_NOT_INTEGER"
+  },
+  {
+   "name": "period as string",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": "30000"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "PERIOD_NOT_INTEGER"
+  },
+  {
+   "name": "period missing",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "PERIOD_MISSING"
+  },
+  {
+   "name": "type missing",
+   "content": {
+    "collectionScheme": {
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_MISSING"
+  },
+  {
+   "name": "collectionScheme missing",
+   "content": {
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_MISSING"
+  },
+  {
+   "name": "type unknown",
+   "content": {
+    "collectionScheme": {
+     "type": "EVENT_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_UNKNOWN"
+  },
+  {
+   "name": "unknown key in time-based scheme",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "jitterMs": 5
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "SCHEME_FIELD_UNKNOWN"
+  },
+  {
+   "name": "condition field on a time-based scheme",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "conditionExpression": "signal(1) > 2"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "SCHEME_FIELD_UNKNOWN"
+  },
+  {
+   "name": "FWE option in scheme (stage 2)",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "sampleBufferSize": 10
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "FWE option at content level (stage 2)",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "afterDurationMs": 5000
+   },
+   "ok": false,
+   "code": "FWE_OPTION_UNSUPPORTED"
+  },
+  {
+   "name": "FWE option compression (stage 2)",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "compressCollectedData": true
+   },
+   "ok": false,
+   "code": "FWE_OPTION_UNSUPPORTED"
+  },
+  {
+   "name": "condition-based ok with defaults",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3"
+    },
+    "signalsToCollect": [
+     1,
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": [],
+   "normalized": {
+    "minimumIntervalMs": 1000,
+    "triggerMode": "RISING_EDGE"
+   }
+  },
+  {
+   "name": "condition-based negative threshold ok",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(5) < -20",
+     "minimumIntervalMs": 0,
+     "triggerMode": "ALWAYS"
+    },
+    "signalsToCollect": [
+     5
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "condition-based compound accepted",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3 AND signal(44) == 1"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "condition-based missing expression",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_MISSING"
+  },
+  {
+   "name": "trigger mode unknown",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "triggerMode": "FALLING_EDGE"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "TRIGGER_MODE"
+  },
+  {
+   "name": "trigger mode lower case",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "triggerMode": "rising_edge"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "TRIGGER_MODE"
+  },
+  {
+   "name": "min interval negative",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "minimumIntervalMs": -1
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "MIN_INTERVAL_RANGE"
+  },
+  {
+   "name": "min interval above uint32",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "minimumIntervalMs": 4294967296
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "MIN_INTERVAL_RANGE"
+  },
+  {
+   "name": "min interval at uint32 max",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "minimumIntervalMs": 4294967295
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "min interval fractional",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "minimumIntervalMs": 10.5
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "MIN_INTERVAL_NOT_INTEGER"
+  },
+  {
+   "name": "signals empty",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": []
+   },
+   "ok": false,
+   "code": "SIGNALS_EMPTY"
+  },
+  {
+   "name": "signals missing",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    }
+   },
+   "ok": false,
+   "code": "SIGNALS_EMPTY"
+  },
+  {
+   "name": "signal as string",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     "2"
+    ]
+   },
+   "ok": false,
+   "code": "SIGNAL_NOT_INTEGER"
+  },
+  {
+   "name": "signal as boolean",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     true
+    ]
+   },
+   "ok": false,
+   "code": "SIGNAL_NOT_INTEGER"
+  },
+  {
+   "name": "signal fractional",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     2.5
+    ]
+   },
+   "ok": false,
+   "code": "SIGNAL_NOT_INTEGER"
+  },
+  {
+   "name": "signal id zero",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     0
+    ]
+   },
+   "ok": false,
+   "code": "SIGNAL_ID_RANGE"
+  },
+  {
+   "name": "signal duplicate",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     2,
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": [],
+   "duplicates": [
+    1
+   ],
+   "normalizedSignals": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "signal unknown to the catalog",
+   "apiOnly": true,
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     777
+    ]
+   },
+   "ok": false,
+   "code": "SIGNAL_UNKNOWN"
+  },
+  {
+   "name": "catalog signal the manifest can't decode is a warning",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     300,
+     301
+    ]
+   },
+   "ok": true,
+   "undecodable": [
+    300,
+    301
+   ]
+  },
+  {
+   "name": "manifest-only signal (custom decoding) ok",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     901
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "condition signal unknown to the catalog",
+   "apiOnly": true,
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(777) > 1"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SIGNAL_UNKNOWN"
+  },
+  {
+   "name": "condition signal the manifest can't decode (would never fire)",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(300) == 1"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SIGNAL_UNDECODABLE"
+  },
+  {
+   "name": "live gps shape: duplicates and undecodable together",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1,
+     2,
+     3,
+     1,
+     300,
+     301,
+     300
+    ]
+   },
+   "ok": true,
+   "undecodable": [
+    300,
+    301
+   ],
+   "duplicates": [
+    1,
+    300
+   ],
+   "normalizedSignals": [
+    1,
+    2,
+    3,
+    300,
+    301
+   ]
+  },
+  {
+   "name": "type empty string",
+   "content": {
+    "collectionScheme": {
+     "type": "",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_MISSING"
+  },
+  {
+   "name": "type list",
+   "content": {
+    "collectionScheme": {
+     "type": [],
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_UNKNOWN"
+  },
+  {
+   "name": "type map",
+   "content": {
+    "collectionScheme": {
+     "type": {},
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_UNKNOWN"
+  },
+  {
+   "name": "trigger mode not a string",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "triggerMode": 1
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "TRIGGER_MODE"
+  },
+  {
+   "name": "uds fetch row ok",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000,
+      "maxExecutionCount": 0
+     }
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "fetch entry string and bool params refused (stage 4 F2 types)",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       "ECU1",
+       true,
+       2.5
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "fetch entry missing functionName",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "params": [
+       1,
+       2,
+       -1
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch entry missing params",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY"
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch entry param is a map",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       {
+        "x": 1
+       }
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch entry unknown key",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1
+      ],
+      "foo": {}
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch entry fractional frequency",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1
+      ],
+      "executionFrequencyMs": 1.5
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch entry zero frequency",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1
+      ],
+      "executionFrequencyMs": 0
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch entry negative max count",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1
+      ],
+      "maxExecutionCount": -1
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch signal the manifest can't decode",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 777,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_SIGNAL_UNDECODABLE"
+  },
+  {
+   "name": "signalsToFetch not a list",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": {
+     "signalId": 901
+    }
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "dedupe keeps first-occurrence order",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     3,
+     1,
+     3,
+     2,
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": [],
+   "duplicates": [
+    1,
+    3
+   ],
+   "normalizedSignals": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "triggerMode null",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "triggerMode": null
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "TRIGGER_MODE"
+  },
+  {
+   "name": "minimumIntervalMs null",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "minimumIntervalMs": null
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "MIN_INTERVAL_NOT_INTEGER"
+  },
+  {
+   "name": "signalsToFetch null",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": null
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "type null",
+   "content": {
+    "collectionScheme": {
+     "type": null,
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "TYPE_MISSING"
+  },
+  {
+   "name": "periodMs null",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": null
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "PERIOD_MISSING"
+  },
+  {
+   "name": "fetch signalId fractional",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901.5,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch signalId beyond int32 (would wrap to 901)",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 4294968197,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch signalId negative",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": -4294966395,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch frequency above int64",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 9223372036854775808
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "fetch frequency at int64 max ok",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 9223372036854775807
+     }
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "fetch max count above int64",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1
+      ],
+      "maxExecutionCount": 9223372036854775808
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "signalsToCollect empty string",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": ""
+   },
+   "ok": false,
+   "code": "SIGNAL_NOT_INTEGER"
+  },
+  {
+   "name": "signalsToCollect map",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": {}
+   },
+   "ok": false,
+   "code": "SIGNAL_NOT_INTEGER"
+  },
+  {
+   "name": "signalsToCollect zero",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": 0
+   },
+   "ok": false,
+   "code": "SIGNAL_NOT_INTEGER"
+  },
+  {
+   "name": "condition signal not required to be collected",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(2) > 10"
+    },
+    "signalsToCollect": [
+     1,
+     3
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "condition signal also collected",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(2) > 10"
+    },
+    "signalsToCollect": [
+     1,
+     2
+    ]
+   },
+   "ok": true
+  },
+  {
+   "_comment": "--- 2a: D4 option range cases (all inside collectionScheme) ---",
+   "name": "spoolingMode-off-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "spoolingMode": "OFF"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "spoolingMode-to-disk-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "spoolingMode": "TO_DISK"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "spoolingMode-invalid",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "spoolingMode": "ALWAYS_ON"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "compression-off-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "compression": "OFF"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "compression-snappy-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "compression": "SNAPPY"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "compression-invalid",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "compression": "GZIP"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "priority-zero-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "priority": 0
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "priority-max-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "priority": 2147483647
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "priority-negative",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "priority": -1
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "priority-too-large",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "priority": 2147483648
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "diagnosticsMode-off-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "diagnosticsMode": "OFF"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "diagnosticsMode-send-active-dtcs-refused",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "diagnosticsMode": "SEND_ACTIVE_DTCS"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_INCLUDE_ACTIVE_DTCS"
+  },
+  {
+   "name": "postTriggerCollectionDuration-zero-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "postTriggerCollectionDuration": 0
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "postTriggerCollectionDuration-max-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "postTriggerCollectionDuration": 600000
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "postTriggerCollectionDuration-out-of-range",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "postTriggerCollectionDuration": 600001
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "postTriggerCollectionDuration-on-time-based",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "postTriggerCollectionDuration": 5000
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_NOT_FOR_TIME_BASED"
+  },
+  {
+   "name": "signalOptions-key-not-collected",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "99": {
+       "maxSampleCount": 1
+      }
+     }
+    },
+    "signalsToCollect": [
+     1,
+     2
+    ]
+   },
+   "ok": false,
+   "code": "SIGNAL_OPTION_NOT_COLLECTED"
+  },
+  {
+   "name": "signalOptions-maxSampleCount-1-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "maxSampleCount": 1,
+       "minimumSamplingIntervalMs": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "signalOptions-maxSampleCount-2-ok",
+   "since": "2b",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "maxSampleCount": 2
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "signalOptions-maxSampleCount-3000-cap-ok",
+   "since": "2b",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "maxSampleCount": 3000
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "signalOptions-maxSampleCount-3001-over-cap-refused",
+   "since": "2b",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "maxSampleCount": 3001
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "SAMPLE_BUFFER_OVER_CAP"
+  },
+  {
+   "name": "signalOptions-minimumSamplingIntervalMs-zero-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "minimumSamplingIntervalMs": 0
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "signalOptions-minimumSamplingIntervalMs-uint32max-ok",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "minimumSamplingIntervalMs": 4294967295
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "signalOptions-minimumSamplingIntervalMs-too-large",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "signalOptions": {
+      "1": {
+       "minimumSamplingIntervalMs": 4294967296
+      }
+     }
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "_comment": "--- 2a: OPTION_RENAMED (FWE proto names inside collectionScheme) ---",
+   "name": "option-renamed-sampleBufferSize",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "sampleBufferSize": 10
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-renamed-minimumSamplePeriodMs",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "minimumSamplePeriodMs": 100
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-renamed-afterDurationMs",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "afterDurationMs": 5000
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-renamed-includeActiveDtcs",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "includeActiveDtcs": false
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-renamed-persistAllCollectedData",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "persistAllCollectedData": false
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-renamed-compressCollectedData",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "compressCollectedData": false
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-renamed-storeAndForwardConfiguration",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "storeAndForwardConfiguration": []
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "_comment": "--- 2a: OPTION_PLACEMENT (FleetWise D4 names at content top level) ---",
+   "name": "option-placement-postTriggerCollectionDuration",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3"
+    },
+    "signalsToCollect": [
+     40
+    ],
+    "postTriggerCollectionDuration": 5000
+   },
+   "ok": false,
+   "code": "OPTION_PLACEMENT"
+  },
+  {
+   "name": "option-placement-spoolingMode",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "spoolingMode": "TO_DISK"
+   },
+   "ok": false,
+   "code": "OPTION_PLACEMENT"
+  },
+  {
+   "name": "option-placement-compression",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "compression": "SNAPPY"
+   },
+   "ok": false,
+   "code": "OPTION_PLACEMENT"
+  },
+  {
+   "name": "option-placement-priority",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "priority": 1
+   },
+   "ok": false,
+   "code": "OPTION_PLACEMENT"
+  },
+  {
+   "name": "option-placement-diagnosticsMode",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1
+    ],
+    "diagnosticsMode": "OFF"
+   },
+   "ok": false,
+   "code": "OPTION_PLACEMENT"
+  },
+  {
+   "_comment": "--- 2a: D11 partition cases (features.store_and_forward must be true for partition rules to run) ---",
+   "name": "store-and-forward-basic-ok",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "partition-no-storageOptions",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_STORAGE_MISSING"
+  },
+  {
+   "name": "partition-no-uploadOptions-expression",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_UPLOAD_MISSING"
+  },
+  {
+   "name": "partition-upload-expr-invalid-grammar",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) > > 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "name": "partition-window-period-conflict",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "last_window_avg(signal(40), 5000) > 10",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "last_window_avg(signal(40), 1000) < 5"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "WINDOW_PERIOD_CONFLICT"
+  },
+  {
+   "name": "partition-location-duplicate",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "p1",
+       "storageOptions": {
+        "storageLocation": "shared_folder",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 20
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p2",
+       "storageOptions": {
+        "storageLocation": "shared_folder",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 20
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_LOCATION_DUPLICATE"
+  },
+  {
+   "name": "partition-size-at-uint32max-bytes",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 4096
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-campaign-name-invalid",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "campaignName": "invalid/campaign/name",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_NAME_INVALID"
+  },
+  {
+   "_comment": "--- 2a: D12 feature-gate cases ---",
+   "name": "feature-custom-function-refused-when-off",
+   "since": "2a",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "abs(signal(40)) > 1"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CUSTOM_FUNCTION"
+  },
+  {
+   "name": "feature-custom-function-accepted-when-on",
+   "since": "2a",
+   "features": {
+    "custom_function_examples": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "abs(signal(40)) > 1"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "feature-store-and-forward-refused-when-off",
+   "since": "2a",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_STORE_AND_FORWARD"
+  },
+  {
+   "_comment": "--- 2a: D11 missing cases (T3.1) ---",
+   "name": "partition-zero-count",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": []
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_COUNT"
+  },
+  {
+   "name": "partition-twenty-one-count",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "p1",
+       "storageOptions": {
+        "storageLocation": "l1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p2",
+       "storageOptions": {
+        "storageLocation": "l2",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p3",
+       "storageOptions": {
+        "storageLocation": "l3",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p4",
+       "storageOptions": {
+        "storageLocation": "l4",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p5",
+       "storageOptions": {
+        "storageLocation": "l5",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p6",
+       "storageOptions": {
+        "storageLocation": "l6",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p7",
+       "storageOptions": {
+        "storageLocation": "l7",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p8",
+       "storageOptions": {
+        "storageLocation": "l8",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p9",
+       "storageOptions": {
+        "storageLocation": "l9",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p10",
+       "storageOptions": {
+        "storageLocation": "l10",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p11",
+       "storageOptions": {
+        "storageLocation": "l11",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p12",
+       "storageOptions": {
+        "storageLocation": "l12",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p13",
+       "storageOptions": {
+        "storageLocation": "l13",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p14",
+       "storageOptions": {
+        "storageLocation": "l14",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p15",
+       "storageOptions": {
+        "storageLocation": "l15",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p16",
+       "storageOptions": {
+        "storageLocation": "l16",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p17",
+       "storageOptions": {
+        "storageLocation": "l17",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p18",
+       "storageOptions": {
+        "storageLocation": "l18",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p19",
+       "storageOptions": {
+        "storageLocation": "l19",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p20",
+       "storageOptions": {
+        "storageLocation": "l20",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "p21",
+       "storageOptions": {
+        "storageLocation": "l21",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 10
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_COUNT"
+  },
+  {
+   "name": "partition-id-pattern-invalid",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "bad/id",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_ID_INVALID"
+  },
+  {
+   "name": "partition-id-duplicate",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc_a",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      },
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc_b",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_ID_DUPLICATE"
+  },
+  {
+   "name": "partition-size-unit-invalid",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "KB",
+         "value": 51200
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-size-exceeds-100mb",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 101
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-ttl-unit-invalid",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "MINUTES",
+         "value": 60
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "name": "partition-ttl-exceeds-uint32s",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 50000
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "_comment": "--- FB.1: Critical 2 \u2014 partition size/TTL overflow ---",
+   "name": "partition-size-overflow-GB-2exp34",
+   "since": "2a",
+   "campaignName": "test-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "GB",
+         "value": 17179869184
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-size-overflow-MB-huge",
+   "since": "2a",
+   "campaignName": "test-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 99999999999999999999999
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-ttl-overflow-WEEKS-huge",
+   "since": "2a",
+   "campaignName": "test-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "WEEKS",
+         "value": 99999999999999999999999
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "name": "partition-ttl-overflow-HOURS-exact",
+   "since": "2a",
+   "campaignName": "test-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "HOURS",
+         "value": 5124095576030431
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "name": "partition-signal-unknown-partition-id",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "loc1",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ],
+     "signalOptions": {
+      "40": {
+       "dataPartitionId": "nonexistent"
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIGNAL_UNKNOWN_ID"
+  },
+  {
+   "name": "store-and-forward-valid-campaign-name",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "campaignName": "my-s3campaign.001",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "upload-condition-abs-function-gate",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "abs(signal(40)) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CUSTOM_FUNCTION"
+  },
+  {
+   "name": "upload-condition-mret-function-gate",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "multi_rising_edge_trigger('A', signal(40) < 1)"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CUSTOM_FUNCTION"
+  },
+  {
+   "name": "upload-condition-unknown-signal-99",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true,
+    "custom_function_examples": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(99) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SIGNAL_UNKNOWN"
+  },
+  {
+   "name": "upload-condition-undecodable-signal-300",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true,
+    "custom_function_examples": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(300) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SIGNAL_UNDECODABLE"
+  },
+  {
+   "name": "partition-maximumSize-missing",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-maximumSize-string",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": "50MB",
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-maximumSize-value-zero",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 0
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIZE"
+  },
+  {
+   "name": "partition-minimumTimeToLive-missing",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "name": "partition-minimumTimeToLive-string",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": "7d"
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "name": "partition-minimumTimeToLive-value-zero",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 0
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL"
+  },
+  {
+   "name": "option-spoolingMode-bool",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "spoolingMode": true
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-diagnosticsMode-bool",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "diagnosticsMode": true
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "_comment": "--- FB.1: Warning 1 \u2014 non-string option types ---",
+   "name": "option-spoolingMode-number",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "spoolingMode": 5
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-spoolingMode-list",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "spoolingMode": [
+      "OFF"
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-diagnosticsMode-number",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "diagnosticsMode": 5
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-compression-bool",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "compression": true
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-compression-number",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "compression": 5
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-priority-null",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "priority": null
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-postTriggerCollectionDuration-null",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "postTriggerCollectionDuration": null
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-key-noncanonical-40",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      " 40": {
+       "minimumSamplingIntervalMs": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-key-noncanonical-4u0",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "4_0": {
+       "minimumSamplingIntervalMs": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-key-noncanonical-040",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "040": {
+       "minimumSamplingIntervalMs": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-key-noncanonical-p40",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "+40": {
+       "minimumSamplingIntervalMs": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-not-a-map",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": "x"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-entry-not-a-map",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "40": 5
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "option-signalOptions-entry-key-renamed-sampleBufferSize",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "40": {
+       "sampleBufferSize": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_RENAMED"
+  },
+  {
+   "name": "option-signalOptions-entry-key-unknown",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "40": {
+       "unknownKey": 42
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_UNKNOWN"
+  },
+  {
+   "name": "partition-storageLocation-trailing-newline",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data\n",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_LOCATION_DUPLICATE"
+  },
+  {
+   "name": "partition-id-trailing-newline",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default\n",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_ID_INVALID"
+  },
+  {
+   "name": "partition-campaign-name-trailing-newline",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "campaignName": "my-campaign\n",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_NAME_INVALID"
+  },
+  {
+   "name": "partition-no-campaign-name",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_NAME_INVALID"
+  },
+  {
+   "name": "option-signalOptions-dataPartitionId-no-partitions",
+   "since": "2a",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      "40": {
+       "dataPartitionId": "p1"
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_SIGNAL_UNKNOWN_ID"
+  },
+  {
+   "name": "feature-mret-refused-when-custom-function-off",
+   "since": "2a",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "multi_rising_edge_trigger('A', signal(40) > 0.3)"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CUSTOM_FUNCTION"
+  },
+  {
+   "name": "feature-custom-function-alias-refused-when-off",
+   "since": "2a",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "custom_function('abs', signal(40)) > 1"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CUSTOM_FUNCTION"
+  },
+  {
+   "name": "partition-storageLocation-dotdot",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "..",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_LOCATION_DUPLICATE"
+  },
+  {
+   "name": "partition-storageLocation-slash",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "a/b",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_LOCATION_DUPLICATE"
+  },
+  {
+   "name": "partition-storageLocation-empty",
+   "since": "2a",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_LOCATION_DUPLICATE"
+  },
+  {
+   "name": "partition-ttl-hours-unit-ok",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "HOURS",
+         "value": 24
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "partition-ttl-weeks-unit-ok",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "WEEKS",
+         "value": 1
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": []
+  },
+  {
+   "name": "partition-ttl-cap-30-days-ok",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 30
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": [],
+   "_comment": "30 DAYS = 2592000 s == CMS cap \u2192 accepted"
+  },
+  {
+   "name": "partition-ttl-cap-720-hours-ok",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "HOURS",
+         "value": 720
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true,
+   "undecodable": [],
+   "_comment": "720 HOURS = 2592000 s == CMS cap \u2192 accepted (same value, different unit)"
+  },
+  {
+   "name": "partition-ttl-cap-31-days-refused",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 31
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL",
+   "_comment": "31 DAYS = 2678400 s > 2592000 s CMS cap \u2192 PARTITION_TTL"
+  },
+  {
+   "name": "partition-ttl-cap-5-weeks-refused",
+   "since": "2a",
+   "campaignName": "my-campaign",
+   "features": {
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "WEEKS",
+         "value": 5
+        }
+       },
+       "uploadOptions": {
+        "expression": "signal(40) < 1"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "PARTITION_TTL",
+   "_comment": "5 WEEKS = 3024000 s > 2592000 s CMS cap \u2192 PARTITION_TTL"
+  },
+  {
+   "name": "option-signalOptions-key-noncanonical-space40",
+   "since": "2a",
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "signalOptions": {
+      " 40": {
+       "minimumSamplingIntervalMs": 100
+      }
+     }
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "OPTION_VALUE"
+  },
+  {
+   "name": "s4-fetch-time-based-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-uds-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_UDS_DTC_FETCH"
+  },
+  {
+   "name": "s4-fetch-function-unsupported",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "READ_DID",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_FUNCTION_UNSUPPORTED"
+  },
+  {
+   "name": "s4-fetch-params-too-few",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-params-too-many",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       6,
+       -1,
+       "P0562",
+       1,
+       9
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-params-five-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       6,
+       -1,
+       "P0562",
+       1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-subfunction-04-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       4,
+       -1,
+       "P0562",
+       1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-subfunction-03-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       3,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-mask-zero-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       0
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-mask-ff-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       255
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-mask-fe-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       2016,
+       2,
+       254
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-target-string-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       "ECU1",
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-target-fractional-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1.5,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-dtc-param-not-string-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       6,
+       -1,
+       562
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-record-number-range-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       6,
+       -1,
+       "P0562",
+       256
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_PARAMS_INVALID"
+  },
+  {
+   "name": "s4-fetch-signal-not-collected",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_SIGNAL_NOT_COLLECTED"
+  },
+  {
+   "name": "s4-fetch-signal-not-dtc-info",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 40,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_SIGNAL_NOT_DTC_INFO"
+  },
+  {
+   "name": "s4-fetch-signal-duplicate",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000
+     },
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 60000
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_SIGNAL_DUPLICATE"
+  },
+  {
+   "name": "s4-fetch-no-trigger",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ]
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_TRIGGER_EXCLUSIVE"
+  },
+  {
+   "name": "s4-fetch-both-triggers",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000,
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_TRIGGER_EXCLUSIVE"
+  },
+  {
+   "name": "s4-fetch-condition-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-condition-default-mode-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-condition-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CONDITION_BASED_FETCH"
+  },
+  {
+   "name": "s4-fetch-condition-always-warns",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5",
+       "triggerMode": "ALWAYS"
+      }
+     }
+    ]
+   },
+   "ok": true,
+   "warnings": [
+    "FETCH_ALWAYS_INTERVAL"
+   ]
+  },
+  {
+   "name": "s4-fetch-condition-bad-mode",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5",
+       "triggerMode": "EVERY_TIME"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_TRIGGER_MODE"
+  },
+  {
+   "name": "s4-fetch-condition-too-long",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5 && signal(40) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_CONDITION_TOO_LONG"
+  },
+  {
+   "name": "s4-fetch-condition-mret-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true,
+    "custom_function_examples": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "multi_rising_edge_trigger('AEB', signal(40) == 1)",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_CONDITION_FUNCTION"
+  },
+  {
+   "name": "s4-fetch-condition-math-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true,
+    "custom_function_examples": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "abs(signal(40)) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-condition-unknown-signal",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(999999) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SIGNAL_UNKNOWN"
+  },
+  {
+   "name": "s4-fetch-condition-syntax",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) >",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SYNTAX"
+  },
+  {
+   "name": "s4-fetch-condition-unknown-key",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(40) > 5",
+       "triggerMode": "RISING_EDGE",
+       "windowMs": 100
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "s4-fetch-condition-missing-expression",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "triggerMode": "ALWAYS"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FETCH_ENTRY_INVALID"
+  },
+  {
+   "name": "s4-obd-signal-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "obd_pids": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1013
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-obd-signal-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1013
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_OBD_PIDS"
+  },
+  {
+   "name": "s4-obd-in-condition-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(1013) > 50"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_OBD_PIDS"
+  },
+  {
+   "name": "s4-obd-in-condition-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "obd_pids": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(1013) > 50"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-someip-signal-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "someip_collection": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1300
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-someip-signal-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1300
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_SOMEIP_COLLECTION"
+  },
+  {
+   "name": "s4-someip-in-condition-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "someip_collection": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(1300) > 5"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-someip-in-condition-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(1300) > 5"
+    },
+    "signalsToCollect": [
+     40
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_SOMEIP_COLLECTION"
+  },
+  {
+   "name": "s4-active-dtcs-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "include_active_dtcs": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "diagnosticsMode": "SEND_ACTIVE_DTCS"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-active-dtcs-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000,
+     "diagnosticsMode": "SEND_ACTIVE_DTCS"
+    },
+    "signalsToCollect": [
+     1
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_INCLUDE_ACTIVE_DTCS"
+  },
+  {
+   "name": "s4-upload-request-signal-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {},
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     1350
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-condition-string-signal-refused",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(901) == 1",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "CONDITION_SIGNAL_STRING"
+  },
+  {
+   "name": "s4-fetch-condition-custom-function-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "abs(signal(40)) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_CUSTOM_FUNCTION"
+  },
+  {
+   "name": "s4-fetch-condition-obd-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(1013) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_OBD_PIDS"
+  },
+  {
+   "name": "s4-fetch-condition-someip-feature-off",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(1300) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "FEATURE_SOMEIP_COLLECTION"
+  },
+  {
+   "name": "s4-fetch-condition-someip-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true,
+    "someip_collection": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "signal(1300) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-condition-window-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-condition-window-period-conflict",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "last_window_avg(signal(40), 5000) > 10"
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "WINDOW_PERIOD_CONFLICT"
+  },
+  {
+   "name": "s4-fetch-vs-fetch-window-period-conflict",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     902,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     },
+     {
+      "signalId": 902,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 2000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "WINDOW_PERIOD_CONFLICT"
+  },
+  {
+   "name": "s4-fetch-vs-fetch-window-equal-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901,
+     902,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     },
+     {
+      "signalId": 902,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-vs-upload-window-period-conflict",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true,
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "last_window_avg(signal(40), 5000) > 10"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": false,
+   "code": "WINDOW_PERIOD_CONFLICT"
+  },
+  {
+   "name": "s4-fetch-vs-upload-window-equal-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true,
+    "store_and_forward": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "CONDITION_BASED",
+     "conditionExpression": "signal(40) > 0.3",
+     "dataPartitions": [
+      {
+       "id": "default",
+       "storageOptions": {
+        "storageLocation": "default_data",
+        "maximumSize": {
+         "unit": "MB",
+         "value": 50
+        },
+        "minimumTimeToLive": {
+         "unit": "DAYS",
+         "value": 7
+        }
+       },
+       "uploadOptions": {
+        "expression": "last_window_avg(signal(40), 1000) > 10"
+       }
+      }
+     ]
+    },
+    "signalsToCollect": [
+     901,
+     40
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "conditionBased": {
+       "conditionExpression": "last_window_avg(signal(40), 1000) > 5",
+       "triggerMode": "RISING_EDGE"
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "s4-fetch-live-uds-shape-ok",
+   "since": "s4",
+   "campaignName": "s4-campaign",
+   "features": {
+    "uds_dtc_fetch": true
+   },
+   "content": {
+    "collectionScheme": {
+     "type": "TIME_BASED",
+     "periodMs": 30000
+    },
+    "signalsToCollect": [
+     901
+    ],
+    "signalsToFetch": [
+     {
+      "signalId": 901,
+      "functionName": "DTC_QUERY",
+      "params": [
+       1,
+       2,
+       -1
+      ],
+      "executionFrequencyMs": 30000,
+      "maxExecutionCount": 0
+     }
+    ]
+   },
+   "ok": true
+  }
+ ],
+ "renamedOptionKeys": [
+  "afterDurationMs",
+  "compressCollectedData",
+  "includeActiveDtcs",
+  "minimumSamplePeriodMs",
+  "persistAllCollectedData",
+  "sampleBufferSize",
+  "storeAndForwardConfiguration"
+ ],
+ "placementOptionKeys": [
+  "compression",
+  "dataPartitions",
+  "diagnosticsMode",
+  "maxSampleCount",
+  "minimumSamplingIntervalMs",
+  "postTriggerCollectionDuration",
+  "priority",
+  "signalOptions",
+  "spoolingMode"
+ ],
+ "fweOptionKeys": [
+  "conditionLanguageVersion",
+  "dataDestinationConfigs",
+  "dataExtraDimensions",
+  "fixedWindowPeriodMs",
+  "s3UploadMetadata"
+ ],
+ "names": [
+  {
+   "name": "cms-fleet-gps-10s",
+   "ok": true
+  },
+  {
+   "name": "cms-fleet-gps@x",
+   "ok": false,
+   "code": "NAME_HAS_AT"
+  },
+  {
+   "name": "cms-fleet-gps-10s@",
+   "ok": false,
+   "code": "NAME_HAS_AT"
+  },
+  {
+   "name": "cms-fleet-gps-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ok": true
+  },
+  {
+   "name": "cms-fleet-gps-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ok": false,
+   "code": "NAME_TOO_LONG"
+  },
+  {
+   "name": "cms-fleet-gps-\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97",
+   "ok": true
+  },
+  {
+   "name": "cms-fleet-gps-\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97\ud83d\ude97",
+   "ok": false,
+   "code": "NAME_TOO_LONG"
+  }
+ ],
+ "stringSignalIds": [
+  901,
+  902
+ ]
+}

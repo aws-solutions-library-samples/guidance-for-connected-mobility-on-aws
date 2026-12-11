@@ -1,0 +1,220 @@
+{
+  "Statement": [
+    {
+      "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+      ],
+      "Effect": "Allow",
+      "Resource": [
+        {
+          "Fn::GetAtt": [
+            "SimulationsTableEA03A733",
+            "Arn"
+          ]
+        }
+      ]
+    },
+    {
+      "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+      ],
+      "Effect": "Allow",
+      "Resource": [
+        {
+          "Fn::GetAtt": [
+            "SimulationsTableEA03A733",
+            "Arn"
+          ]
+        }
+      ]
+    },
+    {
+      "Action": "dynamodb:Query",
+      "Effect": "Allow",
+      "Resource": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-fleet-enrollment/index/vehicleId-index"
+    },
+    {
+      "Action": [
+        "ecs:RunTask",
+        "ecs:StopTask",
+        "ecs:DescribeTasks",
+        "ecs:TagResource"
+      ],
+      "Effect": "Allow",
+      "Resource": [
+        {
+          "Ref": "WorkerTaskDef3CFCC8D9"
+        },
+        "arn:aws:ecs:us-west-2:123456789012:task-definition/cms-staging-fwe-agent:*",
+        "arn:aws:ecs:us-west-2:123456789012:task-definition/cms-staging-fwe-simulator:*",
+        "arn:aws:ecs:us-west-2:123456789012:task-definition/cms-staging-fwe-vehicle:*",
+        "arn:aws:ecs:us-west-2:123456789012:task/cms-staging-simulation/*"
+      ]
+    },
+    {
+      "Action": "ecs:ListTasks",
+      "Effect": "Allow",
+      "Resource": "*"
+    },
+    {
+      "Action": [
+        "ecs:ListContainerInstances",
+        "ecs:DescribeContainerInstances",
+        "ecs:DescribeClusters"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+    },
+    {
+      "Action": [
+        "autoscaling:DescribeAutoScalingGroups",
+        "autoscaling:SetDesiredCapacity"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+    },
+    {
+      "Action": [
+        "ec2:RebootInstances",
+        "ec2:DescribeInstances"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+    },
+    {
+      "Action": "iot:DescribeEndpoint",
+      "Effect": "Allow",
+      "Resource": "*"
+    },
+    {
+      "Action": "iam:PassRole",
+      "Effect": "Allow",
+      "Resource": [
+        {
+          "Fn::GetAtt": [
+            "WorkerTaskRole013F226A",
+            "Arn"
+          ]
+        },
+        {
+          "Fn::GetAtt": [
+            "ExecRole372216D6",
+            "Arn"
+          ]
+        }
+      ]
+    },
+    {
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem",
+        "dynamodb:PutItem"
+      ],
+      "Effect": "Allow",
+      "Resource": [
+        "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-*",
+        "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-campaigns",
+        "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-campaigns/index/*"
+      ]
+    },
+    {
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-event-catalog",
+      "Sid": "SimEventCatalogRead"
+    },
+    {
+      "Action": [
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents"
+      ],
+      "Effect": "Allow",
+      "Resource": [
+        {
+          "Fn::Join": [
+            "",
+            [
+              {
+                "Fn::GetAtt": [
+                  "WorkerLogsC1193B08",
+                  "Arn"
+                ]
+              },
+              ":*"
+            ]
+          ]
+        },
+        {
+          "Fn::Join": [
+            "",
+            [
+              {
+                "Fn::GetAtt": [
+                  "FweLogsE771C643",
+                  "Arn"
+                ]
+              },
+              ":*"
+            ]
+          ]
+        },
+        {
+          "Fn::Join": [
+            "",
+            [
+              {
+                "Fn::GetAtt": [
+                  "FweSimLogsBC51E40C",
+                  "Arn"
+                ]
+              },
+              ":*"
+            ]
+          ]
+        },
+        {
+          "Fn::Join": [
+            "",
+            [
+              {
+                "Fn::GetAtt": [
+                  "VehicleEcuLogs14408BAD",
+                  "Arn"
+                ]
+              },
+              ":*"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:PutItem"
+      ],
+      "Effect": "Allow",
+      "Resource": {
+        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/cms-staging-simulation-settings"
+      }
+    }
+  ],
+  "Version": "2012-10-17"
+}

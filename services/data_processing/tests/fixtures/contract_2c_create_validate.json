@@ -1,0 +1,70 @@
+{
+  "create": {
+    "campaignId": "cms-fleet-telemetry-2c-test",
+    "campaignName": "cms-fleet-telemetry-2c-test",
+    "collectionScheme": {
+      "periodMs": 60000,
+      "type": "TIME_BASED"
+    },
+    "coverageByModel": [
+      {
+        "code": null,
+        "conditionDecodable": true,
+        "decoderManifest": "meridian-azimuth-v1",
+        "decoderManifestSyncId": "meridian-azimuth-v1@000000e1b7f4",
+        "fallbackReason": null,
+        "modelManifestName": "MERIDIAN-AZIMUTH",
+        "undecodableSignals": []
+      },
+      {
+        "code": null,
+        "conditionDecodable": true,
+        "decoderManifest": "cms-fleet-v3",
+        "decoderManifestSyncId": "cms-fleet-v3@00000086204a",
+        "fallbackReason": "meridian-windrose-v1 not published",
+        "modelManifestName": "MERIDIAN-WINDROSE",
+        "undecodableSignals": []
+      }
+    ],
+    "createdAt": "2026-12-10T12:00:00+00:00",
+    "description": "",
+    "duplicateSignals": [],
+    "owner": "oem",
+    "signalsToCollect": [
+      1,
+      2
+    ],
+    "status": "ACTIVE",
+    "targetArn": "template",
+    "undecodableSignals": []
+  },
+  "validate": {
+    "coverageByModel": [
+      {
+        "code": null,
+        "conditionDecodable": true,
+        "decoderManifest": "meridian-azimuth-v1",
+        "decoderManifestSyncId": "meridian-azimuth-v1@000000e1b7f4",
+        "fallbackReason": null,
+        "modelManifestName": "MERIDIAN-AZIMUTH",
+        "undecodableSignals": []
+      },
+      {
+        "code": null,
+        "conditionDecodable": true,
+        "decoderManifest": "cms-fleet-v3",
+        "decoderManifestSyncId": "cms-fleet-v3@00000086204a",
+        "fallbackReason": "meridian-windrose-v1 not published",
+        "modelManifestName": "MERIDIAN-WINDROSE",
+        "undecodableSignals": []
+      }
+    ],
+    "depth": null,
+    "display": "",
+    "errors": [],
+    "ok": true,
+    "partitions": [],
+    "tree": null,
+    "warnings": []
+  }
+}

@@ -1,0 +1,136 @@
+name: recall_campaigns
+kind: product
+domain: service
+display_name: "Recall Campaigns"
+version: 1.0.0
+deterministic_seed: 42
+tables:
+  - name: recall_campaigns
+    storage_format: iceberg
+    provenance: single-vintage
+    primary_key: [campaign_id]
+    partition_keys: [recall_class]
+    description: >
+      One row per Meridian Motors recall campaign. Content comes from the curated
+      catalog.json; new campaigns are added by updating that file. All text columns
+      are shown verbatim on every screen and in agent responses (PRD MH4). The
+      received_date gate is enforced by the recall_campaigns_received view.
+    columns:
+      - name: campaign_id
+        type: string
+        nullable: false
+        description: "Unique campaign id. Pattern MRD-YYYY-NNN."
+        pattern: "^MRD-\\d{4}-[A-Z0-9]+$"
+
+      - name: manufacturer
+        type: string
+        nullable: false
+        description: "Always 'Meridian Motors'."
+
+      - name: recall_class
+        type: string
+        nullable: false
+        description: "'safety' or 'non_safety'."
+        enum_values: [safety, non_safety]
+
+      - name: component
+        type: string
+        nullable: false
+        description: "Affected component description. Shown verbatim."
+
+      - name: summary
+        type: string
+        nullable: false
+        description: "Safety notice summary. Shown verbatim."
+
+      - name: consequence
+        type: string
+        nullable: false
+        description: "Safety consequence text. Shown verbatim."
+
+      - name: remedy
+        type: string
+        nullable: false
+        description: "Remedy description. Shown verbatim."
+
+      - name: do_not_drive
+        type: boolean
+        nullable: false
+        description: "True when the notice prohibits driving."
+
+      - name: park_outside
+        type: boolean
+        nullable: false
+        description: "True when the notice requires outdoor parking."
+
+      - name: models
+        type: array<string>
+        nullable: false
+        description: "Model names for the population rule."
+
+      - name: model_year_min
+        type: int
+        nullable: false
+        description: "Lower bound of model year range (inclusive)."
+
+      - name: model_year_max
+        type: int
+        nullable: false
+        description: "Upper bound of model year range (inclusive)."
+
+      - name: plants
+        type: array<string>
+        nullable: true
+        description: "Assembly plant codes. Null or empty means all plants."
+
+      - name: build_from
+        type: date
+        nullable: true
+        description: "Manufacture date lower bound (inclusive). Null means no lower bound."
+
+      - name: build_to
+        type: date
+        nullable: true
+        description: "Manufacture date upper bound (inclusive). Null means no upper bound."
+
+      - name: fault_codes
+        type: array<string>
+        nullable: true
+        description: "OBD/DTC codes that make a vehicle CONFIRMED. Null or empty means POPULATION only."
+
+      - name: signature_lookback_days
+        type: int
+        nullable: true
+        description: "Per-campaign CONFIRMED look-back window override. Null means use parameters table default (180 days)."
+
+      - name: remedy_labor_op
+        type: string
+        nullable: true
+        description: "DMS labor op code for the remedy."
+
+      - name: remedy_part_numbers
+        type: array<string>
+        nullable: true
+        description: "DMS part numbers for the remedy. See interface.md § 10."
+
+      - name: remedy_flat_rate_hours
+        type: decimal
+        precision: 5
+        scale: 2
+        nullable: true
+        description: "Flat-rate hours for the remedy; used by DMS recoverable_usd calculation."
+
+      - name: remedy_available_from
+        type: date
+        nullable: true
+        description: "Date remedy parts become available. Null means available today."
+
+      - name: received_date
+        type: date
+        nullable: false
+        description: "Date this campaign enters the feed. Visible only when received_date <= CURRENT_DATE."
+
+      - name: catalog_version
+        type: string
+        nullable: false
+        description: "Semantic version of this catalog snapshot. Copied into rule_version on every recall_vehicle_status row."

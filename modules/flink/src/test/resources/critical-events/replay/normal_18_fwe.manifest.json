@@ -1,0 +1,47 @@
+{
+  "compressed": true,
+  "profile": "normal_18_fwe",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolant_temp": {
+        "max_60s_slide_f": 17.7,
+        "max_60s_window": 16.3,
+        "overall": 8.0078
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.05,
+        "overall": -0.0627
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.3,
+        "max_60s_window": 0.175,
+        "overall": -0.0235
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.3,
+        "max_60s_window": 0.175,
+        "overall": 0.0235
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.3,
+        "max_60s_window": 0.275,
+        "overall": 0.0314
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tire_temp_max": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.5,
+        "overall": 0.0
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 52,
+  "scenario": "normal",
+  "seed": 18,
+  "variant": "fwe"
+}

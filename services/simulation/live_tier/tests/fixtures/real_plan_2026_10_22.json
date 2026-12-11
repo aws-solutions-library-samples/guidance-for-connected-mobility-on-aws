@@ -1,0 +1,244 @@
+{
+  "_comment": "Real 18-car plan from 2026-10-22 staging. Windows read from drive item startAt times (no locations table available). Timezones derived from city codes in locationId.",
+  "plan_date": "2026-10-22",
+  "n_non_live_tier": 1,
+  "expected_cap": 8,
+  "vehicles": [
+    {
+      "vehicleId": "MRDAZ01S0PC00G16K",
+      "vin": "MRDAZ01S0PC00G16K",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0RC0170H0",
+      "vin": "MRDAZ01S0RC0170H0",
+      "fleetId": "demo-city-public",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0RC01ACSX",
+      "vin": "MRDAZ01S0RC01ACSX",
+      "fleetId": "demo-field-service",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0RC01BPSS",
+      "vin": "MRDAZ01S0RC01BPSS",
+      "fleetId": "demo-city-public",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0SC02BZ4G",
+      "vin": "MRDAZ01S0SC02BZ4G",
+      "fleetId": "demo-field-service",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0SC02CZ2B",
+      "vin": "MRDAZ01S0SC02CZ2B",
+      "fleetId": "demo-city-public",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0SC02DLUC",
+      "vin": "MRDAZ01S0SC02DLUC",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0SR033L7G",
+      "vin": "MRDAZ01S0SR033L7G",
+      "fleetId": "demo-field-service",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S0SR033W3G",
+      "vin": "MRDAZ01S0SR033W3G",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1NC0066GY",
+      "vin": "MRDAZ01S1NC0066GY",
+      "fleetId": "demo-field-service",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1PC00FNL7",
+      "vin": "MRDAZ01S1PC00FNL7",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1PC00G2BA",
+      "vin": "MRDAZ01S1PC00G2BA",
+      "fleetId": "demo-city-public",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1PC00G2FW",
+      "vin": "MRDAZ01S1PC00G2FW",
+      "fleetId": "demo-field-service",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1RC018WEX",
+      "vin": "MRDAZ01S1RC018WEX",
+      "fleetId": "demo-city-public",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1SC02GG53",
+      "vin": "MRDAZ01S1SC02GG53",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1SR035767",
+      "vin": "MRDAZ01S1SR035767",
+      "fleetId": "demo-field-service",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDAZ01S1SR037A1N",
+      "vin": "MRDAZ01S1SR037A1N",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "electric",
+      "batteryCapacityKwh": 75.0
+    },
+    {
+      "vehicleId": "MRDN0000001000067",
+      "vin": "MRDN0000001000067",
+      "fleetId": "demo-lastmile-delivery",
+      "fuelType": "hybrid",
+      "batteryCapacityKwh": 75.0
+    }
+  ],
+  "locations": {
+    "MRDAZ01S0PC00G16K": {
+      "locationId": "loc-del-sea",
+      "latitude": 47.625,
+      "longitude": -122.35,
+      "timeZone": "America/Los_Angeles"
+    },
+    "MRDAZ01S0RC0170H0": {
+      "locationId": "loc-city-pdx-north",
+      "latitude": 45.55,
+      "longitude": -122.69,
+      "timeZone": "America/Los_Angeles"
+    },
+    "MRDAZ01S0RC01ACSX": {
+      "locationId": "loc-fld-phx",
+      "latitude": 33.47,
+      "longitude": -112.08,
+      "timeZone": "America/Phoenix"
+    },
+    "MRDAZ01S0RC01BPSS": {
+      "locationId": "loc-city-pdx-north",
+      "latitude": 45.55,
+      "longitude": -122.69,
+      "timeZone": "America/Los_Angeles"
+    },
+    "MRDAZ01S0SC02BZ4G": {
+      "locationId": "loc-fld-phx",
+      "latitude": 33.47,
+      "longitude": -112.08,
+      "timeZone": "America/Phoenix"
+    },
+    "MRDAZ01S0SC02CZ2B": {
+      "locationId": "loc-city-pdx-north",
+      "latitude": 45.55,
+      "longitude": -122.69,
+      "timeZone": "America/Los_Angeles"
+    },
+    "MRDAZ01S0SC02DLUC": {
+      "locationId": "loc-del-phx",
+      "latitude": 33.46,
+      "longitude": -112.09,
+      "timeZone": "America/Phoenix"
+    },
+    "MRDAZ01S0SR033L7G": {
+      "locationId": "loc-fld-aus",
+      "latitude": 30.26,
+      "longitude": -97.74,
+      "timeZone": "America/Chicago"
+    },
+    "MRDAZ01S0SR033W3G": {
+      "locationId": "loc-del-aus",
+      "latitude": 30.24,
+      "longitude": -97.76,
+      "timeZone": "America/Chicago"
+    },
+    "MRDAZ01S1NC0066GY": {
+      "locationId": "loc-fld-aus",
+      "latitude": 30.26,
+      "longitude": -97.74,
+      "timeZone": "America/Chicago"
+    },
+    "MRDAZ01S1PC00FNL7": {
+      "locationId": "loc-del-chi",
+      "latitude": 41.87,
+      "longitude": -87.68,
+      "timeZone": "America/Chicago"
+    },
+    "MRDAZ01S1PC00G2BA": {
+      "locationId": "loc-city-pdx-central",
+      "latitude": 45.523,
+      "longitude": -122.676,
+      "timeZone": "America/Los_Angeles"
+    },
+    "MRDAZ01S1PC00G2FW": {
+      "locationId": "loc-fld-aus",
+      "latitude": 30.26,
+      "longitude": -97.74,
+      "timeZone": "America/Chicago"
+    },
+    "MRDAZ01S1RC018WEX": {
+      "locationId": "loc-city-pdx-central",
+      "latitude": 45.523,
+      "longitude": -122.676,
+      "timeZone": "America/Los_Angeles"
+    },
+    "MRDAZ01S1SC02GG53": {
+      "locationId": "loc-del-bos",
+      "latitude": 42.36,
+      "longitude": -71.07,
+      "timeZone": "America/New_York"
+    },
+    "MRDAZ01S1SR035767": {
+      "locationId": "loc-fld-atl",
+      "latitude": 33.74,
+      "longitude": -84.39,
+      "timeZone": "America/New_York"
+    },
+    "MRDAZ01S1SR037A1N": {
+      "locationId": "loc-del-mia",
+      "latitude": 25.77,
+      "longitude": -80.22,
+      "timeZone": "America/New_York"
+    },
+    "MRDN0000001000067": {
+      "locationId": "loc-del-sac",
+      "latitude": 38.596,
+      "longitude": -121.51,
+      "timeZone": "America/Los_Angeles"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_comment": "Last Known State settings and built-in state templates (spec .kiro/specs/2026-12-01-fwe-last-known-state, D4, D7, D8, D10, Assumptions). The CDK stack passes settings to the Lambdas and the Flink app; seed_lks_builtin_templates.py writes the built-ins. Signal IDs are CMS signal catalog IDs (deployment/scripts/signal_catalog_seed.json).",
+  "settings": {
+    "republishTopicPrefix": "cms/lks/",
+    "valueRetentionDays": 365,
+    "watchMaxSeconds": 3600,
+    "minPeriodMs": 1000,
+    "maxPeriodMs": 86400000,
+    "maxTemplatesPerCar": 20,
+    "maxSignalsPerTemplate": 500,
+    "manifestName": "cms-fleet-v3",
+    "checkinStaleSeconds": 360,
+    "commandTimeoutMs": 10000,
+    "snapshotWindowSeconds": 60,
+    "watchGraceSeconds": 10
+  },
+  "builtInTemplates": [
+    {
+      "name": "vehicle-status",
+      "description": "Speed, odometer, ignition, gear, fuel and battery, coolant, RPM, locks, parking brake, charging, outside air (no location).",
+      "signalIds": [66, 243, 60, 283, 59, 276, 275, 45, 257, 56, 156, 150, 210, 269, 223],
+      "defaultStrategy": {"periodic": {"periodMs": 5000}}
+    },
+    {
+      "name": "vehicle-location",
+      "description": "Latitude, longitude and heading, in its own template so access to location can be granted separately.",
+      "signalIds": [219, 220, 36],
+      "defaultStrategy": {"periodic": {"periodMs": 5000}}
+    }
+  ]
+}

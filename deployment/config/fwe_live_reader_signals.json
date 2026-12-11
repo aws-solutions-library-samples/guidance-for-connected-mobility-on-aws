@@ -1,0 +1,422 @@
+{
+  "_comment": "Live CMS readers that depend on specific signal values. Used by the per-model manifest guard (spec D8 item 4) to STOP a model move that would lose a signal a live reader requires. signal IDs from cms-staging-signal-catalog dump 2026-12-03; repo HEADs: CMS 61631b2be, ADP 8de27b81, AVX 84b8329e. exemptPowertrains: per signal, powertrains on whose cars the reader provably skips that signal (cited code that checks the car's fuel type or powertrain); the guard ignores a loss of that signal on those powertrains. A fallback or alias is not an exemption.",
+  "catalog": "cms-staging-signal-catalog, dump 2026-12-03",
+  "readers": [
+    {
+      "reader": "flink-safety-processor",
+      "repo": "cms",
+      "signals": [
+        2,
+        20,
+        21,
+        66,
+        111,
+        114,
+        120,
+        126,
+        127,
+        141,
+        219,
+        220,
+        221,
+        285,
+        286,
+        300,
+        301,
+        303
+      ],
+      "citations": [
+        {
+          "path": "modules/flink/src/main/java/com/cms/telemetry/SafetyProcessor.java",
+          "line": 171,
+          "match": "double speed = parseDouble(json, \"speed\")"
+        },
+        {
+          "path": "services/simulation/tests/fixtures/deployed_event_catalog_staging_2026_12_02.json",
+          "line": 547,
+          "match": "safety.harsh_acceleration"
+        }
+      ],
+      "note": "Catalog-driven superset of event-catalog-safety-rules (derived 2026-12-03). 285=AirbagWarning retained (DBC data maps airbag_warn); 300=AirbagSystemStatus added (seed last-wins for airbag_warn). 219=lat/220=lng stamped on events. 301=ABSFaultStatus (abs_fault) added 2026-12-06 through the follow-ons' catalog seed fix (issue 2026-12-05-fwe-shared-fault-json-fields: 301 abs_act\u2192abs_fault), live once its catalog-row update is deployed. Unmapped jf: TurnSignalActive, forward_collision_warning, laneDepartureWarning (bare), lateral_g, lighting_fault, safetyAirbag. No EV-loss or ICE-loss IDs used."
+    },
+    {
+      "reader": "flink-trip-processor",
+      "repo": "cms",
+      "signals": [
+        60,
+        66,
+        219,
+        220
+      ],
+      "citations": [
+        {
+          "path": "modules/flink/src/main/java/com/cms/telemetry/TripProcessor.java",
+          "line": 413,
+          "match": "if (data.ignitionOn != null && data.ignitionOn)"
+        },
+        {
+          "path": "modules/flink/src/main/java/com/cms/telemetry/TripProcessor.java",
+          "line": 1662,
+          "match": "Boolean ignitionOn"
+        }
+      ],
+      "note": "TripProcessor directly keys on 60=IgnitionOn (ignitionOn field) to open/close trips; 66=speed and 219=lat/220=lng are written to route and used in Haversine dedup (hasValidPosition, belowMinDistance). TelemetryData also carries acceleration (126), engineTemp (57), fuelLevel (59) but TripProcessor applies no threshold rule to them \u2014 passthrough into trip row only. No EV-loss or ICE-loss IDs in threshold logic."
+    },
+    {
+      "reader": "flink-maintenance-processor",
+      "repo": "cms",
+      "signals": [
+        19,
+        45,
+        152,
+        222,
+        252,
+        257,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        317,
+        318,
+        319,
+        320,
+        321,
+        323
+      ],
+      "citations": [
+        {
+          "path": "modules/flink/src/main/java/com/cms/telemetry/EventCatalogEvaluator.java",
+          "line": 187,
+          "match": "for (String field : rule.jsonFields)"
+        },
+        {
+          "path": "deployment/scripts/seed_event_catalog.py",
+          "line": 743,
+          "match": "'json_fields': ['batteryVoltage']"
+        },
+        {
+          "path": "deployment/scripts/seed_event_catalog.py",
+          "line": 855,
+          "match": "'json_fields': ['turbo_boost', 'TurboBoost']"
+        },
+        {
+          "path": "modules/flink/src/main/java/com/cms/telemetry/EventCatalogEvaluator.java",
+          "line": 110,
+          "match": "if (rule.requiresEngine)"
+        }
+      ],
+      "note": "Superset of event-catalog-maintenance-rules (derived 2026-12-03). Added: 152=WasherFluidLevel (washer_fluid_low), 304=MILStatus (check_engine_light via dtc_codes_active), 305=MisfireCount (engine_misfire_severe), 306=FuelMixtureBank1 (lean_fuel_mixture), 307=PCMStatus (pcm_processor_fault), 308=TransmissionStatus (transmission_failure), 309=BrakeSystemStatus (brake_system_fault), 311=EvapLeakDetected (small_evap_leak), 312=CatalystEfficiency (catalyst_efficiency_low), 313=PCMCommStatus (lost_comm_pcm), 314=ECMDataValid (invalid_data_from_ecm), 315=ECUInternalStatus (ecu_internal_flag), 317=ChargeSystemStatus (charge_system_fault), 318=WheelSpeedSensorLF, 319=WheelSpeedSensorRF, 320=WaterInFuelStatus, 321=CamshaftSensorStatus, 323=BrakeFluidLevel (low_brake_fluid). EV-loss used: 252 (requires_engine:true, so only fires on non-EV). ICE-loss used: 45 (system_voltage_low_minor). 310=TractionControlStatus (traction_control_fault; catalog signal_name, DBC TractionControlFaultStatus) added 2026-12-06 through the follow-ons' catalog seed fix (issue 2026-12-05-fwe-shared-fault-json-fields: 310 traction_control\u2192traction_control_fault), live once its catalog-row update is deployed. Unmapped from catalog: battery_temp_max, brake_fault_active, def_level, diagDTCActive, powertrain_fault, trailer_brake_disconnected, trailer_brake_status, washerFluid (alias).",
+      "exemptPowertrains": {
+        "252": [
+          "EV"
+        ]
+      }
+    },
+    {
+      "reader": "event-catalog-safety-rules",
+      "repo": "cms",
+      "signals": [
+        2,
+        20,
+        21,
+        66,
+        111,
+        114,
+        120,
+        126,
+        127,
+        141,
+        221,
+        285,
+        286,
+        300,
+        301,
+        303
+      ],
+      "citations": [
+        {
+          "path": "services/simulation/tests/fixtures/deployed_event_catalog_staging_2026_12_02.json",
+          "line": 630,
+          "match": "safety.speeding"
+        },
+        {
+          "path": "deployment/scripts/seed_event_catalog.py",
+          "line": 45,
+          "match": "'event_id': 'safety.esc_activation'"
+        }
+      ],
+      "note": "Derived 2026-12-03 from deployed_event_catalog_staging_2026_12_02.json via signal_catalog_seed.json. Safety-category rules evaluated by CatalogDrivenSafetyHandler in SafetyProcessor. Resolved json_fields: speed\u219266, acceleration\u2192126, deceleration\u2192221, harsh_turn\u2192120, laneDepartureWarning\u2192114 (signal_name), aeb_act\u21922, airbag_warn\u2192300 (AirbagSystemStatus; seed last-wins over 285 AirbagWarning), driverAirbagWarning\u219220, ForwardCollisionWarning\u2192111 (signal_name), steering_fault\u2192303, phone_use\u2192286, driverPhoneUsage\u219221, LateralG\u2192127 (signal_name), turn_signal\u2192141, abs_fault\u2192301 (ABSFaultStatus; added 2026-12-06 through the follow-ons' catalog seed fix (issue 2026-12-05-fwe-shared-fault-json-fields: 301 abs_act\u2192abs_fault), live once its catalog-row update is deployed). Unmapped json_fields: TurnSignalActive, forward_collision_warning, laneDepartureWarning (bare form), lateral_g, lighting_fault, safetyAirbag. Note: seatbelt_unfastened rule has no json_fields in deployed catalog (DTC-matched only), so 287 is not in this derived set. No EV-loss or ICE-loss IDs."
+    },
+    {
+      "reader": "event-catalog-maintenance-rules",
+      "repo": "cms",
+      "signals": [
+        19,
+        45,
+        57,
+        152,
+        222,
+        252,
+        257,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        317,
+        318,
+        319,
+        320,
+        321,
+        323
+      ],
+      "citations": [
+        {
+          "path": "services/simulation/tests/fixtures/deployed_event_catalog_staging_2026_12_02.json",
+          "line": 351,
+          "match": "maintenance.system_voltage_low_minor"
+        },
+        {
+          "path": "services/simulation/tests/fixtures/deployed_event_catalog_staging_2026_12_02.json",
+          "line": 415,
+          "match": "maintenance.turbo_underboost"
+        },
+        {
+          "path": "modules/flink/src/main/java/com/cms/telemetry/EventCatalogEvaluator.java",
+          "line": 110,
+          "match": "if (rule.requiresEngine)"
+        }
+      ],
+      "note": "Derived 2026-12-03 from deployed_event_catalog_staging_2026_12_02.json via signal_catalog_seed.json. Maintenance-category rules evaluated by EventCatalogEvaluator in MaintenanceProcessor. Resolved: batteryVoltage\u219245, CoolantTemp/coolant_temp\u2192257, turbo_boost/TurboBoost\u2192252, dtc_codes_active/diagnosticsDTCActive\u219219/304 (19=Diagnostics_DTC_Active, 304=MILStatus), washer_fluid_level\u2192152, misfire_count\u2192305, fuel_mixture_bank1\u2192306, pcm_fault_active\u2192307, transmission_fault_active\u2192308, brake_system_fault\u2192309, evap_leak_detected\u2192311, catalyst_efficiency\u2192312, pcm_comm_status\u2192313, ecm_data_valid\u2192314, ecu_internal_flag\u2192315, charge_system_fault\u2192317, wheel_speed_sensor_lf_fault\u2192318, wheel_speed_sensor_rf_fault\u2192319, water_in_fuel\u2192320, camshaft_sensor_fault\u2192321, brake_fluid_level\u2192323, traction_control_fault\u2192310 (TractionControlStatus, DBC TractionControlFaultStatus; added 2026-12-06 through the follow-ons' catalog seed fix (issue 2026-12-05-fwe-shared-fault-json-fields: 310 traction_control\u2192traction_control_fault), live once its catalog-row update is deployed). Removed from prior entry: 196 (tire_pressure_fl), 198 (tire_tread_fl) \u2014 no matching rules in deployed event catalog. Unmapped: battery_temp_max, brake_fault_active, def_level, diagDTCActive, powertrain_fault, trailer_brake_disconnected, trailer_brake_status, washerFluid. EV-loss used: 252 (turbo_underboost, requires_engine:true). ICE-loss used: 45.",
+      "exemptPowertrains": {
+        "252": [
+          "EV"
+        ]
+      }
+    },
+    {
+      "reader": "main-api-live-state",
+      "repo": "cms",
+      "signals": [
+        219,
+        220,
+        66,
+        59,
+        57,
+        45,
+        56,
+        243,
+        61,
+        36,
+        60,
+        247,
+        49,
+        276
+      ],
+      "citations": [
+        {
+          "path": "modules/cms_ui/source/handlers/main_api/index.py",
+          "line": 1351,
+          "match": "signals = redis_client.hgetall(f\"vehicle:{vehicle_id}:signals\")"
+        },
+        {
+          "path": "modules/cms_ui/source/handlers/main_api/vehicle_values.py",
+          "line": 158,
+          "match": "_CHARGE_SIGNAL_NAMES"
+        },
+        {
+          "path": "modules/cms_ui/source/handlers/main_api/index.py",
+          "line": 1493,
+          "match": "sig_by_name.get(\"lat\")"
+        }
+      ],
+      "note": "Review g1 W6: not passthrough. _build_live_vehicle_state (index.py ~1313-1392) and vehicle_values.py (~158-159, ~284) read named signals for location, speed, fuel/charge, odometer, temperatures and ignition; the IDs are mapped through the catalog dump. The rest of the hash is returned as-is."
+    },
+    {
+      "reader": "lks-builtin-templates",
+      "repo": "cms-lks-branch",
+      "signals": [
+        66,
+        243,
+        60,
+        283,
+        59,
+        276,
+        275,
+        45,
+        257,
+        56,
+        156,
+        150,
+        210,
+        269,
+        223,
+        219,
+        220,
+        36
+      ],
+      "citations": [
+        {
+          "path": "deployment/config/lks.json",
+          "line": 21,
+          "match": "\"signalIds\": [66, 243, 60, 283, 59, 276, 275, 45, 257, 56, 156, 150, 210, 269, 223]"
+        },
+        {
+          "path": "deployment/config/lks.json",
+          "line": 27,
+          "match": "\"signalIds\": [219, 220, 36]"
+        }
+      ],
+      "note": "Branch wip/fwe-last-known-state, not yet merged to main (spec 2026-12-01-fwe-last-known-state). Two built-in templates: vehicle-status (15 signals, includes 45=BatteryVoltage and 269=IsCharging) and vehicle-location (3 signals: lat/lng/heading). The LKS engine subscribes to exactly these signal IDs per template \u2014 if a model's decoder manifest does not emit a signal in this list, the template value for that signal will never update (stale/absent, not an error). EV-loss used: none. ICE-loss used: 45 (vehicle-status template), 269 (vehicle-status template)."
+    },
+    {
+      "reader": "adp-pm-realtime-blowout-risk",
+      "repo": "adp",
+      "signals": [
+        66,
+        196,
+        199,
+        202,
+        205,
+        197,
+        211
+      ],
+      "citations": [
+        {
+          "path": "guidance-for-predictive-maintenance/source/lambda/realtime_blowout_risk/main.py",
+          "line": 98,
+          "match": "speed = float(telemetry.get(\"speed\", 0))"
+        },
+        {
+          "path": "guidance-for-predictive-maintenance/source/lambda/realtime_blowout_risk/main.py",
+          "line": 105,
+          "match": "\"FL\": (\"tire_pressure_fl\", \"tire_pressure_fr\")"
+        },
+        {
+          "path": "guidance-for-predictive-maintenance/source/lambda/realtime_blowout_risk/main.py",
+          "line": 111,
+          "match": "tire_temp = float(telemetry.get(\"tire_temp_max\""
+        }
+      ],
+      "note": "Called by Flink MaintenanceProcessor only when speed>60mph AND any tire pressure <30 PSI or tire temp >120 F. Reads CMS telemetry dict (json_field names): 66=speed, 196=tire_pressure_fl, 199=tire_pressure_fr, 202=tire_pressure_rl, 205=tire_pressure_rr, 197=tire_temp_fl, 211=tire_temp_max. No EV-loss (64,248-252,262,263,265,281,282) or ICE-loss (45,244-247,253-256,266-270) IDs used."
+    },
+    {
+      "reader": "adp-pm-daily-tire-check",
+      "repo": "adp",
+      "signals": [
+        196,
+        199,
+        202,
+        205
+      ],
+      "citations": [
+        {
+          "path": "guidance-for-predictive-maintenance/source/lambda/daily_tire_check/main.py",
+          "line": 60,
+          "match": "TIRE_ATTRS = (\"tire_pressure_fl\", \"tire_pressure_fr\", \"tire_pressure_rl\", \"tire_pressure_rr\")"
+        },
+        {
+          "path": "guidance-for-predictive-maintenance/source/lambda/daily_tire_check/main.py",
+          "line": 146,
+          "match": "\"vehicleId, #ts, tire_pressure_fl, tire_pressure_fr, \""
+        }
+      ],
+      "note": "Runs nightly. Queries CMS DynamoDB cms-{stage}-storage-telemetry table for the 4 tire pressure json_fields: 196=tire_pressure_fl, 199=tire_pressure_fr, 202=tire_pressure_rl, 205=tire_pressure_rr. No tire tread or tire temp. No EV-loss or ICE-loss IDs used."
+    },
+    {
+      "reader": "avx-api-vehicle-live-state",
+      "repo": "avx",
+      "signals": [
+        36,
+        45,
+        49,
+        57,
+        59,
+        61,
+        66,
+        219,
+        220,
+        243,
+        247,
+        248,
+        276
+      ],
+      "citations": [
+        {
+          "path": "lambdas/api-vehicle-live-state/handler.py",
+          "line": 329,
+          "match": "_ODOMETER_SIGNALS = (\"odometer\", \"powertrainOdometer\", \"odo\")"
+        },
+        {
+          "path": "lambdas/api-vehicle-live-state/handler.py",
+          "line": 332,
+          "match": "_EV_CHARGE_SIGNALS = (\"soc\", \"powertrainEVStateOfCharge\", \"battSOC\", \"socCurrent\", \"ev_soc\")"
+        },
+        {
+          "path": "lambdas/api-vehicle-live-state/handler.py",
+          "line": 333,
+          "match": "_FUEL_SIGNALS = (\"fuelLevel\",)"
+        },
+        {
+          "path": "lambdas/api-vehicle-live-state/handler.py",
+          "line": 517,
+          "match": "\"engineTemp\":     [\"engineTemp\", \"engine_temp\", \"coolantTemp\", \"catalyst_temp\"]"
+        }
+      ],
+      "note": "Reads Redis vehicle:{id}:signals hash and resolves signal_id\u2192name via signal_catalog:map. Depends on signal json_field names: 'odometer'\u2192243, 'powertrainOdometer'\u219261, 'odo'\u2192not in staging catalog (alias unresolvable); 'powertrainEVStateOfCharge'\u219249, 'ev_soc'\u2192276, 'soc'\u2192247 (StateOfCharge, ICE-loss ID), 'battSOC'/'socCurrent'\u2192not in staging catalog; 'fuelLevel'\u219259; position (219=lat, 220=lng) passthrough. ICE-loss ID used: 247 (soc) \u2014 in _EV_CHARGE_SIGNALS; for ICE cars losing 247 the handler falls back to fuelLevel (59). EV-loss IDs used: none. Review g1 W6 / g1 cycle 2: reads 248 catalyst_temp as an engineTemp alias (handler.py:517); _timed_reading returns the NEWEST timed reading among the aliases (handler.py:535-538), and coolantTemp matches no catalog json_field, so on a car reporting 248 the value can come from it. 248 is an EV-loss ID with no exemption: an EV move with a moving car that reports 248 STOPs and the user decides. Also reads 57, 45, 66, 36."
+    },
+    {
+      "reader": "avx-triage-classifier",
+      "repo": "avx",
+      "signals": [
+        31,
+        36,
+        55,
+        56,
+        60,
+        66,
+        196,
+        199,
+        202,
+        205,
+        219,
+        220,
+        243,
+        257
+      ],
+      "citations": [
+        {
+          "path": "lambdas/shared/cms_client_real.py",
+          "line": 34,
+          "match": "_SIGNAL_NAMES = ("
+        },
+        {
+          "path": "lambdas/shared/cms_client_real.py",
+          "line": 297,
+          "match": "tire_pressure_fl_psi=_get(\"tire_fl\")"
+        },
+        {
+          "path": "lambdas/triage-classifier/classifier.py",
+          "line": 159,
+          "match": "(\"tire_pressure_fl\", t.tire_pressure_fl_psi)"
+        }
+      ],
+      "note": "cms_client_real reads Redis vehicle:{id}:signals via signal_catalog:map name\u2192id. Names and IDs: 'speed'\u219266, 'engineRPM'\u219256, 'coolant_temp'\u2192257, 'ignitionOn'\u219260, 'brake_wear'\u219231, 'oil_pressure'\u219255 (oilPressure). Tire names 'tire_fl/fr/rl/rr' map to 196/199/202/205 (tire_pressure_fl/fr/rl/rr aliases confirmed in deployment/scripts/backups/cms-prod-data-processing-api-with-model-manifest.py:496). Names 'battery_soc', 'oil_temp', 'abs_status', 'fuel_level' not resolvable to signal_ids from staging catalog \u2014 listed in this note; they are likely either uncatalogued or use alias keys not in the dump. No EV-loss or ICE-loss IDs used in pinned signals; battery_soc may alias 276 (BatterySOC) or 247 (StateOfCharge) \u2014 unpinned. Review g1 W6: also 219, 220, 36, 243 (cms_client_real.py:34-40)."
+    }
+  ]
+}
