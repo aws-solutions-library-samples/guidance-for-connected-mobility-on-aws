@@ -1,0 +1,480 @@
+{
+  "activity": [],
+  "activityTotal": 7,
+  "agents": [
+    {
+      "agentId": "agent-fi-cost",
+      "components": [
+        {
+          "cadence": "daily",
+          "component": "cost",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        }
+      ],
+      "label": "Cost agent",
+      "lastRanAt": null,
+      "stale": false,
+      "state": "never_ran"
+    },
+    {
+      "agentId": "agent-fi-recall-warranty",
+      "components": [
+        {
+          "cadence": "daily",
+          "component": "recall",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        },
+        {
+          "cadence": "daily",
+          "component": "warranty",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        }
+      ],
+      "label": "Recall and warranty agent",
+      "lastRanAt": null,
+      "stale": false,
+      "state": "never_ran"
+    },
+    {
+      "agentId": "agent-fi-rebalancing",
+      "components": [
+        {
+          "cadence": "daily",
+          "component": "rebalance",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        }
+      ],
+      "label": "Rebalancing agent",
+      "lastRanAt": null,
+      "stale": false,
+      "state": "never_ran"
+    },
+    {
+      "agentId": "agent-2-vehicle-health",
+      "components": [
+        {
+          "cadence": "daily",
+          "component": "battery",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        },
+        {
+          "cadence": "daily",
+          "component": "tires",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        },
+        {
+          "cadence": "daily",
+          "component": "brakes",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        },
+        {
+          "cadence": "frequent",
+          "component": "diagnostics",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        }
+      ],
+      "label": "Vehicle health agent",
+      "lastRanAt": null,
+      "stale": false,
+      "state": "never_ran"
+    },
+    {
+      "agentId": "agent-fi-fleet-health",
+      "components": [
+        {
+          "cadence": "daily",
+          "component": "service",
+          "finishedAt": null,
+          "stale": false,
+          "startedAt": null,
+          "state": "never_ran",
+          "status": null
+        }
+      ],
+      "label": "Fleet health agent",
+      "lastRanAt": null,
+      "stale": false,
+      "state": "never_ran"
+    }
+  ],
+  "asOf": "2026-10-03T05:00:00Z",
+  "checkedAt": "2026-10-03T15:00:00Z",
+  "fleetsChecked": 1,
+  "items": [
+    {
+      "agentId": "agent-fi-fleet-health",
+      "agentVersion": "1.0.0",
+      "autoApprovable": false,
+      "computedAt": "2026-10-03T05:00:00Z",
+      "confidence": "low",
+      "decision": null,
+      "detail": null,
+      "disclosureTxt": "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive.",
+      "errorStatus": null,
+      "evidence": [],
+      "evidenceTotal": 0,
+      "expiresAt": "2026-10-10T05:00:00Z",
+      "feature": "fleet-health",
+      "findingId": "GND-001",
+      "findingKind": "fleet.health.service",
+      "fleetId": "FLEET-A",
+      "headline": "GND-001 headline",
+      "informational": false,
+      "location": null,
+      "operatorRequiredReason": "Grounding a vehicle needs a fleet operator.",
+      "pairedBooking": {
+        "dealerId": "DLR-WEST-01",
+        "findingId": "BKG-001",
+        "reason": null,
+        "willBook": true
+      },
+      "queueStatus": "pending",
+      "recommendedAction": {
+        "actionKind": "ground_vehicle",
+        "estimatedValueBasis": null,
+        "estimatedValueUsd": null,
+        "parameters": {
+          "fault_codes": [
+            "P0A0D"
+          ],
+          "vehicle_vin": "MRDN0000000000015"
+        },
+        "targetSystem": "cms"
+      },
+      "severity": "p0",
+      "statusReason": null,
+      "vin": "MRDN0000000000015"
+    },
+    {
+      "agentId": "agent-fi-fleet-health",
+      "agentVersion": "1.0.0",
+      "autoApprovable": false,
+      "computedAt": "2026-10-03T05:00:00Z",
+      "confidence": "low",
+      "decision": null,
+      "detail": null,
+      "disclosureTxt": "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive.",
+      "errorStatus": null,
+      "evidence": [],
+      "evidenceTotal": 0,
+      "expiresAt": "2026-10-10T05:00:00Z",
+      "feature": "fleet-health",
+      "findingId": "BKG-001",
+      "findingKind": "fleet.health.service",
+      "fleetId": "FLEET-A",
+      "headline": "BKG-001 headline",
+      "informational": false,
+      "location": null,
+      "operatorRequiredReason": "A first booking needs a fleet operator.",
+      "queueStatus": "pending",
+      "recommendedAction": {
+        "actionKind": "book_fleet_service",
+        "estimatedValueBasis": null,
+        "estimatedValueUsd": null,
+        "parameters": {
+          "dealer_id": "DLR-WEST-01",
+          "needs": [
+            {
+              "description": "P0A0D",
+              "labor_op": "LAB-0",
+              "need_id": "fault:P0A0D",
+              "pay_type": "customer_pay"
+            }
+          ],
+          "urgency": "this_week",
+          "vehicle_vin": "MRDN0000000000015"
+        },
+        "targetSystem": "dms"
+      },
+      "severity": "p0",
+      "statusReason": null,
+      "vin": "MRDN0000000000015"
+    },
+    {
+      "agentId": "agent-fi-fleet-health",
+      "agentVersion": "1.0.0",
+      "autoApprovable": false,
+      "computedAt": "2026-10-03T05:00:00Z",
+      "confidence": "low",
+      "decision": null,
+      "detail": null,
+      "disclosureTxt": "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive.",
+      "errorStatus": null,
+      "evidence": [],
+      "evidenceTotal": 0,
+      "expiresAt": "2026-10-10T05:00:00Z",
+      "feature": "fleet-health",
+      "findingId": "GND-002",
+      "findingKind": "fleet.health.service",
+      "fleetId": "FLEET-A",
+      "group": {
+        "actionKind": "ground_vehicle",
+        "count": 2,
+        "dealerIds": [
+          null
+        ],
+        "disclosureTxt": [
+          "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive."
+        ],
+        "estimatedValueUsd": null,
+        "faultCodes": [
+          "P0AA6"
+        ],
+        "fleetIds": [
+          "FLEET-A"
+        ],
+        "groupType": "fleet_health",
+        "key": "P0AA6\u0000\u0000p0\u0000ground_vehicle",
+        "memberIds": [
+          "GND-002",
+          "GND-003"
+        ],
+        "members": [
+          {
+            "actionKind": "ground_vehicle",
+            "findingId": "GND-002",
+            "pairedBooking": {
+              "dealerId": "DLR-WEST-01",
+              "findingId": "BKG-002",
+              "reason": null,
+              "willBook": true
+            },
+            "vin": "MRDN0000000000099"
+          },
+          {
+            "actionKind": "ground_vehicle",
+            "findingId": "GND-003",
+            "pairedBooking": {
+              "dealerId": null,
+              "findingId": "BKG-003",
+              "reason": "no_dealer",
+              "willBook": false
+            },
+            "vin": "MRDN00000000000CD"
+          }
+        ],
+        "vehicleCount": 2
+      },
+      "headline": "GND-002 headline",
+      "informational": false,
+      "location": null,
+      "operatorRequiredReason": "Grounding a vehicle needs a fleet operator.",
+      "pairedBooking": {
+        "dealerId": "DLR-WEST-01",
+        "findingId": "BKG-002",
+        "reason": null,
+        "willBook": true
+      },
+      "queueStatus": "pending",
+      "recommendedAction": {
+        "actionKind": "ground_vehicle",
+        "estimatedValueBasis": null,
+        "estimatedValueUsd": null,
+        "parameters": {
+          "fault_codes": [
+            "P0AA6"
+          ],
+          "vehicle_vin": "MRDN0000000000099"
+        },
+        "targetSystem": "cms"
+      },
+      "severity": "p0",
+      "statusReason": null,
+      "vin": "MRDN0000000000099"
+    },
+    {
+      "agentId": "agent-fi-fleet-health",
+      "agentVersion": "1.0.0",
+      "autoApprovable": false,
+      "computedAt": "2026-10-03T05:00:00Z",
+      "confidence": "low",
+      "decision": null,
+      "detail": null,
+      "disclosureTxt": "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive.",
+      "errorStatus": null,
+      "evidence": [],
+      "evidenceTotal": 0,
+      "expiresAt": "2026-10-10T05:00:00Z",
+      "feature": "fleet-health",
+      "findingId": "BKG-002",
+      "findingKind": "fleet.health.service",
+      "fleetId": "FLEET-A",
+      "group": {
+        "actionKind": "book_fleet_service",
+        "count": 2,
+        "dealerIds": [
+          "DLR-WEST-01"
+        ],
+        "disclosureTxt": [
+          "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive."
+        ],
+        "estimatedValueUsd": null,
+        "faultCodes": [
+          "P0AA6"
+        ],
+        "fleetIds": [
+          "FLEET-A"
+        ],
+        "groupType": "fleet_health",
+        "key": "P0AA6\u0000DLR-WEST-01\u0000p0\u0000book_fleet_service",
+        "memberIds": [
+          "BKG-002",
+          "BKG-004"
+        ],
+        "members": [
+          {
+            "findingId": "BKG-002",
+            "vin": "MRDN0000000000099"
+          },
+          {
+            "findingId": "BKG-004",
+            "vin": "MRDN00000000000EF"
+          }
+        ],
+        "vehicleCount": 2
+      },
+      "headline": "BKG-002 headline",
+      "informational": false,
+      "location": null,
+      "operatorRequiredReason": "A first booking needs a fleet operator.",
+      "queueStatus": "pending",
+      "recommendedAction": {
+        "actionKind": "book_fleet_service",
+        "estimatedValueBasis": null,
+        "estimatedValueUsd": null,
+        "parameters": {
+          "dealer_id": "DLR-WEST-01",
+          "needs": [
+            {
+              "description": "P0AA6",
+              "labor_op": "LAB-0",
+              "need_id": "fault:P0AA6",
+              "pay_type": "customer_pay"
+            }
+          ],
+          "urgency": "this_week",
+          "vehicle_vin": "MRDN0000000000099"
+        },
+        "targetSystem": "dms"
+      },
+      "severity": "p0",
+      "statusReason": null,
+      "vin": "MRDN0000000000099"
+    },
+    {
+      "agentId": "agent-fi-fleet-health",
+      "agentVersion": "1.0.0",
+      "autoApprovable": false,
+      "computedAt": "2026-10-03T05:00:00Z",
+      "confidence": "low",
+      "decision": null,
+      "detail": null,
+      "disclosureTxt": "Stop driving now. High-voltage isolation fault: the vehicle may not be safe to drive.",
+      "errorStatus": null,
+      "evidence": [],
+      "evidenceTotal": 0,
+      "expiresAt": "2026-10-10T05:00:00Z",
+      "feature": "fleet-health",
+      "findingId": "BKG-003",
+      "findingKind": "fleet.health.service",
+      "fleetId": "FLEET-A",
+      "headline": "BKG-003 headline",
+      "informational": false,
+      "location": null,
+      "operatorRequiredReason": "A first booking needs a fleet operator.",
+      "queueStatus": "pending",
+      "recommendedAction": {
+        "actionKind": "book_fleet_service",
+        "estimatedValueBasis": null,
+        "estimatedValueUsd": null,
+        "parameters": {
+          "needs": [
+            {
+              "description": "P0AA6",
+              "labor_op": "LAB-0",
+              "need_id": "fault:P0AA6",
+              "pay_type": "customer_pay"
+            }
+          ],
+          "urgency": "this_week",
+          "vehicle_vin": "MRDN00000000000CD"
+        },
+        "targetSystem": "dms"
+      },
+      "severity": "p0",
+      "statusReason": null,
+      "vin": "MRDN00000000000CD"
+    }
+  ],
+  "itemsTotal": 7,
+  "neverRan": [
+    "agent-fi-cost",
+    "agent-fi-recall-warranty",
+    "agent-fi-rebalancing",
+    "agent-2-vehicle-health"
+  ],
+  "queueState": "data",
+  "summary": {
+    "awaitingDecision": 7,
+    "byFeature": {
+      "fleet-health": {
+        "awaiting": {
+          "agentIds": [
+            "agent-fi-fleet-health"
+          ],
+          "byPriority": {
+            "critical": {
+              "count": 7,
+              "valueUsd": 0
+            }
+          },
+          "operatorRequired": 7,
+          "positiveValueUsd": 0,
+          "unvalued": 7
+        },
+        "awaitingDecision": 7,
+        "informational": 0,
+        "total": 7
+      }
+    },
+    "byStatus": {
+      "pending": 7
+    },
+    "informational": 0,
+    "pendingEstimatedValueUsd": null,
+    "total": 7
+  },
+  "view": "top"
+}

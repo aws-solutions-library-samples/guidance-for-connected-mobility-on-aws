@@ -1,0 +1,1082 @@
+{
+ "1": {
+  "old": "Vehicle.ADAS.ABS.Active",
+  "new": "Vehicle.ADAS.ABS.IsEngaged"
+ },
+ "2": {
+  "old": "Vehicle.ADAS.AEB.Active",
+  "new": "Vehicle.CMS.ADAS.AEB.Active"
+ },
+ "3": {
+  "old": "Vehicle.ADAS.CruiseControl.Active",
+  "new": "Vehicle.ADAS.CruiseControl.IsActive",
+  "retired_to": "107"
+ },
+ "4": {
+  "old": "Vehicle.ADAS.ESC.Active",
+  "new": "Vehicle.ADAS.ESC.IsEngaged"
+ },
+ "5": {
+  "old": "Vehicle.ADAS.TractionControl.Active",
+  "new": "Vehicle.ADAS.TCS.IsEnabled"
+ },
+ "6": {
+  "old": "Vehicle.Body.Alarm.Armed",
+  "new": "Vehicle.CMS.Body.Alarm.Armed"
+ },
+ "7": {
+  "old": "Vehicle.Body.HazardLights.Active",
+  "new": "Vehicle.Body.Lights.Hazard.IsSignaling",
+  "retired_to": "139"
+ },
+ "8": {
+  "old": "Vehicle.Body.Headlights.Mode",
+  "new": "Vehicle.Body.Lights.LightSwitch",
+  "retired_to": "140"
+ },
+ "9": {
+  "old": "Vehicle.Body.KeylessEntry.Active",
+  "new": "Vehicle.CMS.Body.KeylessEntry.Proximity",
+  "retired_to": "134"
+ },
+ "10": {
+  "old": "Vehicle.Body.Navigation.Active",
+  "new": "Vehicle.CMS.Cabin.Infotainment.Navigation.Active",
+  "retired_to": "185"
+ },
+ "11": {
+  "old": "Vehicle.Body.PhoneConnected",
+  "new": "Vehicle.CMS.Cabin.Infotainment.PhoneConnected",
+  "retired_to": "186"
+ },
+ "12": {
+  "old": "Vehicle.Body.Seatbelt.Status",
+  "new": "Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted",
+  "retired_to": "193"
+ },
+ "13": {
+  "old": "Vehicle.Body.TrunkLocked",
+  "new": "Vehicle.Body.Trunk.Rear.IsLocked",
+  "retired_to": "150"
+ },
+ "14": {
+  "old": "Vehicle.Body.TurnSignal.Active",
+  "new": "Vehicle.CMS.Body.Lights.TurnSignal.Active",
+  "retired_to": "141"
+ },
+ "15": {
+  "old": "Vehicle.Body.WindowsUp",
+  "new": "Vehicle.CMS.Cabin.Windows.AllClosed",
+  "retired_to": "195"
+ },
+ "16": {
+  "old": "Vehicle.Chassis.StabilityControl.Active",
+  "new": "Vehicle.ADAS.ESC.IsEngaged",
+  "retired_to": "4"
+ },
+ "17": {
+  "old": "Vehicle.Communication.Bluetooth.Devices",
+  "new": "Vehicle.CMS.Connectivity.Bluetooth.PairedDevices",
+  "retired_to": "212"
+ },
+ "18": {
+  "old": "Vehicle.Communication.WiFi.Connected",
+  "new": "Vehicle.CMS.Connectivity.WiFi.Connected",
+  "retired_to": "218"
+ },
+ "19": {
+  "old": "Vehicle.Diagnostics.DTC.Active",
+  "new": "Vehicle.CMS.Diagnostics.DTCActive",
+  "retired_to": "222"
+ },
+ "20": {
+  "old": "Vehicle.Driver.AirbagWarning",
+  "new": "Vehicle.CMS.Safety.Airbag.Warning",
+  "retired_to": "285"
+ },
+ "21": {
+  "old": "Vehicle.Driver.PhoneUsage",
+  "new": "Vehicle.CMS.Safety.Driver.PhoneUsage",
+  "retired_to": "286"
+ },
+ "22": {
+  "old": "Vehicle.Driver.SeatbeltViolation",
+  "new": "Vehicle.CMS.Safety.Driver.SeatbeltViolation",
+  "retired_to": "287"
+ },
+ "23": {
+  "old": "Vehicle.HVAC.CabinTemp",
+  "new": "Vehicle.Cabin.HVAC.AmbientAirTemperature",
+  "retired_to": "175"
+ },
+ "24": {
+  "old": "Vehicle.HVAC.On",
+  "new": "Vehicle.CMS.Cabin.HVAC.Active",
+  "retired_to": "173"
+ },
+ "25": {
+  "old": "Vehicle.HVAC.SeatHeatDriver",
+  "new": "Vehicle.Cabin.Seat.Row1.DriverSide.HeatingCooling",
+  "retired_to": "189"
+ },
+ "26": {
+  "old": "Vehicle.HVAC.TargetTemp",
+  "new": "Vehicle.CMS.Cabin.HVAC.TargetTemperature",
+  "retired_to": "184"
+ },
+ "27": {
+  "old": "Vehicle.Lighting.Hazard.Active",
+  "new": "Vehicle.Body.Lights.Hazard.IsSignaling",
+  "retired_to": "139"
+ },
+ "28": {
+  "old": "Vehicle.Lighting.Headlights.Mode",
+  "new": "Vehicle.Body.Lights.LightSwitch",
+  "retired_to": "140"
+ },
+ "29": {
+  "old": "Vehicle.Lighting.TurnSignal",
+  "new": "Vehicle.CMS.Body.Lights.TurnSignal.Active",
+  "retired_to": "141"
+ },
+ "30": {
+  "old": "Vehicle.Maintenance.AirPressure",
+  "new": "Vehicle.CMS.Chassis.Brake.AirPressure",
+  "retired_to": "208"
+ },
+ "31": {
+  "old": "Vehicle.Maintenance.BrakeWear",
+  "new": "Vehicle.CMS.Maintenance.BrakeWear"
+ },
+ "32": {
+  "old": "Vehicle.Maintenance.FilterLife",
+  "new": "Vehicle.CMS.Maintenance.FilterLife"
+ },
+ "33": {
+  "old": "Vehicle.Maintenance.HydraulicPressure",
+  "new": "Vehicle.CMS.Chassis.Brake.HydraulicPressure",
+  "retired_to": "209"
+ },
+ "34": {
+  "old": "Vehicle.Maintenance.IdleHoursTotal",
+  "new": "Vehicle.Powertrain.CombustionEngine.IdleHours",
+  "retired_to": "259"
+ },
+ "35": {
+  "old": "Vehicle.Maintenance.OilLife",
+  "new": "Vehicle.CMS.Maintenance.OilLife"
+ },
+ "36": {
+  "old": "Vehicle.Navigation.Heading",
+  "new": "Vehicle.CMS.Navigation.Heading"
+ },
+ "37": {
+  "old": "Vehicle.Performance.Acceleration",
+  "new": "Vehicle.Acceleration.Longitudinal",
+  "retired_to": "126"
+ },
+ "38": {
+  "old": "Vehicle.Performance.Deceleration",
+  "new": "Vehicle.CMS.Deceleration",
+  "retired_to": "221"
+ },
+ "39": {
+  "old": "Vehicle.Performance.HarshAcceleration",
+  "new": "Vehicle.CMS.ADAS.Safety.HarshAcceleration",
+  "retired_to": "118"
+ },
+ "40": {
+  "old": "Vehicle.Performance.HarshBraking",
+  "new": "Vehicle.CMS.ADAS.Safety.HarshBraking",
+  "retired_to": "119"
+ },
+ "41": {
+  "old": "Vehicle.Performance.HarshTurn",
+  "new": "Vehicle.CMS.ADAS.Safety.HarshTurn",
+  "retired_to": "120"
+ },
+ "42": {
+  "old": "Vehicle.Performance.LateralG",
+  "new": "Vehicle.Acceleration.Lateral",
+  "retired_to": "127"
+ },
+ "43": {
+  "old": "Vehicle.Performance.SpeedViolation",
+  "new": "Vehicle.CMS.ADAS.Safety.SpeedViolation",
+  "retired_to": "121"
+ },
+ "44": {
+  "old": "Vehicle.Powertrain.Battery.AlternatorVoltage",
+  "new": "Vehicle.CMS.Powertrain.Alternator.Voltage",
+  "retired_to": "244"
+ },
+ "45": {
+  "old": "Vehicle.Powertrain.Battery.Voltage",
+  "new": "Vehicle.LowVoltageBattery.CurrentVoltage"
+ },
+ "46": {
+  "old": "Vehicle.Powertrain.EV.HVBatteryVoltage",
+  "new": "Vehicle.Powertrain.TractionBattery.CurrentVoltage",
+  "retired_to": "280"
+ },
+ "47": {
+  "old": "Vehicle.Powertrain.EV.IsEV",
+  "new": "Vehicle.CMS.Powertrain.Type.IsEV",
+  "retired_to": "284"
+ },
+ "48": {
+  "old": "Vehicle.Powertrain.EV.RegenPower",
+  "new": "Vehicle.CMS.Powertrain.Battery.RegenPower",
+  "retired_to": "246"
+ },
+ "49": {
+  "old": "Vehicle.Powertrain.EV.StateOfCharge",
+  "new": "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+  "retired_to": "276"
+ },
+ "50": {
+  "old": "Vehicle.Powertrain.Engine.CoolantTemp",
+  "new": "Vehicle.Powertrain.CombustionEngine.EngineCoolant.Temperature",
+  "retired_to": "257"
+ },
+ "51": {
+  "old": "Vehicle.Powertrain.Engine.EngineHoursTotal",
+  "new": "Vehicle.Powertrain.CombustionEngine.EngineHours",
+  "retired_to": "258"
+ },
+ "52": {
+  "old": "Vehicle.Powertrain.Engine.FuelRate",
+  "new": "Vehicle.CMS.Powertrain.FuelSystem.FuelRate",
+  "retired_to": "261"
+ },
+ "53": {
+  "old": "Vehicle.Powertrain.Engine.IntakeAirTemp",
+  "new": "Vehicle.CMS.Powertrain.CombustionEngine.IntakeAirTemperature",
+  "retired_to": "250"
+ },
+ "54": {
+  "old": "Vehicle.Powertrain.Engine.Load",
+  "new": "Vehicle.CMS.Powertrain.Engine.Load"
+ },
+ "55": {
+  "old": "Vehicle.Powertrain.Engine.OilPressure",
+  "new": "Vehicle.Powertrain.CombustionEngine.EOP"
+ },
+ "56": {
+  "old": "Vehicle.Powertrain.Engine.RPM",
+  "new": "Vehicle.Powertrain.CombustionEngine.Speed"
+ },
+ "57": {
+  "old": "Vehicle.Powertrain.Engine.Temperature",
+  "new": "Vehicle.CMS.Powertrain.Engine.Temperature"
+ },
+ "58": {
+  "old": "Vehicle.Powertrain.Engine.ThrottlePosition",
+  "new": "Vehicle.Powertrain.CombustionEngine.TPS",
+  "retired_to": "251"
+ },
+ "59": {
+  "old": "Vehicle.Powertrain.FuelLevel",
+  "new": "Vehicle.Powertrain.FuelSystem.RelativeLevel"
+ },
+ "60": {
+  "old": "Vehicle.Powertrain.IgnitionOn",
+  "new": "Vehicle.CMS.Powertrain.IgnitionOn"
+ },
+ "61": {
+  "old": "Vehicle.Powertrain.Odometer",
+  "new": "Vehicle.TraveledDistance",
+  "retired_to": "243"
+ },
+ "62": {
+  "old": "Vehicle.Powertrain.Transmission.Gear",
+  "new": "Vehicle.Powertrain.Transmission.CurrentGear",
+  "retired_to": "281"
+ },
+ "63": {
+  "old": "Vehicle.Powertrain.Transmission.ParkingBrake",
+  "new": "Vehicle.Chassis.ParkingBrake.IsEngaged",
+  "retired_to": "210"
+ },
+ "65": {
+  "old": "Vehicle.Safety.FollowingDistance",
+  "new": "Vehicle.CMS.ADAS.FollowingDistance",
+  "retired_to": "112"
+ },
+ "67": {
+  "old": "Vehicle.Tires.FL.Pressure",
+  "new": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Pressure",
+  "retired_to": "196"
+ },
+ "68": {
+  "old": "Vehicle.Tires.FL.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepth",
+  "retired_to": "198"
+ },
+ "69": {
+  "old": "Vehicle.Tires.FR.Pressure",
+  "new": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.Pressure",
+  "retired_to": "199"
+ },
+ "70": {
+  "old": "Vehicle.Tires.FR.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row1.Wheel.Right.Tire.TreadDepth",
+  "retired_to": "201"
+ },
+ "71": {
+  "old": "Vehicle.Tires.MaxTemp",
+  "new": "Vehicle.CMS.Chassis.Tire.TemperatureMax",
+  "retired_to": "211"
+ },
+ "72": {
+  "old": "Vehicle.Tires.RL.Pressure",
+  "new": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.Pressure",
+  "retired_to": "202"
+ },
+ "73": {
+  "old": "Vehicle.Tires.RL.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row2.Wheel.Left.Tire.TreadDepth",
+  "retired_to": "204"
+ },
+ "74": {
+  "old": "Vehicle.Tires.RR.Pressure",
+  "new": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.Pressure",
+  "retired_to": "205"
+ },
+ "75": {
+  "old": "Vehicle.Tires.RR.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row2.Wheel.Right.Tire.TreadDepth",
+  "retired_to": "207"
+ },
+ "101": {
+  "old": "Vehicle.ADAS.ACC.IsActive",
+  "new": "Vehicle.CMS.ADAS.ACC.IsActive"
+ },
+ "102": {
+  "old": "Vehicle.ADAS.ACC.TargetDistance",
+  "new": "Vehicle.ADAS.CruiseControl.AdaptiveDistanceSet"
+ },
+ "103": {
+  "old": "Vehicle.ADAS.AEB.IsActive",
+  "new": "Vehicle.CMS.ADAS.AEB.Active",
+  "retired_to": "2"
+ },
+ "104": {
+  "old": "Vehicle.ADAS.AEB.IsEngaged",
+  "new": "Vehicle.CMS.ADAS.AEB.IsEngaged"
+ },
+ "105": {
+  "old": "Vehicle.ADAS.BSD.Left.IsWarning",
+  "new": "Vehicle.CMS.ADAS.BSD.Left.IsWarning"
+ },
+ "106": {
+  "old": "Vehicle.ADAS.BSD.Right.IsWarning",
+  "new": "Vehicle.CMS.ADAS.BSD.Right.IsWarning"
+ },
+ "109": {
+  "old": "Vehicle.ADAS.DriverMonitoring.AttentionLevel",
+  "new": "Vehicle.Driver.AttentiveProbability"
+ },
+ "110": {
+  "old": "Vehicle.ADAS.DriverMonitoring.IsDrowsy",
+  "new": "Vehicle.CMS.ADAS.DriverMonitoring.IsDrowsy"
+ },
+ "111": {
+  "old": "Vehicle.ADAS.FCW.IsWarning",
+  "new": "Vehicle.CMS.ADAS.FCW.IsWarning"
+ },
+ "112": {
+  "old": "Vehicle.ADAS.FollowingDistance",
+  "new": "Vehicle.CMS.ADAS.FollowingDistance"
+ },
+ "113": {
+  "old": "Vehicle.ADAS.LaneDepartureDetection.IsActive",
+  "new": "Vehicle.ADAS.LaneDepartureDetection.IsEnabled"
+ },
+ "115": {
+  "old": "Vehicle.ADAS.ParkingAssist.Front.Distance",
+  "new": "Vehicle.ADAS.ObstacleDetection.Front.Center.Distance"
+ },
+ "116": {
+  "old": "Vehicle.ADAS.ParkingAssist.IsActive",
+  "new": "Vehicle.CMS.ADAS.ParkingAssist.IsActive"
+ },
+ "117": {
+  "old": "Vehicle.ADAS.ParkingAssist.Rear.Distance",
+  "new": "Vehicle.ADAS.ObstacleDetection.Rear.Center.Distance"
+ },
+ "118": {
+  "old": "Vehicle.ADAS.Safety.HarshAcceleration",
+  "new": "Vehicle.CMS.ADAS.Safety.HarshAcceleration"
+ },
+ "119": {
+  "old": "Vehicle.ADAS.Safety.HarshBraking",
+  "new": "Vehicle.CMS.ADAS.Safety.HarshBraking"
+ },
+ "120": {
+  "old": "Vehicle.ADAS.Safety.HarshTurn",
+  "new": "Vehicle.CMS.ADAS.Safety.HarshTurn"
+ },
+ "121": {
+  "old": "Vehicle.ADAS.Safety.SpeedViolation",
+  "new": "Vehicle.CMS.ADAS.Safety.SpeedViolation"
+ },
+ "122": {
+  "old": "Vehicle.ADAS.SpeedLimit",
+  "new": "Vehicle.CMS.ADAS.SpeedLimit"
+ },
+ "123": {
+  "old": "Vehicle.ADAS.StabilityControl.Active",
+  "new": "Vehicle.ADAS.ESC.IsEnabled"
+ },
+ "124": {
+  "old": "Vehicle.ADAS.TSR.RecognizedSign",
+  "new": "Vehicle.CMS.ADAS.TSR.RecognizedSign"
+ },
+ "125": {
+  "old": "Vehicle.ADAS.TSR.SpeedLimit",
+  "new": "Vehicle.CMS.ADAS.TSR.SpeedLimit"
+ },
+ "126": {
+  "old": "Vehicle.Acceleration",
+  "new": "Vehicle.Acceleration.Longitudinal"
+ },
+ "128": {
+  "old": "Vehicle.Body.Alarm.IsTriggered",
+  "new": "Vehicle.CMS.Body.Alarm.IsTriggered"
+ },
+ "129": {
+  "old": "Vehicle.Body.Alarm.PanicMode",
+  "new": "Vehicle.CMS.Body.Alarm.PanicMode"
+ },
+ "130": {
+  "old": "Vehicle.Body.ChargeDoor.IsOpen",
+  "new": "Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.IsFlapOpen"
+ },
+ "131": {
+  "old": "Vehicle.Body.FuelDoor.IsOpen",
+  "new": "Vehicle.Powertrain.FuelSystem.IsFuelPortFlapOpen"
+ },
+ "133": {
+  "old": "Vehicle.Body.Horn.Active",
+  "new": "Vehicle.Body.Horn.IsActive"
+ },
+ "134": {
+  "old": "Vehicle.Body.KeylessEntry.Proximity",
+  "new": "Vehicle.CMS.Body.KeylessEntry.Proximity"
+ },
+ "138": {
+  "old": "Vehicle.Body.Lights.Hazard.Active",
+  "new": "Vehicle.Body.Lights.Hazard.IsSignaling",
+  "retired_to": "139"
+ },
+ "140": {
+  "old": "Vehicle.Body.Lights.Headlights.Mode",
+  "new": "Vehicle.Body.Lights.LightSwitch"
+ },
+ "141": {
+  "old": "Vehicle.Body.Lights.TurnSignal.Active",
+  "new": "Vehicle.CMS.Body.Lights.TurnSignal.Active"
+ },
+ "142": {
+  "old": "Vehicle.Body.Mirrors.AllFolded",
+  "new": "Vehicle.CMS.Body.Mirrors.AllFolded"
+ },
+ "143": {
+  "old": "Vehicle.Body.Mirrors.Left.IsFolded",
+  "new": "Vehicle.Body.Mirrors.DriverSide.IsFolded"
+ },
+ "144": {
+  "old": "Vehicle.Body.Mirrors.Left.IsHeatingOn",
+  "new": "Vehicle.Body.Mirrors.DriverSide.IsHeatingOn"
+ },
+ "145": {
+  "old": "Vehicle.Body.Mirrors.Right.IsFolded",
+  "new": "Vehicle.Body.Mirrors.PassengerSide.IsFolded"
+ },
+ "146": {
+  "old": "Vehicle.Body.Mirrors.Right.IsHeatingOn",
+  "new": "Vehicle.Body.Mirrors.PassengerSide.IsHeatingOn"
+ },
+ "147": {
+  "old": "Vehicle.Body.Sunroof.Position",
+  "new": "Vehicle.Cabin.Sunroof.Position"
+ },
+ "148": {
+  "old": "Vehicle.Body.Sunroof.Shade.Position",
+  "new": "Vehicle.Cabin.Sunroof.Shade.Position"
+ },
+ "149": {
+  "old": "Vehicle.Body.Trunk.Locked",
+  "new": "Vehicle.Body.Trunk.Rear.IsLocked",
+  "retired_to": "150"
+ },
+ "153": {
+  "old": "Vehicle.Body.Windshield.Front.Wiping.IsWiping",
+  "new": "Vehicle.Body.Windshield.Front.Wiping.System.IsWiping"
+ },
+ "154": {
+  "old": "Vehicle.Body.Windshield.Front.Wiping.Mode",
+  "new": "Vehicle.CMS.Body.Windshield.Front.Wiping.Mode"
+ },
+ "155": {
+  "old": "Vehicle.Body.Windshield.Rear.Wiping.IsWiping",
+  "new": "Vehicle.Body.Windshield.Rear.Wiping.System.IsWiping"
+ },
+ "156": {
+  "old": "Vehicle.Cabin.Door.AllLocked",
+  "new": "Vehicle.CMS.Cabin.Door.AllLocked"
+ },
+ "157": {
+  "old": "Vehicle.Cabin.Door.Row1.Left.IsChildLockActive",
+  "new": "Vehicle.Cabin.Door.Row1.DriverSide.IsChildLockActive"
+ },
+ "158": {
+  "old": "Vehicle.Cabin.Door.Row1.Left.IsLocked",
+  "new": "Vehicle.Cabin.Door.Row1.DriverSide.IsLocked"
+ },
+ "159": {
+  "old": "Vehicle.Cabin.Door.Row1.Left.IsOpen",
+  "new": "Vehicle.Cabin.Door.Row1.DriverSide.IsOpen"
+ },
+ "160": {
+  "old": "Vehicle.Cabin.Door.Row1.Left.Window.Position",
+  "new": "Vehicle.Cabin.Door.Row1.DriverSide.Window.Position"
+ },
+ "161": {
+  "old": "Vehicle.Cabin.Door.Row1.Right.IsChildLockActive",
+  "new": "Vehicle.Cabin.Door.Row1.PassengerSide.IsChildLockActive"
+ },
+ "162": {
+  "old": "Vehicle.Cabin.Door.Row1.Right.IsLocked",
+  "new": "Vehicle.Cabin.Door.Row1.PassengerSide.IsLocked"
+ },
+ "163": {
+  "old": "Vehicle.Cabin.Door.Row1.Right.IsOpen",
+  "new": "Vehicle.Cabin.Door.Row1.PassengerSide.IsOpen"
+ },
+ "164": {
+  "old": "Vehicle.Cabin.Door.Row1.Right.Window.Position",
+  "new": "Vehicle.Cabin.Door.Row1.PassengerSide.Window.Position"
+ },
+ "165": {
+  "old": "Vehicle.Cabin.Door.Row2.Left.IsChildLockActive",
+  "new": "Vehicle.Cabin.Door.Row2.DriverSide.IsChildLockActive"
+ },
+ "166": {
+  "old": "Vehicle.Cabin.Door.Row2.Left.IsLocked",
+  "new": "Vehicle.Cabin.Door.Row2.DriverSide.IsLocked"
+ },
+ "167": {
+  "old": "Vehicle.Cabin.Door.Row2.Left.IsOpen",
+  "new": "Vehicle.Cabin.Door.Row2.DriverSide.IsOpen"
+ },
+ "168": {
+  "old": "Vehicle.Cabin.Door.Row2.Left.Window.Position",
+  "new": "Vehicle.Cabin.Door.Row2.DriverSide.Window.Position"
+ },
+ "169": {
+  "old": "Vehicle.Cabin.Door.Row2.Right.IsChildLockActive",
+  "new": "Vehicle.Cabin.Door.Row2.PassengerSide.IsChildLockActive"
+ },
+ "170": {
+  "old": "Vehicle.Cabin.Door.Row2.Right.IsLocked",
+  "new": "Vehicle.Cabin.Door.Row2.PassengerSide.IsLocked"
+ },
+ "171": {
+  "old": "Vehicle.Cabin.Door.Row2.Right.IsOpen",
+  "new": "Vehicle.Cabin.Door.Row2.PassengerSide.IsOpen"
+ },
+ "172": {
+  "old": "Vehicle.Cabin.Door.Row2.Right.Window.Position",
+  "new": "Vehicle.Cabin.Door.Row2.PassengerSide.Window.Position"
+ },
+ "173": {
+  "old": "Vehicle.Cabin.HVAC.Active",
+  "new": "Vehicle.CMS.Cabin.HVAC.Active"
+ },
+ "174": {
+  "old": "Vehicle.Cabin.HVAC.AmbientAirTemperature",
+  "new": "Vehicle.Cabin.HVAC.AmbientAirTemperature",
+  "retired_to": "175"
+ },
+ "175": {
+  "old": "Vehicle.Cabin.HVAC.CabinTemperature",
+  "new": "Vehicle.Cabin.HVAC.AmbientAirTemperature"
+ },
+ "179": {
+  "old": "Vehicle.Cabin.HVAC.Mode",
+  "new": "Vehicle.CMS.Cabin.HVAC.Mode"
+ },
+ "180": {
+  "old": "Vehicle.Cabin.HVAC.RemotePreconditioning",
+  "new": "Vehicle.CMS.Cabin.HVAC.RemotePreconditioning"
+ },
+ "181": {
+  "old": "Vehicle.Cabin.HVAC.Station.Row1.Left.FanSpeed",
+  "new": "Vehicle.Cabin.HVAC.Station.Row1.Driver.FanSpeed"
+ },
+ "182": {
+  "old": "Vehicle.Cabin.HVAC.Station.Row1.Left.Temperature",
+  "new": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature"
+ },
+ "183": {
+  "old": "Vehicle.Cabin.HVAC.Station.Row1.Right.Temperature",
+  "new": "Vehicle.Cabin.HVAC.Station.Row1.Passenger.Temperature"
+ },
+ "184": {
+  "old": "Vehicle.Cabin.HVAC.TargetTemperature",
+  "new": "Vehicle.CMS.Cabin.HVAC.TargetTemperature"
+ },
+ "185": {
+  "old": "Vehicle.Cabin.Infotainment.Navigation.Active",
+  "new": "Vehicle.CMS.Cabin.Infotainment.Navigation.Active"
+ },
+ "186": {
+  "old": "Vehicle.Cabin.Infotainment.PhoneConnected",
+  "new": "Vehicle.CMS.Cabin.Infotainment.PhoneConnected"
+ },
+ "187": {
+  "old": "Vehicle.Cabin.Lights.AmbientLight.Color",
+  "new": "Vehicle.CMS.Cabin.Lights.AmbientLight.Color"
+ },
+ "188": {
+  "old": "Vehicle.Cabin.Lights.IsGloveBoxOn",
+  "new": "Vehicle.CMS.Cabin.Lights.IsGloveBoxOn"
+ },
+ "189": {
+  "old": "Vehicle.Cabin.Seat.Driver.HeatingLevel",
+  "new": "Vehicle.Cabin.Seat.Row1.DriverSide.HeatingCooling"
+ },
+ "190": {
+  "old": "Vehicle.Cabin.Seat.Row1.Left.Heating",
+  "new": "Vehicle.Cabin.Seat.Row1.DriverSide.HeatingCooling",
+  "retired_to": "189"
+ },
+ "191": {
+  "old": "Vehicle.Cabin.Seat.Row1.Left.Ventilation",
+  "new": "Vehicle.CMS.Cabin.Seat.Row1.Left.Ventilation"
+ },
+ "192": {
+  "old": "Vehicle.Cabin.Seat.Row1.Right.Heating",
+  "new": "Vehicle.Cabin.Seat.Row1.PassengerSide.HeatingCooling"
+ },
+ "193": {
+  "old": "Vehicle.Cabin.Seatbelt.Driver.Fastened",
+  "new": "Vehicle.Cabin.Seat.Row1.DriverSide.IsBelted"
+ },
+ "194": {
+  "old": "Vehicle.Cabin.SteeringWheel.Heating",
+  "new": "Vehicle.Chassis.SteeringWheel.HeatingCooling"
+ },
+ "195": {
+  "old": "Vehicle.Cabin.Windows.AllClosed",
+  "new": "Vehicle.CMS.Cabin.Windows.AllClosed"
+ },
+ "197": {
+  "old": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Temperature",
+  "new": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.AirTemperature"
+ },
+ "198": {
+  "old": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepth"
+ },
+ "200": {
+  "old": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.Temperature",
+  "new": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.AirTemperature"
+ },
+ "201": {
+  "old": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row1.Wheel.Right.Tire.TreadDepth"
+ },
+ "203": {
+  "old": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.Temperature",
+  "new": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.AirTemperature"
+ },
+ "204": {
+  "old": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row2.Wheel.Left.Tire.TreadDepth"
+ },
+ "206": {
+  "old": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.Temperature",
+  "new": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.AirTemperature"
+ },
+ "207": {
+  "old": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.TreadDepth",
+  "new": "Vehicle.CMS.Chassis.Axle.Row2.Wheel.Right.Tire.TreadDepth"
+ },
+ "208": {
+  "old": "Vehicle.Chassis.Brake.AirPressure",
+  "new": "Vehicle.CMS.Chassis.Brake.AirPressure"
+ },
+ "209": {
+  "old": "Vehicle.Chassis.Brake.HydraulicPressure",
+  "new": "Vehicle.CMS.Chassis.Brake.HydraulicPressure"
+ },
+ "210": {
+  "old": "Vehicle.Chassis.ParkingBrake.Active",
+  "new": "Vehicle.Chassis.ParkingBrake.IsEngaged"
+ },
+ "211": {
+  "old": "Vehicle.Chassis.Tire.TemperatureMax",
+  "new": "Vehicle.CMS.Chassis.Tire.TemperatureMax"
+ },
+ "212": {
+  "old": "Vehicle.Connectivity.Bluetooth.PairedDevices",
+  "new": "Vehicle.CMS.Connectivity.Bluetooth.PairedDevices"
+ },
+ "213": {
+  "old": "Vehicle.Connectivity.Cellular.NetworkType",
+  "new": "Vehicle.CMS.Connectivity.Cellular.NetworkType"
+ },
+ "214": {
+  "old": "Vehicle.Connectivity.Cellular.SignalStrength",
+  "new": "Vehicle.CMS.Connectivity.Cellular.SignalStrength"
+ },
+ "215": {
+  "old": "Vehicle.Connectivity.OTA.IsUpdateAvailable",
+  "new": "Vehicle.CMS.Connectivity.OTA.IsUpdateAvailable"
+ },
+ "216": {
+  "old": "Vehicle.Connectivity.OTA.UpdateProgress",
+  "new": "Vehicle.CMS.Connectivity.OTA.UpdateProgress"
+ },
+ "217": {
+  "old": "Vehicle.Connectivity.SoftwareVersion",
+  "new": "Vehicle.CMS.Connectivity.SoftwareVersion"
+ },
+ "218": {
+  "old": "Vehicle.Connectivity.WiFi.Connected",
+  "new": "Vehicle.CMS.Connectivity.WiFi.Connected"
+ },
+ "221": {
+  "old": "Vehicle.Deceleration",
+  "new": "Vehicle.CMS.Deceleration"
+ },
+ "222": {
+  "old": "Vehicle.Diagnostics.DTCActive",
+  "new": "Vehicle.CMS.Diagnostics.DTCActive"
+ },
+ "224": {
+  "old": "Vehicle.Exterior.BarometricPressure",
+  "new": "Vehicle.Exterior.AirPressure"
+ },
+ "226": {
+  "old": "Vehicle.Exterior.LightIntensity",
+  "new": "Vehicle.CMS.Exterior.LightIntensity"
+ },
+ "227": {
+  "old": "Vehicle.Exterior.RainIntensity",
+  "new": "Vehicle.Exterior.PrecipitationIntensity"
+ },
+ "228": {
+  "old": "Vehicle.Fleet.Curfew.EndTime",
+  "new": "Vehicle.CMS.Fleet.Curfew.EndTime"
+ },
+ "229": {
+  "old": "Vehicle.Fleet.Curfew.IsActive",
+  "new": "Vehicle.CMS.Fleet.Curfew.IsActive"
+ },
+ "230": {
+  "old": "Vehicle.Fleet.Curfew.IsViolated",
+  "new": "Vehicle.CMS.Fleet.Curfew.IsViolated"
+ },
+ "231": {
+  "old": "Vehicle.Fleet.Curfew.StartTime",
+  "new": "Vehicle.CMS.Fleet.Curfew.StartTime"
+ },
+ "232": {
+  "old": "Vehicle.Fleet.FindMyVehicle",
+  "new": "Vehicle.CMS.Fleet.FindMyVehicle"
+ },
+ "233": {
+  "old": "Vehicle.Fleet.Geofence.Center.Latitude",
+  "new": "Vehicle.CMS.Fleet.Geofence.Center.Latitude"
+ },
+ "234": {
+  "old": "Vehicle.Fleet.Geofence.Center.Longitude",
+  "new": "Vehicle.CMS.Fleet.Geofence.Center.Longitude"
+ },
+ "235": {
+  "old": "Vehicle.Fleet.Geofence.IsActive",
+  "new": "Vehicle.CMS.Fleet.Geofence.IsActive"
+ },
+ "236": {
+  "old": "Vehicle.Fleet.Geofence.IsViolated",
+  "new": "Vehicle.CMS.Fleet.Geofence.IsViolated"
+ },
+ "237": {
+  "old": "Vehicle.Fleet.Geofence.Radius",
+  "new": "Vehicle.CMS.Fleet.Geofence.Radius"
+ },
+ "238": {
+  "old": "Vehicle.Fleet.Immobilizer.IsActive",
+  "new": "Vehicle.CMS.Fleet.Immobilizer.IsActive"
+ },
+ "239": {
+  "old": "Vehicle.Fleet.SpeedLimit",
+  "new": "Vehicle.CMS.Fleet.SpeedLimit"
+ },
+ "240": {
+  "old": "Vehicle.Fleet.SpeedLimit.IsViolated",
+  "new": "Vehicle.CMS.Fleet.SpeedLimit.IsViolated"
+ },
+ "241": {
+  "old": "Vehicle.Fleet.ValetMode.IsActive",
+  "new": "Vehicle.CMS.Fleet.ValetMode.IsActive"
+ },
+ "242": {
+  "old": "Vehicle.Fleet.ValetMode.SpeedLimit",
+  "new": "Vehicle.CMS.Fleet.ValetMode.SpeedLimit"
+ },
+ "243": {
+  "old": "Vehicle.Odometer",
+  "new": "Vehicle.TraveledDistance"
+ },
+ "244": {
+  "old": "Vehicle.Powertrain.Alternator.Voltage",
+  "new": "Vehicle.CMS.Powertrain.Alternator.Voltage"
+ },
+ "245": {
+  "old": "Vehicle.Powertrain.Battery.HVVoltage",
+  "new": "Vehicle.Powertrain.TractionBattery.CurrentVoltage",
+  "retired_to": "280"
+ },
+ "246": {
+  "old": "Vehicle.Powertrain.Battery.RegenPower",
+  "new": "Vehicle.CMS.Powertrain.Battery.RegenPower"
+ },
+ "247": {
+  "old": "Vehicle.Powertrain.Battery.StateOfCharge",
+  "new": "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+  "retired_to": "276"
+ },
+ "248": {
+  "old": "Vehicle.Powertrain.CombustionEngine.CatalystTemperature",
+  "new": "Vehicle.CMS.Powertrain.CombustionEngine.CatalystTemperature"
+ },
+ "249": {
+  "old": "Vehicle.Powertrain.CombustionEngine.ExhaustGasTemperature",
+  "new": "Vehicle.CMS.Powertrain.CombustionEngine.ExhaustGasTemperature"
+ },
+ "250": {
+  "old": "Vehicle.Powertrain.CombustionEngine.IntakeAirTemperature",
+  "new": "Vehicle.CMS.Powertrain.CombustionEngine.IntakeAirTemperature"
+ },
+ "251": {
+  "old": "Vehicle.Powertrain.CombustionEngine.ThrottlePosition",
+  "new": "Vehicle.Powertrain.CombustionEngine.TPS"
+ },
+ "252": {
+  "old": "Vehicle.Powertrain.CombustionEngine.TurboBoostPressure",
+  "new": "Vehicle.CMS.Powertrain.CombustionEngine.TurboBoostPressure"
+ },
+ "253": {
+  "old": "Vehicle.Powertrain.ElectricMotor.RegenerativeBraking.Level",
+  "new": "Vehicle.CMS.Powertrain.ElectricMotor.RegenerativeBraking.Level"
+ },
+ "254": {
+  "old": "Vehicle.Powertrain.ElectricMotor.Speed",
+  "new": "Vehicle.Powertrain.ElectricMotor.Rear.Speed"
+ },
+ "255": {
+  "old": "Vehicle.Powertrain.ElectricMotor.Temperature",
+  "new": "Vehicle.Powertrain.ElectricMotor.Rear.Temperature"
+ },
+ "256": {
+  "old": "Vehicle.Powertrain.ElectricMotor.Torque",
+  "new": "Vehicle.Powertrain.ElectricMotor.Rear.Torque"
+ },
+ "257": {
+  "old": "Vehicle.Powertrain.Engine.CoolantTemperature",
+  "new": "Vehicle.Powertrain.CombustionEngine.EngineCoolant.Temperature"
+ },
+ "258": {
+  "old": "Vehicle.Powertrain.Engine.HoursTotal",
+  "new": "Vehicle.Powertrain.CombustionEngine.EngineHours"
+ },
+ "259": {
+  "old": "Vehicle.Powertrain.Engine.IdleHoursTotal",
+  "new": "Vehicle.Powertrain.CombustionEngine.IdleHours"
+ },
+ "260": {
+  "old": "Vehicle.Powertrain.Engine.IntakeAirTemperature",
+  "new": "Vehicle.CMS.Powertrain.CombustionEngine.IntakeAirTemperature",
+  "retired_to": "250"
+ },
+ "261": {
+  "old": "Vehicle.Powertrain.FuelSystem.FuelRate",
+  "new": "Vehicle.CMS.Powertrain.FuelSystem.FuelRate"
+ },
+ "262": {
+  "old": "Vehicle.Powertrain.FuelSystem.FuelType",
+  "new": "Vehicle.CMS.Powertrain.FuelSystem.FuelType"
+ },
+ "263": {
+  "old": "Vehicle.Powertrain.FuelSystem.Pressure",
+  "new": "Vehicle.CMS.Powertrain.FuelSystem.Pressure"
+ },
+ "264": {
+  "old": "Vehicle.Powertrain.RemoteStart",
+  "new": "Vehicle.CMS.Powertrain.RemoteStart.IsActive",
+  "retired_to": "265"
+ },
+ "265": {
+  "old": "Vehicle.Powertrain.RemoteStart.IsActive",
+  "new": "Vehicle.CMS.Powertrain.RemoteStart.IsActive"
+ },
+ "267": {
+  "old": "Vehicle.Powertrain.TractionBattery.Charging.ChargeRate",
+  "new": "Vehicle.Powertrain.TractionBattery.CurrentPower"
+ },
+ "268": {
+  "old": "Vehicle.Powertrain.TractionBattery.Charging.ChargeType",
+  "new": "Vehicle.CMS.Powertrain.TractionBattery.Charging.ChargeType"
+ },
+ "270": {
+  "old": "Vehicle.Powertrain.TractionBattery.Charging.ScheduledTime",
+  "new": "Vehicle.CMS.Powertrain.TractionBattery.Charging.ScheduledTime"
+ },
+ "271": {
+  "old": "Vehicle.Powertrain.TractionBattery.Charging.StartStop",
+  "new": "Vehicle.Powertrain.TractionBattery.Charging.StartStopCharging"
+ },
+ "273": {
+  "old": "Vehicle.Powertrain.TractionBattery.Current",
+  "new": "Vehicle.Powertrain.TractionBattery.CurrentCurrent"
+ },
+ "274": {
+  "old": "Vehicle.Powertrain.TractionBattery.EnergyConsumed",
+  "new": "Vehicle.CMS.Powertrain.TractionBattery.EnergyConsumed"
+ },
+ "280": {
+  "old": "Vehicle.Powertrain.TractionBattery.Voltage",
+  "new": "Vehicle.Powertrain.TractionBattery.CurrentVoltage"
+ },
+ "282": {
+  "old": "Vehicle.Powertrain.Transmission.DriveMode",
+  "new": "Vehicle.CMS.Powertrain.Transmission.DriveMode"
+ },
+ "283": {
+  "old": "Vehicle.Powertrain.Transmission.GearPosition",
+  "new": "Vehicle.CMS.Powertrain.Transmission.GearPosition"
+ },
+ "284": {
+  "old": "Vehicle.Powertrain.Type.IsEV",
+  "new": "Vehicle.CMS.Powertrain.Type.IsEV"
+ },
+ "285": {
+  "old": "Vehicle.Safety.Airbag.Warning",
+  "new": "Vehicle.CMS.Safety.Airbag.Warning"
+ },
+ "286": {
+  "old": "Vehicle.Safety.Driver.PhoneUsage",
+  "new": "Vehicle.CMS.Safety.Driver.PhoneUsage"
+ },
+ "287": {
+  "old": "Vehicle.Safety.Driver.SeatbeltViolation",
+  "new": "Vehicle.CMS.Safety.Driver.SeatbeltViolation"
+ },
+ "300": {
+  "old": "Vehicle.Safety.Airbag.SystemStatus",
+  "new": "Vehicle.CMS.Safety.Airbag.Warning",
+  "retired_to": "285"
+ },
+ "301": {
+  "old": "Vehicle.ADAS.ABS.FaultStatus",
+  "new": "Vehicle.ADAS.ABS.IsError"
+ },
+ "302": {
+  "old": "Vehicle.Body.Lights.SystemFault",
+  "new": "Vehicle.CMS.Body.Lights.SystemFault"
+ },
+ "303": {
+  "old": "Vehicle.Chassis.Steering.FaultStatus",
+  "new": "Vehicle.CMS.Chassis.Steering.FaultStatus"
+ },
+ "304": {
+  "old": "Vehicle.Diagnostics.MIL.Status",
+  "new": "Vehicle.CMS.Diagnostics.DTCActive",
+  "retired_to": "222"
+ },
+ "305": {
+  "old": "Vehicle.Powertrain.Engine.MisfireCount",
+  "new": "Vehicle.CMS.Powertrain.Engine.MisfireCount"
+ },
+ "306": {
+  "old": "Vehicle.Powertrain.Engine.FuelMixtureBank1",
+  "new": "Vehicle.CMS.Powertrain.Engine.FuelMixtureBank1"
+ },
+ "307": {
+  "old": "Vehicle.Diagnostics.PCM.FaultStatus",
+  "new": "Vehicle.CMS.Diagnostics.PCM.FaultStatus"
+ },
+ "308": {
+  "old": "Vehicle.Powertrain.Transmission.FaultStatus",
+  "new": "Vehicle.CMS.Powertrain.Transmission.FaultStatus"
+ },
+ "309": {
+  "old": "Vehicle.Chassis.Brake.SystemFault",
+  "new": "Vehicle.CMS.Chassis.Brake.SystemFault"
+ },
+ "310": {
+  "old": "Vehicle.ADAS.TractionControl.FaultStatus",
+  "new": "Vehicle.ADAS.TCS.IsError"
+ },
+ "311": {
+  "old": "Vehicle.Powertrain.Emissions.EVAP.LeakDetected",
+  "new": "Vehicle.CMS.Powertrain.Emissions.EVAP.LeakDetected"
+ },
+ "312": {
+  "old": "Vehicle.Powertrain.Emissions.CatalystEfficiency",
+  "new": "Vehicle.CMS.Powertrain.Emissions.CatalystEfficiency"
+ },
+ "313": {
+  "old": "Vehicle.Diagnostics.PCM.CommStatus",
+  "new": "Vehicle.CMS.Diagnostics.PCM.CommStatus"
+ },
+ "314": {
+  "old": "Vehicle.Diagnostics.ECM.DataValid",
+  "new": "Vehicle.CMS.Diagnostics.ECM.DataValid"
+ },
+ "315": {
+  "old": "Vehicle.Diagnostics.ECU.InternalFault",
+  "new": "Vehicle.CMS.Diagnostics.ECU.InternalFault"
+ },
+ "316": {
+  "old": "Vehicle.Powertrain.MalfunctionStatus",
+  "new": "Vehicle.CMS.Powertrain.MalfunctionStatus"
+ },
+ "317": {
+  "old": "Vehicle.Powertrain.TractionBattery.Charging.FaultStatus",
+  "new": "Vehicle.CMS.Powertrain.TractionBattery.Charging.FaultStatus"
+ },
+ "318": {
+  "old": "Vehicle.Chassis.Axle.Row1.Wheel.Left.WheelSpeedSensor.Fault",
+  "new": "Vehicle.CMS.Chassis.Axle.Row1.Wheel.Left.WheelSpeedSensor.Fault"
+ },
+ "319": {
+  "old": "Vehicle.Chassis.Axle.Row1.Wheel.Right.WheelSpeedSensor.Fault",
+  "new": "Vehicle.CMS.Chassis.Axle.Row1.Wheel.Right.WheelSpeedSensor.Fault"
+ },
+ "320": {
+  "old": "Vehicle.Powertrain.FuelSystem.WaterInFuel",
+  "new": "Vehicle.CMS.Powertrain.FuelSystem.WaterInFuel"
+ },
+ "321": {
+  "old": "Vehicle.Powertrain.Engine.CamshaftSensor.Fault",
+  "new": "Vehicle.CMS.Powertrain.Engine.CamshaftSensor.Fault"
+ },
+ "322": {
+  "old": "Vehicle.Chassis.Trailer.Brake.FaultStatus",
+  "new": "Vehicle.CMS.Chassis.Trailer.Brake.FaultStatus"
+ },
+ "323": {
+  "old": "Vehicle.Chassis.Brake.FluidLevel",
+  "new": "Vehicle.CMS.Chassis.Brake.FluidLevel"
+ },
+ "1350": {
+  "old": "Vehicle.Cms.StoredDataUploadRequest",
+  "new": "Vehicle.CMS.StoredDataUploadRequest"
+ }
+}

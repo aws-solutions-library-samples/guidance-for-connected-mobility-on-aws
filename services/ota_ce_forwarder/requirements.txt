@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# Runtime for services/ota_ce_forwarder (MSK IAM SASL producer, same pins as services/ota).
+kafka-python-ng==2.2.3
+aws-msk-iam-sasl-signer-python==1.0.2

@@ -1,0 +1,53 @@
+[
+  {
+    "campaignId": "MRD-2026-001",
+    "manufacturer": "Meridian Motors",
+    "models": ["Windrose 2022"],
+    "component": "Body: rear liftgate support struts",
+    "summary": "The rear liftgate gas struts may lose pressure over time and fail to hold the liftgate open.",
+    "consequence": "A liftgate that does not stay open can fall and strike a person standing beneath it.",
+    "remedy": "Dealers will replace both liftgate support struts, free of charge.",
+    "receivedDate": "2026-08-14",
+    "affectedVins": [
+      "CSPR0000000000001",
+      "CSPR0000000000007",
+      "CSPR0000000000013",
+      "CSPR0000000000019",
+      "MRDN0000000000013"
+    ]
+  },
+  {
+    "campaignId": "MRD-2026-002",
+    "manufacturer": "Meridian Motors",
+    "models": ["Azimuth 2025"],
+    "component": "Electrical: high-voltage battery coolant pump software",
+    "summary": "The battery coolant pump controller may stop the pump after a low-voltage reset, reducing high-voltage battery cooling.",
+    "consequence": "Reduced cooling can limit propulsion power while driving, increasing the risk of a crash.",
+    "remedy": "Dealers will update the coolant pump controller software, free of charge.",
+    "receivedDate": "2026-09-02",
+    "affectedVins": [
+      "MRDN0000000000001",
+      "MRDN0000000000002",
+      "MRDN0000000000003",
+      "MRDN0000000000004",
+      "MRDN0000000000015",
+      "CSPR0000000000003",
+      "CSPR0000000000004"
+    ]
+  },
+  {
+    "campaignId": "MRD-2026-003",
+    "manufacturer": "Meridian Motors",
+    "models": ["Trailwind 2025"],
+    "component": "Seat belts: front seat belt pretensioner",
+    "summary": "The driver-side seat belt pretensioner may have been assembled without its retaining clip.",
+    "consequence": "A pretensioner that does not deploy as designed increases the risk of injury in a crash.",
+    "remedy": "Dealers will inspect the pretensioner and replace the seat belt assembly as needed, free of charge.",
+    "receivedDate": "2026-09-21",
+    "affectedVins": [
+      "CSPR0000000000002",
+      "CSPR0000000000008",
+      "CSPR0000000000014"
+    ]
+  }
+]

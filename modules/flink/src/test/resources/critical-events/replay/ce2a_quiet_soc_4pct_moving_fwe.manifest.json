@@ -1,0 +1,52 @@
+{
+  "base_profile": "ce2a_quiet_soc_4pct_moving",
+  "compressed": true,
+  "expect_none": [
+    "EVT_RUNNING_DRY"
+  ],
+  "powertrain": "EV",
+  "profile": "ce2a_quiet_soc_4pct_moving_fwe",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolant_temp": {
+        "max_60s_slide_f": 17.8,
+        "max_60s_window": 16.6,
+        "overall": 13.0947
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.1,
+        "overall": 0.0211
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.1,
+        "max_60s_window": 0.05,
+        "overall": 0.0211
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.1,
+        "max_60s_window": 0.05,
+        "overall": -0.0211
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": -0.0211
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tire_temp_max": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.25,
+        "overall": 0.0
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 20,
+  "scenario": "quiet_soc_4pct_moving",
+  "seed": 325,
+  "variant": "fwe"
+}

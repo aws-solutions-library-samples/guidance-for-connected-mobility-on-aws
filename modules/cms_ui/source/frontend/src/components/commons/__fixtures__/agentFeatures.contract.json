@@ -1,0 +1,27 @@
+{
+  "bufferAboveOne": false,
+  "features": {
+    "condition_based_fetch": true,
+    "custom_function_examples": true,
+    "include_active_dtcs": true,
+    "named_signal_interface": true,
+    "obd_pids": true,
+    "someip_collection": true,
+    "store_and_forward": true,
+    "uds_dtc_fetch": true,
+    "upload_on_request": true
+  },
+  "fetch": {
+    "min_trigger_interval_ms": 5000
+  },
+  "reasons": {
+    "bufferAboveOne": "this deployment does not store multi-sample uploads",
+    "include_active_dtcs_lake": "collectionScheme.diagnosticsMode SEND_ACTIVE_DTCS requires the sample lake (deploy with FWE_LAKE_ENABLED=true)"
+  },
+  "sampleBufferCap": 3000,
+  "storeAndForward": {
+    "maxCarBytes": 524288000,
+    "maxPartitionBytes": 104857600,
+    "maxTimeToLiveSeconds": 2592000
+  }
+}

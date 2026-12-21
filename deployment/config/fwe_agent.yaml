@@ -1,0 +1,41 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+# FWE agent feature flags for this deployment.
+# See spec 2026-12-02-fwe-campaign-expressiveness § D12.
+#
+# JSON copies live at services/data_processing/lambda/fwe_agent.json and services/commands/fwe_agent.json
+# (kept in sync by deployment/scripts/sync_fwe_agent_config.py).
+#
+# Each feature shipped off and was switched on once its prerequisites in § D9 were met; the comment on each line
+# says when. Set one false to make the data-processing or commands API refuse what uses it.
+features:
+  custom_function_examples: true      # math + multi_rising_edge_trigger (on since 2a's deploy step 5, 2026-12-05)
+  named_signal_interface: true        # trigger names reach the upload (F20; on since 2a's deploy step 5)
+  store_and_forward: true             # 2a Group 11 step 6.4 (2026-12-08): 2e's agent v0.5.1 is live and 2b's late-upload routing is on main
+  # Stage 4 features (spec 2026-12-02-fwe-edge-interfaces § D9)
+  obd_pids: true                      # stage 4 step 6.1 (2026-12-08): the simulated OBD ECU is live
+  include_active_dtcs: true           # stage 4 step 6.1 (2026-12-08): needs obd_pids; lake writer v4 infers the clear
+  uds_dtc_fetch: true                 # CMS's --with-uds-dtc-example build registers DTC_QUERY
+  condition_based_fetch: true         # stage 4 step 8.4 (deploy-plan-g11): v0.5.2 agent with minFetchTriggerIntervalMs=5000 is live
+  upload_on_request: true             # stage 4 step 7 (2026-12-08): 2a's store and forward is live
+  someip_collection: true             # stage 4 step 8.4 (deploy-plan-g11): v0.5.2 agent with SOME/IP support is live
+  someip_commands: true               # stage 4 step 9.6 (deploy-plan-g11): commands Lambdas carry Group 12; rows 1331-1337 are live
+# Minimum fetch trigger interval this deployment's agent image carries (D5).  Must equal
+# the value the Dockerfile bakes into staticConfig.internalParameters.minFetchTriggerIntervalMs.
+# A value below 5000 is a warning (the validator still accepts it; set condition_based_fetch false to block use).
+fetch:
+  min_trigger_interval_ms: 5000
+# Upload-on-request hold time settings (D6).  default_hold_seconds must be in [60, max_hold_seconds].
+upload_on_request:
+  default_hold_seconds: 600
+  max_hold_seconds: 3600
+store_and_forward:
+  max_partition_bytes: 104857600      # CMS cap per partition (100 MB)
+  max_car_bytes: 524288000            # CMS cap per car (500 MB)
+  forward_records_per_s: 10           # 2e writes this into the agent config
+  # CMS cap on the minimumTimeToLive a partition may ask for (30 days). FWE deletes expired data only when the
+  # car's campaign set changes or the agent starts, so stored data can be older; 2b's lake writer adds its
+  # plausibility slack to this cap and sends older samples to sample_errors.
+  # Changing it: regenerate fwe_agent.json (sync_fwe_agent_config.py), update the Java default and the four
+  # partition-ttl-cap-* vectors (both pinned by tests), and keep cap + 2b's slack within 2b's 2-year limit (2b's synth checks).
+  max_time_to_live_seconds: 2592000

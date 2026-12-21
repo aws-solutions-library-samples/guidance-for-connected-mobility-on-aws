@@ -1,0 +1,321 @@
+{
+  "coverage": {
+    "status": 200,
+    "body": {
+      "product_id": "charging-sessions-v1",
+      "funnel": {
+        "enrolled": 3,
+        "granted": 2,
+        "consented": 2,
+        "delivered": 2,
+        "records_delivered": 3
+      },
+      "withheld": [
+        {
+          "reason": "not_granted",
+          "count": 1,
+          "vins": [
+            "MRDN0000001000005"
+          ]
+        },
+        {
+          "reason": "no_consent",
+          "count": 1,
+          "vins": [
+            "MRDN0000001000004"
+          ]
+        }
+      ],
+      "window": {
+        "start": "2026-11-09",
+        "end": "2026-11-15"
+      }
+    }
+  },
+  "delivery": {
+    "status": 200,
+    "body": {
+      "subscriptions": [
+        {
+          "subscription_id": "sub-00001",
+          "subscriber_label": "Acme Fleet Platform",
+          "recipient_category": "fleet_platform",
+          "tier": null,
+          "schema_version": null,
+          "terms_version": null,
+          "terms_accepted_at": null,
+          "vehicle_scope_count": 3,
+          "days": [
+            {
+              "date": "2026-11-09",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-10",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-11",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-12",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-13",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-14",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-15",
+              "delivered": 1,
+              "withheld": {
+                "no_consent": 1,
+                "not_granted": 1
+              }
+            }
+          ],
+          "last_pull_at": "2026-11-15T11:00:00.000Z"
+        },
+        {
+          "subscription_id": "sub-bare-0003",
+          "subscriber_label": null,
+          "recipient_category": null,
+          "tier": null,
+          "schema_version": null,
+          "terms_version": null,
+          "terms_accepted_at": null,
+          "vehicle_scope_count": 0,
+          "days": [
+            {
+              "date": "2026-11-09",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-10",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-11",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-12",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-13",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-14",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-15",
+              "delivered": 0,
+              "withheld": {}
+            }
+          ],
+          "last_pull_at": null
+        },
+        {
+          "subscription_id": "sub-with-terms",
+          "subscriber_label": "Partner Insurer",
+          "recipient_category": "insurer",
+          "tier": "Premium",
+          "schema_version": "1.0.0",
+          "terms_version": "v2.0",
+          "terms_accepted_at": "2026-11-02T00:00:00.000Z",
+          "vehicle_scope_count": 2,
+          "days": [
+            {
+              "date": "2026-11-09",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-10",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-11",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-12",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-13",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-14",
+              "delivered": 0,
+              "withheld": {}
+            },
+            {
+              "date": "2026-11-15",
+              "delivered": 2,
+              "withheld": {}
+            }
+          ],
+          "last_pull_at": "2026-11-15T10:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "consent_coverage": {
+    "status": 200,
+    "body": {
+      "purposes": [
+        {
+          "purpose": "fleet_operations",
+          "valid": 0,
+          "revoked": 0,
+          "never_asked": 3
+        },
+        {
+          "purpose": "insurance",
+          "valid": 0,
+          "revoked": 0,
+          "never_asked": 3
+        },
+        {
+          "purpose": "energy_and_charging",
+          "valid": 2,
+          "revoked": 1,
+          "never_asked": 0
+        },
+        {
+          "purpose": "service_and_repair",
+          "valid": 0,
+          "revoked": 0,
+          "never_asked": 3
+        },
+        {
+          "purpose": "mapping",
+          "valid": 0,
+          "revoked": 0,
+          "never_asked": 3
+        }
+      ]
+    }
+  },
+  "consent_vehicle_owner": {
+    "status": 200,
+    "body": {
+      "vin": "MRDN0000001000006",
+      "subject_type": "owner",
+      "records": [
+        {
+          "purpose": "energy_and_charging",
+          "state": "revoked",
+          "explicit": true,
+          "channel": "companion_app",
+          "notice_version": "v1.0",
+          "granted_at": "2026-11-10T10:00:00.000Z",
+          "revoked_at": "2026-11-12T10:00:00.000Z"
+        }
+      ],
+      "history": [
+        {
+          "purpose": "energy_and_charging",
+          "event": "revoked",
+          "channel": "companion_app",
+          "notice_version": "v1.0",
+          "explicit": true,
+          "at": "2026-11-12T10:00:00.000Z"
+        },
+        {
+          "purpose": "energy_and_charging",
+          "event": "granted",
+          "channel": "companion_app",
+          "notice_version": "v1.0",
+          "explicit": true,
+          "at": "2026-11-10T10:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "consent_vehicle_fleet": {
+    "status": 200,
+    "body": {
+      "vin": "MRDN0000001000004",
+      "subject_type": "fleet_customer",
+      "records": [
+        {
+          "purpose": "energy_and_charging",
+          "state": "granted",
+          "explicit": true,
+          "channel": "fleet_agreement",
+          "notice_version": "v1.0",
+          "granted_at": "2026-11-01T00:00:00.000Z",
+          "revoked_at": null
+        }
+      ],
+      "history": []
+    }
+  },
+  "consent_requests": {
+    "status": 200,
+    "body": {
+      "requests": [
+        {
+          "dsr_id": "dsr-contract-002",
+          "request_type": "deletion",
+          "regime": "gdpr",
+          "received_at": "2026-11-05T12:00:00.000Z",
+          "due_at": "2026-12-05T12:00:00.000Z",
+          "state": "in_progress",
+          "overdue": false
+        },
+        {
+          "dsr_id": "dsr-contract-001",
+          "request_type": "access",
+          "regime": "ccpa",
+          "received_at": "2026-09-26T12:00:00.000Z",
+          "due_at": "2026-11-10T12:00:00.000Z",
+          "state": "received",
+          "overdue": true
+        },
+        {
+          "dsr_id": "dsr-contract-003",
+          "request_type": "opt_out_of_sharing",
+          "regime": "ccpa",
+          "received_at": "2026-09-16T12:00:00.000Z",
+          "due_at": "2026-10-31T12:00:00.000Z",
+          "state": "completed",
+          "overdue": false
+        }
+      ]
+    }
+  },
+  "forbidden": {
+    "status": 403,
+    "body": {
+      "error": "Forbidden"
+    }
+  }
+}

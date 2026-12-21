@@ -1,0 +1,8 @@
+# tests/e2e/.venv: the clean-deploy harness's tests_e2e phase
+# (deployment/scripts/provision_e2e_venv.sh creates the venv and installs these every run).
+# Transitive dependencies are pinned in constraints.txt.
+-c constraints.txt
+boto3==1.42.51
+pytest==9.0.3
+requests==2.34.2
+PyYAML==6.0.3

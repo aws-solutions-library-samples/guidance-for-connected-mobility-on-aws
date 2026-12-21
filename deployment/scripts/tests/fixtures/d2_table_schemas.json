@@ -1,0 +1,380 @@
+{
+  "cms-staging-storage-vehicle-snapshot": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-telemetry": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ],
+      [
+        "timestamp",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-dtc-history": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ],
+      [
+        "timestamp",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-service-history": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ],
+      [
+        "serviceDate",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-charging-sessions": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ],
+      [
+        "sessionStartTime",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-record-coverage": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ],
+      [
+        "coverageKey",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-safety-events-latest": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-maintenance-alerts-latest": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-vehicle-certificates": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-live-plan": {
+    "keys": [
+      [
+        "planDate",
+        "HASH"
+      ],
+      [
+        "sk",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-fleet-enrollment": {
+    "keys": [
+      [
+        "PK",
+        "HASH"
+      ],
+      [
+        "SK",
+        "RANGE"
+      ]
+    ],
+    "gsis": {
+      "vehicleId-index": [
+        [
+          "vehicleId",
+          "HASH"
+        ],
+        [
+          "fleetId",
+          "RANGE"
+        ]
+      ]
+    }
+  },
+  "cms-staging-storage-vehicles": {
+    "keys": [
+      [
+        "vehicleId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "vin-index": [
+        [
+          "vin",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "cms-staging-storage-trips": {
+    "keys": [
+      [
+        "tripId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "vehicleId-index": [
+        [
+          "vehicleId",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "cms-staging-storage-safety-events": {
+    "keys": [
+      [
+        "eventId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "vehicleId-index": [
+        [
+          "vehicleId",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "cms-staging-storage-maintenance-alerts": {
+    "keys": [
+      [
+        "alertId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "vehicleId-index": [
+        [
+          "vehicleId",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "cms-staging-storage-maintenance-alerts-counted": {
+    "keys": [
+      [
+        "alertId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-drivers": {
+    "keys": [
+      [
+        "driverId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-pm-plans": {
+    "keys": [
+      [
+        "fleetId",
+        "HASH"
+      ],
+      [
+        "planId",
+        "RANGE"
+      ]
+    ],
+    "gsis": {}
+  },
+  "cms-staging-storage-geofences": {
+    "keys": [
+      [
+        "geofenceId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "vehicleId-index": [
+        [
+          "vehicleId",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "cms-staging-storage-commands": {
+    "keys": [
+      [
+        "commandId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "vehicleId-index": [
+        [
+          "vehicleId",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "vsa-staging-avx-findings": {
+    "keys": [
+      [
+        "finding_id",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "by_vehicle": [
+        [
+          "vehicle_id",
+          "HASH"
+        ]
+      ],
+      "by_vin": [
+        [
+          "vin",
+          "HASH"
+        ]
+      ]
+    }
+  },
+  "vsa-staging-rsa-dispatch": {
+    "keys": [
+      [
+        "dispatchId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "status-createdAt-index": [
+        [
+          "status",
+          "HASH"
+        ],
+        [
+          "createdAt",
+          "RANGE"
+        ]
+      ]
+    }
+  },
+  "vsa-staging-triage-decisions": {
+    "keys": [
+      [
+        "sessionId",
+        "HASH"
+      ]
+    ],
+    "gsis": {}
+  },
+  "dms-staging-telematics-events": {
+    "keys": [
+      [
+        "vehicle_vin",
+        "HASH"
+      ],
+      [
+        "event_ts",
+        "RANGE"
+      ]
+    ],
+    "gsis": {
+      "dealer-fresh-index": [
+        [
+          "dealer_id",
+          "HASH"
+        ],
+        [
+          "event_ts",
+          "RANGE"
+        ]
+      ],
+      "dtc-index": [
+        [
+          "dtc_code",
+          "HASH"
+        ],
+        [
+          "event_ts",
+          "RANGE"
+        ]
+      ]
+    }
+  },
+  "cms-staging-campaigns": {
+    "keys": [
+      [
+        "campaignId",
+        "HASH"
+      ]
+    ],
+    "gsis": {
+      "sourceFleetId-index": [
+        [
+          "sourceFleetId",
+          "HASH"
+        ]
+      ],
+      "targetArn-index": [
+        [
+          "targetArn",
+          "HASH"
+        ]
+      ],
+      "status-index": [
+        [
+          "status",
+          "HASH"
+        ]
+      ]
+    }
+  }
+}

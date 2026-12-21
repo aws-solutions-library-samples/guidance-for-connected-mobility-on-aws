@@ -1,0 +1,16 @@
+# Constraints for the deploy venv (prompt 370, p368 security follow-on S3): the transitive dependencies of the CDK
+# packages pinned in requirements.txt, at the versions deployment/.venv ran on 2026-12-16 (aws-cdk-lib 2.272.0).
+# requirements.txt applies this file with `-c constraints.txt`; a constraint pins a package only if something
+# installs it. scripts/check_cdk_pin.py checks every line here against the venv, beside the three CDK pins, and
+# deployment/scripts/tests/test_check_cdk_pin.py checks this list covers the CDK packages' dependency closure.
+# Change it with the CDK pin: install the new pins, then list the closure again (the test names what is missing).
+attrs==25.3.0
+aws-cdk.asset-awscli-v1==2.2.292
+aws-cdk.asset-node-proxy-agent-v6==2.1.2
+aws-cdk.cloud-assembly-schema==54.26.0
+cattrs==25.2.0
+publication==0.0.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+typeguard==2.13.3
+typing_extensions==4.15.0

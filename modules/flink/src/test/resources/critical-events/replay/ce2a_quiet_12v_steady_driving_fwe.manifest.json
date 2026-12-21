@@ -1,0 +1,53 @@
+{
+  "base_profile": "ce2a_quiet_12v_steady_driving",
+  "compressed": true,
+  "expect_none": [
+    "EVT_CHARGING_FAILED",
+    "EVT_12V_LOW_PARKED"
+  ],
+  "powertrain": "ICE",
+  "profile": "ce2a_quiet_12v_steady_driving_fwe",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolant_temp": {
+        "max_60s_slide_f": 16.5,
+        "max_60s_window": 16.2,
+        "overall": 9.2103
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.05,
+        "overall": 0.0
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.125,
+        "overall": 0.0
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": -0.0103
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": 0.0
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tire_temp_max": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.75,
+        "overall": 0.0
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 40,
+  "scenario": "quiet_12v_steady_driving",
+  "seed": 324,
+  "variant": "fwe"
+}

@@ -1,0 +1,3325 @@
+[
+  {
+    "category": {
+      "S": "commercial"
+    },
+    "condition_type": {
+      "S": "threshold"
+    },
+    "description": {
+      "S": "Excessive engine idle detected \u2014 exceeds fleet policy idle threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "commercial.excessive_idle"
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "1800"
+    },
+    "trigger_signal": {
+      "S": "TotalEngineTimeIdle"
+    }
+  },
+  {
+    "category": {
+      "S": "commercial"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Power take-off (PTO) engaged \u2014 equipment operating from vehicle drive system"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "commercial.power_take_off_engaged"
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "PowerTakeOffStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Brake system fault \u2014 stop driving, do not operate vehicle"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C1234"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.brake_system_fault"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "brake_system_fault"
+        },
+        {
+          "S": "brake_fault_active"
+        },
+        {
+          "S": "brakeAirPress"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "BrakeSystemStatus"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.617982+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Brake pad wear exceeding threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C1213"
+    },
+    "dtc_code_promoted_at": {
+      "S": "2026-05-04T15:21:15.381777Z"
+    },
+    "dtc_code_source": {
+      "S": "promoted-2026-05-04"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.brake_wear"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "brake_wear"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "80"
+    },
+    "trigger_signal": {
+      "S": "BrakeWear"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Camshaft position sensor circuit fault \u2014 engine stall risk"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0340"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.camshaft_sensor_fault"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "camshaft_sensor_fault"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "CamshaftSensorStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Catalytic converter efficiency below threshold \u2014 emissions issue"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0420"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.catalyst_efficiency_low"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "catalyst_efficiency"
+        },
+        {
+          "S": "catalyst_temp"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "85"
+    },
+    "trigger_signal": {
+      "S": "CatalystEfficiency"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Charging system fault \u2014 alternator or belt issue detected"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0620"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.charge_system_fault"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "charge_system_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "ChargeSystemStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Check engine / malfunction indicator lamp illuminated"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0001"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.check_engine_light"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "dtc_codes_active"
+        },
+        {
+          "S": "diagDTCActive"
+        },
+        {
+          "S": "diagnosticsDTCActive"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "0"
+    },
+    "trigger_signal": {
+      "S": "MILStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Engine coolant critically overheated \u2014 stop driving, let engine cool"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0217"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.coolant_critical_overheat"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "coolant_temp"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "257"
+    },
+    "trigger_signal": {
+      "S": "CoolantTemp"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Diesel exhaust fluid (DEF/AdBlue) level critically low"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P205B"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.def_level_low"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "def_level"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "10"
+    },
+    "trigger_signal": {
+      "S": "DEFLevel"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "ECU internal diagnostic flag set \u2014 monitor only"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "B1000"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.ecu_internal_flag"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "ecu_internal_flag"
+        }
+      ]
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "ECUInternalStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Severe engine misfire \u2014 catalytic converter damage imminent"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0300"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.engine_misfire_severe"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "misfire_count"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "50"
+    },
+    "trigger_signal": {
+      "S": "MisfireCount"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.597803+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Engine RPM exceeding safe limit"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0219"
+    },
+    "dtc_code_promoted_at": {
+      "S": "2026-05-04T15:21:15.381777Z"
+    },
+    "dtc_code_source": {
+      "S": "promoted-2026-05-04"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.engine_overspeed"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "engineRPM"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "6500"
+    },
+    "trigger_signal": {
+      "S": "EngineRPM"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "EV high-voltage battery thermal event \u2014 stop driving immediately, evacuate"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0A80"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.ev_battery_thermal_event"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "ev_battery_temp_max"
+        },
+        {
+          "S": "battTempMax"
+        },
+        {
+          "S": "battery_temp_max"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "60"
+    },
+    "trigger_signal": {
+      "S": "BatteryTempMax"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.934895+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Air filter life remaining below threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.filter_replacement"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "filter_life"
+        }
+      ]
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "10"
+    },
+    "trigger_signal": {
+      "S": "FilterLife"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "One tire has lost pressure \u2014 pull over safely"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C2206"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.flat_tire"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "tire_fl"
+        },
+        {
+          "S": "tire_fr"
+        },
+        {
+          "S": "tire_rl"
+        },
+        {
+          "S": "tire_rr"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "15"
+    },
+    "trigger_signal": {
+      "S": "TirePressure"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:28.032735+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Engine temperature critically high"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.high_engine_temp"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "engineTemp"
+        },
+        {
+          "S": "eng_temp"
+        },
+        {
+          "S": "powertrainEngineCoolantTemp"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "110"
+    },
+    "trigger_signal": {
+      "S": "EngineTemp"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Invalid data received from ECM \u2014 intermittent comm issue"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "U0401"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.invalid_data_from_ecm"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "ecm_data_valid"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "0"
+    },
+    "trigger_signal": {
+      "S": "ECMDataValid"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Air/fuel mixture too lean on bank 1 \u2014 reduced fuel economy"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0171"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.lean_fuel_mixture"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "fuel_mixture_bank1"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "14"
+    },
+    "trigger_signal": {
+      "S": "FuelMixtureBank1"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Lost communication with powertrain control module"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "U0100"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.lost_comm_pcm"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "pcm_comm_status"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "0"
+    },
+    "trigger_signal": {
+      "S": "PCMCommStatus"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.896419+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Battery voltage below safe threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.low_battery"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "batteryVoltage"
+        },
+        {
+          "S": "volt"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "12"
+    },
+    "trigger_signal": {
+      "S": "BatteryVoltage"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Brake fluid low \u2014 limited driving until serviced"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C1241"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.low_brake_fluid"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "brake_fluid_level"
+        },
+        {
+          "S": "brakeHydPress"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "20"
+    },
+    "trigger_signal": {
+      "S": "BrakeFluidLevel"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.356149+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Fuel level critically low"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0461"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.low_fuel"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "fuelLevel"
+        },
+        {
+          "S": "fuel_level"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "5"
+    },
+    "trigger_signal": {
+      "S": "FuelLevel"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.375736+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Engine oil pressure below safe threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0520"
+    },
+    "dtc_code_promoted_at": {
+      "S": "2026-05-04T15:21:15.381777Z"
+    },
+    "dtc_code_source": {
+      "S": "promoted-2026-05-04"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.low_oil_pressure"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "oilPressure"
+        },
+        {
+          "S": "oil_press"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "20"
+    },
+    "trigger_signal": {
+      "S": "OilPressure"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:28.110876+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Oil life remaining below threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.oil_life_low"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "oil_life"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "10"
+    },
+    "trigger_signal": {
+      "S": "OilLife"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Powertrain control module processor fault \u2014 may cause stalling"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0606"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.pcm_processor_fault"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "pcm_fault_active"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "PCMStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Powertrain malfunction indicator \u2014 reduced performance mode active"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0607"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.powertrain_malfunction"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "powertrain_malfunction"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "PowertrainMalfunctionStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Small evaporative emissions leak detected"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0442"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.small_evap_leak"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "evap_leak_detected"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "EvapLeakDetected"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "System voltage slightly low \u2014 alternator degrading"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0562"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.system_voltage_low_minor"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "batteryVoltage"
+        },
+        {
+          "S": "volt"
+        }
+      ]
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "12.4"
+    },
+    "trigger_signal": {
+      "S": "BatteryVoltage"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.795861+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Thermal runaway detected \u2014 engine compartment fire risk, exit vehicle immediately"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "B0001_FIRE"
+    },
+    "duration_ms": {
+      "N": "0"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.thermal_runaway"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "coolant_temp"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "280"
+    },
+    "trigger_signal": {
+      "S": "CoolantTemp"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:28.012409+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Tire pressure below safe threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.tire_pressure"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "tire_pressure_fl"
+        },
+        {
+          "S": "tire_pressure_fr"
+        },
+        {
+          "S": "tpmsFlPress"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "28"
+    },
+    "trigger_signal": {
+      "S": "TirePressureFL"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.479249+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Tire tread depth below safe minimum"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.tire_tread_low"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "tire_tread_fl"
+        },
+        {
+          "S": "ltTireTread"
+        },
+        {
+          "S": "rtTireTread"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "3"
+    },
+    "trigger_signal": {
+      "S": "TireTreadFL"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Traction control / stability system disabled \u2014 reduced safety at speed"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C1201"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.traction_control_fault"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "traction_control_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "TractionControlStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Trailer brake connection lost or disconnected"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C0091"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.trailer_brake_disconnected"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "trailer_brake_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "0"
+    },
+    "trigger_signal": {
+      "S": "TrailerBrakeStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Transmission failure with limp mode \u2014 stop driving, tow required"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0700"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.transmission_failure"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "transmission_fault_active"
+        },
+        {
+          "S": "transDriveMode"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "TransmissionStatus"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.558990+00:00"
+    },
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Turbo/supercharger underboost \u2014 reduced power, continue with caution"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0299"
+    },
+    "duration_ms": {
+      "N": "0"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.turbo_underboost"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "turbo_boost"
+        },
+        {
+          "S": "turboBoost"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "5"
+    },
+    "trigger_signal": {
+      "S": "TurboBoost"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Windshield washer fluid level critically low"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.washer_fluid_low"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "washer_fluid_level"
+        },
+        {
+          "S": "washerFluid"
+        }
+      ]
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "10"
+    },
+    "trigger_signal": {
+      "S": "WasherFluidLevel"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Water detected in fuel system \u2014 drain before operation"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "P0093"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.water_in_fuel"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "water_in_fuel"
+        }
+      ]
+    },
+    "requires_engine": {
+      "BOOL": true
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "WaterInFuelStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Left-front wheel speed sensor circuit issue \u2014 ABS degraded"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C0035"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.wheel_speed_sensor_lf"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "wheel_speed_sensor_lf_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "WheelSpeedSensorLF"
+    }
+  },
+  {
+    "category": {
+      "S": "maintenance"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Right-front wheel speed sensor circuit issue \u2014 ABS degraded"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C0040"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "maintenance.wheel_speed_sensor_rf"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "wheel_speed_sensor_rf_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "WheelSpeedSensorRF"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.756741+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Automatic Emergency Braking activated"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.aeb_activation"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "aeb_act"
+        }
+      ]
+    },
+    "scheme_name": {
+      "S": "cms-safety-aeb-activation"
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "signal_id": {
+      "N": "44"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "AEBActivation"
+    }
+  },
+  {
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Airbag / supplemental restraint system fault \u2014 do not disable airbags"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "B0001"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.airbag_warning"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "airbag_warn"
+        },
+        {
+          "S": "safetyAirbag"
+        },
+        {
+          "S": "driverAirbagWarning"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "AirbagSystemStatus"
+    }
+  },
+  {
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Anti-lock braking system fault \u2014 braking distances may increase"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.antilock_brake_fault"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "abs_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "ABSFaultStatus"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.776231+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Collision detected \u2014 driver may be injured, stay in vehicle and call emergency services"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "U3000_CRASH"
+    },
+    "duration_ms": {
+      "N": "0"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.collision_detected"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "forward_collision_warning"
+        },
+        {
+          "S": "ForwardCollisionWarning"
+        }
+      ]
+    },
+    "severity": {
+      "N": "4"
+    },
+    "severity_hint": {
+      "S": "P0"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "ForwardCollisionWarning"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.835974+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "composite_condition": {
+      "M": {
+        "conditions": {
+          "L": [
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "lateral_g"
+                    },
+                    {
+                      "S": "LateralG"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "lateral_g"
+                },
+                "value": {
+                  "N": "1"
+                }
+              }
+            },
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "speed"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "speed"
+                },
+                "value": {
+                  "N": "60"
+                }
+              }
+            }
+          ]
+        },
+        "logic": {
+          "S": "AND"
+        }
+      }
+    },
+    "condition_type": {
+      "S": "composite"
+    },
+    "description": {
+      "S": "Erratic steering pattern indicating driver fatigue"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "duration_ms": {
+      "N": "30000"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.drowsy_driving"
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "signal_id": {
+      "N": "76"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "LateralG"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.877106+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "threshold"
+    },
+    "description": {
+      "S": "Electronic Stability Control activated"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.esc_activation"
+    },
+    "scheme_name": {
+      "S": "cms-safety-esc-activation"
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "signal_id": {
+      "N": "46"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "0"
+    },
+    "trigger_signal": {
+      "S": "ESCActivation"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.676817+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Sudden hard acceleration event"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.harsh_acceleration"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "acceleration"
+        }
+      ]
+    },
+    "scheme_name": {
+      "S": "cms-safety-harsh-accel"
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "signal_id": {
+      "N": "41"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "3.5"
+    },
+    "trigger_signal": {
+      "S": "HarshAcceleration"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.915858+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Sudden hard braking event"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.harsh_braking"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "deceleration"
+        }
+      ]
+    },
+    "scheme_name": {
+      "S": "cms-safety-harsh-braking"
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "signal_id": {
+      "N": "40"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "-3.9"
+    },
+    "trigger_signal": {
+      "S": "HarshBraking"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.458296+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Aggressive cornering / harsh turn"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.harsh_cornering"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "harsh_turn"
+        }
+      ]
+    },
+    "scheme_name": {
+      "S": "cms-safety-harsh-cornering"
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "signal_id": {
+      "N": "42"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "4.4"
+    },
+    "trigger_signal": {
+      "S": "HarshTurn"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.537876+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Unintended lane departure (lane-departure warning)"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.lane_departure"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "lane_departure_warn"
+        },
+        {
+          "S": "laneDepartureWarning"
+        }
+      ]
+    },
+    "scheme_name": {
+      "S": "cms-safety-lane-departure"
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "signal_id": {
+      "N": "114"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "LaneDepartureWarning"
+    }
+  },
+  {
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Exterior lighting system failure \u2014 headlight, brake light, or turn signal out"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "B1004"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.lighting_system_failure"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "lighting_system_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "LightingSystemStatus"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.312527+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "composite_condition": {
+      "M": {
+        "conditions": {
+          "L": [
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "phone_use"
+                    },
+                    {
+                      "S": "driverPhoneUsage"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": "="
+                },
+                "signal": {
+                  "S": "phone_use"
+                },
+                "value": {
+                  "N": "1"
+                }
+              }
+            },
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "speed"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "speed"
+                },
+                "value": {
+                  "N": "5"
+                }
+              }
+            }
+          ]
+        },
+        "logic": {
+          "S": "AND"
+        }
+      }
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Phone usage while driving"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "duration_ms": {
+      "N": "10000"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.phone_usage"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "phone_use"
+        },
+        {
+          "S": "driverPhoneUsage"
+        }
+      ]
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "signal_id": {
+      "N": "50"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "PhoneUsage"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.856391+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "composite_condition": {
+      "M": {
+        "conditions": {
+          "L": [
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "seatbelt_violation"
+                    },
+                    {
+                      "S": "SeatbeltViolation"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": "="
+                },
+                "signal": {
+                  "S": "seatbelt_violation"
+                },
+                "value": {
+                  "N": "1"
+                }
+              }
+            },
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "speed"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "speed"
+                },
+                "value": {
+                  "N": "5"
+                }
+              }
+            }
+          ]
+        },
+        "logic": {
+          "S": "AND"
+        }
+      }
+    },
+    "condition_type": {
+      "S": "composite"
+    },
+    "description": {
+      "S": "Seatbelt unfastened while vehicle in motion"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.seatbelt_unfastened"
+    },
+    "severity": {
+      "N": "1"
+    },
+    "severity_hint": {
+      "S": "P3"
+    },
+    "signal_id": {
+      "N": "51"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "SeatbeltViolation"
+    }
+  },
+  {
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Electric power steering fault \u2014 increased steering effort required"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "dtc_code": {
+      "S": "C0460"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.service_steering"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "steering_fault"
+        }
+      ]
+    },
+    "severity": {
+      "N": "3"
+    },
+    "severity_hint": {
+      "S": "P1"
+    },
+    "threshold_operator": {
+      "S": "="
+    },
+    "threshold_value": {
+      "N": "1"
+    },
+    "trigger_signal": {
+      "S": "SteeringSystemStatus"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.973384+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "condition_type": {
+      "S": "simple"
+    },
+    "description": {
+      "S": "Vehicle exceeding speed threshold"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": true
+    },
+    "event_id": {
+      "S": "safety.speeding"
+    },
+    "json_fields": {
+      "L": [
+        {
+          "S": "speed"
+        }
+      ]
+    },
+    "scheme_name": {
+      "S": "cms-safety-speeding"
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "signal_id": {
+      "N": "1"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "65"
+    },
+    "trigger_signal": {
+      "S": "VehicleSpeed"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.716668+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "composite_condition": {
+      "M": {
+        "conditions": {
+          "L": [
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "following_distance"
+                    },
+                    {
+                      "S": "FollowingDistance"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": "<"
+                },
+                "signal": {
+                  "S": "following_distance"
+                },
+                "value": {
+                  "N": "2"
+                }
+              }
+            },
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "speed"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "speed"
+                },
+                "value": {
+                  "N": "30"
+                }
+              }
+            }
+          ]
+        },
+        "logic": {
+          "S": "AND"
+        }
+      }
+    },
+    "condition_type": {
+      "S": "composite"
+    },
+    "description": {
+      "S": "Following distance too close at speed"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.tailgating"
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "signal_id": {
+      "N": "77"
+    },
+    "threshold_operator": {
+      "S": "<"
+    },
+    "threshold_value": {
+      "N": "2"
+    },
+    "trigger_signal": {
+      "S": "FollowingDistance"
+    }
+  },
+  {
+    "applicableModels": {
+      "L": [
+        {
+          "S": "CMS-FLEET-MODEL"
+        },
+        {
+          "S": "BE6-V12-PROD"
+        },
+        {
+          "S": "BE07-V13-DEV"
+        }
+      ]
+    },
+    "applicableModelsUpdatedAt": {
+      "S": "2026-05-20T16:42:27.637476+00:00"
+    },
+    "category": {
+      "S": "safety"
+    },
+    "composite_condition": {
+      "M": {
+        "conditions": {
+          "L": [
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "lateral_g"
+                    },
+                    {
+                      "S": "LateralG"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "lateral_g"
+                },
+                "value": {
+                  "N": "3"
+                }
+              }
+            },
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "turn_signal"
+                    },
+                    {
+                      "S": "TurnSignalActive"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": "="
+                },
+                "signal": {
+                  "S": "turn_signal"
+                },
+                "value": {
+                  "N": "0"
+                }
+              }
+            },
+            {
+              "M": {
+                "json_fields": {
+                  "L": [
+                    {
+                      "S": "speed"
+                    }
+                  ]
+                },
+                "operator": {
+                  "S": ">"
+                },
+                "signal": {
+                  "S": "speed"
+                },
+                "value": {
+                  "N": "40"
+                }
+              }
+            }
+          ]
+        },
+        "logic": {
+          "S": "AND"
+        }
+      }
+    },
+    "condition_type": {
+      "S": "composite"
+    },
+    "description": {
+      "S": "Lane change without turn signal at speed"
+    },
+    "detection": {
+      "S": "cloud"
+    },
+    "edge_candidate": {
+      "BOOL": false
+    },
+    "event_id": {
+      "S": "safety.unsafe_lane_change"
+    },
+    "severity": {
+      "N": "2"
+    },
+    "severity_hint": {
+      "S": "P2"
+    },
+    "signal_id": {
+      "N": "76"
+    },
+    "threshold_operator": {
+      "S": ">"
+    },
+    "threshold_value": {
+      "N": "3"
+    },
+    "trigger_signal": {
+      "S": "LateralG"
+    }
+  }
+]

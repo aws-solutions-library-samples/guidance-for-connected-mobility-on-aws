@@ -1,0 +1,142 @@
+{
+ "_source": "cms-staging-storage-live-plan, read 2026-10-17 (issue 2026-10-17-live-tier-session-ids-repeat-daily). Two days of one vehicle's depot_session item, DynamoDB wire JSON; dispatcher state fields removed and status reset to PENDING, as the dispatcher sees them before it writes.",
+ "items": [
+  {
+   "batteryCapacityKwh": {
+    "N": "75"
+   },
+   "endAt": {
+    "S": "2026-10-15T23:48:29Z"
+   },
+   "fleetId": {
+    "S": "demo-field-service"
+   },
+   "kind": {
+    "S": "depot_session"
+   },
+   "kwh": {
+    "N": "27.06"
+   },
+   "latitude": {
+    "N": "30.26"
+   },
+   "locationId": {
+    "S": "loc-fld-aus"
+   },
+   "longitude": {
+    "N": "-97.74"
+   },
+   "planDate": {
+    "S": "2026-10-15"
+   },
+   "planHash": {
+    "S": "6bc780d69d3b6be07ae1c4fd6743f754ed06315b2ca67bcf1868825883e98f16"
+   },
+   "planVersion": {
+    "S": "live-plan-v1"
+   },
+   "powerClass": {
+    "S": "l2"
+   },
+   "rateKw": {
+    "N": "11"
+   },
+   "seq": {
+    "N": "4"
+   },
+   "sk": {
+    "S": "MRDAZ01S1NC0066GY#004"
+   },
+   "socAfterPct": {
+    "N": "78.91"
+   },
+   "socBeforePct": {
+    "N": "42.83"
+   },
+   "startAt": {
+    "S": "2026-10-15T21:20:53Z"
+   },
+   "stationType": {
+    "S": "depot"
+   },
+   "status": {
+    "S": "PENDING"
+   },
+   "vehicleId": {
+    "S": "MRDAZ01S1NC0066GY"
+   },
+   "vin": {
+    "S": "MRDAZ01S1NC0066GY"
+   }
+  },
+  {
+   "batteryCapacityKwh": {
+    "N": "75"
+   },
+   "endAt": {
+    "S": "2026-10-16T22:34:36Z"
+   },
+   "fleetId": {
+    "S": "demo-field-service"
+   },
+   "kind": {
+    "S": "depot_session"
+   },
+   "kwh": {
+    "N": "13.515"
+   },
+   "latitude": {
+    "N": "30.26"
+   },
+   "locationId": {
+    "S": "loc-fld-aus"
+   },
+   "longitude": {
+    "N": "-97.74"
+   },
+   "planDate": {
+    "S": "2026-10-16"
+   },
+   "planHash": {
+    "S": "ef50ba860c918f8cafc6c6a5b053be260931bb1dc7da13e14230eafa1331419e"
+   },
+   "planVersion": {
+    "S": "live-plan-v1"
+   },
+   "powerClass": {
+    "S": "l2"
+   },
+   "rateKw": {
+    "N": "11"
+   },
+   "seq": {
+    "N": "4"
+   },
+   "sk": {
+    "S": "MRDAZ01S1NC0066GY#004"
+   },
+   "socAfterPct": {
+    "N": "76.93"
+   },
+   "socBeforePct": {
+    "N": "58.91"
+   },
+   "startAt": {
+    "S": "2026-10-16T21:20:53Z"
+   },
+   "stationType": {
+    "S": "depot"
+   },
+   "status": {
+    "S": "PENDING"
+   },
+   "vehicleId": {
+    "S": "MRDAZ01S1NC0066GY"
+   },
+   "vin": {
+    "S": "MRDAZ01S1NC0066GY"
+   }
+  }
+ ],
+ "observed_session_id": "live-17b8f678ddd3b6689d01db1e6e74c731"
+}

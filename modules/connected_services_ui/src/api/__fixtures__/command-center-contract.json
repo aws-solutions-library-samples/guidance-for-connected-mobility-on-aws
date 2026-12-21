@@ -1,0 +1,401 @@
+{
+  "generation_id": "G1",
+  "snapshot_at": "2026-12-12T01:00:00Z",
+  "tiles": [
+    {
+      "computed_at": "2026-12-12T01:00:00Z",
+      "expected_refresh_s": 3600,
+      "headline": {
+        "text": "2 rising fault signals",
+        "unit": "signals",
+        "value": 2
+      },
+      "id": "quality",
+      "integration_point": null,
+      "label": "Quality",
+      "link": {
+        "app": "cs",
+        "path": "/diagnostics/quality-signals?minRise=2&minAffected=10"
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "A fault signal rising 3x or more across 25 or more vehicles",
+        "attention": "A fault signal rising 2x or more across 10 or more vehicles",
+        "hover": "Rising fault signals. Attention: rise 2x or more and 10 or more vehicles affected in 30 days. Action needed: rise 3x or more and 25 or more vehicles.",
+        "id": "quality.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "s3_cache",
+        "owner": "Fleet Intelligence",
+        "ref": "fleet-intelligence/_cache/quality-signals-v1.json"
+      },
+      "stale": false,
+      "state": "action",
+      "supporting": [
+        {
+          "label": "Signals above attention",
+          "unit": "signals",
+          "value": 2
+        },
+        {
+          "label": "Top code family",
+          "unit": "",
+          "value": "P0A"
+        },
+        {
+          "label": "Vehicles affected",
+          "unit": "vehicles",
+          "value": 43
+        }
+      ]
+    },
+    {
+      "computed_at": null,
+      "expected_refresh_s": 3600,
+      "headline": {
+        "text": "unavailable",
+        "unit": "campaigns",
+        "value": null
+      },
+      "id": "recall",
+      "integration_point": null,
+      "label": "Recall",
+      "link": {
+        "app": "none",
+        "path": ""
+      },
+      "managed_in": "Managed in Fleet Intelligence",
+      "rule": {
+        "action": "A do-not-drive or park-outside campaign below 100% completion 30 days after its remedy was available",
+        "attention": "A campaign below 80% completion 60 days after its remedy was available",
+        "hover": "Open recall campaigns. Attention: any campaign below 80% completion 60 days after the remedy was available. Action needed: any do-not-drive or park-outside campaign not complete 30 days after the remedy was available.",
+        "id": "recall.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "ddb",
+        "owner": "CMS",
+        "ref": "cms-test-table"
+      },
+      "stale": false,
+      "state": "unavailable",
+      "supporting": []
+    },
+    {
+      "computed_at": "2026-12-12T01:00:00Z",
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "0 critical events opened in the last 24 hours",
+        "unit": "events",
+        "value": 0
+      },
+      "id": "safety",
+      "integration_point": null,
+      "label": "Safety",
+      "link": {
+        "app": "cs",
+        "path": "/data-model/critical-events?window=24h&status=all"
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "At least 1 critical event still open",
+        "attention": "At least 1 critical event opened in the last 24 hours, all now closed",
+        "hover": "Critical events opened in the last 24 hours. Attention: 1 or more opened, all now closed. Action needed: 1 or more still open.",
+        "id": "safety.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "ddb",
+        "owner": "CMS",
+        "ref": "cms-test-table"
+      },
+      "stale": false,
+      "state": "ok",
+      "supporting": [
+        {
+          "label": "Open now",
+          "unit": "events",
+          "value": 0
+        },
+        {
+          "label": "Alerted (sent to the driver's assistant)",
+          "unit": "events",
+          "value": 0
+        },
+        {
+          "label": "Geofence",
+          "unit": "open, 0 high",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "computed_at": "2026-12-12T01:00:00Z",
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "0 cars silent for over 24 hours",
+        "unit": "cars",
+        "value": 0
+      },
+      "id": "connectivity",
+      "integration_point": null,
+      "label": "Connectivity",
+      "link": {
+        "app": "cs",
+        "path": "/vehicles?connection=silent_24h"
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "Cars silent for over 24 hours at 15% or more of active cars",
+        "attention": "Cars silent for over 24 hours at 5% or more of active cars",
+        "hover": "Cars silent for over 24 hours (not connected, last seen 24 hours to 30 days ago). Attention at 5% of active cars, action needed at 15%. Active means seen in the last 30 days.",
+        "id": "connectivity.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "ddb",
+        "owner": "CMS",
+        "ref": "cms-test-table"
+      },
+      "stale": false,
+      "state": "ok",
+      "supporting": [
+        {
+          "label": "Connected now",
+          "unit": "cars",
+          "value": 10
+        },
+        {
+          "label": "Active cars",
+          "unit": "cars",
+          "value": 10
+        },
+        {
+          "label": "Never connected",
+          "unit": "cars",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "computed_at": "2026-12-12T01:00:00Z",
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "0 cars behind on an active campaign",
+        "unit": "cars",
+        "value": 0
+      },
+      "id": "data_collection",
+      "integration_point": null,
+      "label": "Data collection",
+      "link": {
+        "app": "cs",
+        "path": "/data-model/data-collection-campaigns?health=behind"
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "Cars behind at 20% or more of assigned cars, or a campaign with 10 or more assigned cars and none healthy",
+        "attention": "Cars behind at 5% or more of assigned cars",
+        "hover": "Cars behind on an active campaign (not healthy; pending counts after 1 hour). Attention at 5% of assigned cars. Action needed at 20%, or any campaign with 10 or more assigned cars and none healthy.",
+        "id": "data_collection.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "ddb",
+        "owner": "CMS",
+        "ref": "cms-test-table"
+      },
+      "stale": false,
+      "state": "ok",
+      "supporting": [
+        {
+          "label": "Active campaigns",
+          "unit": "campaigns",
+          "value": 0
+        },
+        {
+          "label": "Cars healthy",
+          "unit": "cars",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "computed_at": "2026-12-12T01:00:00Z",
+      "expected_refresh_s": 3600,
+      "headline": {
+        "text": "USD 100 recovered this year",
+        "unit": "USD",
+        "value": 100.5
+      },
+      "id": "warranty",
+      "integration_point": null,
+      "label": "Warranty",
+      "link": {
+        "app": "none",
+        "path": ""
+      },
+      "managed_in": "Managed in Fleet Intelligence",
+      "rule": {
+        "action": "At least 1 candidate whose coverage expires within 30 days",
+        "attention": "At least 1 claim candidate not yet filed",
+        "hover": "Warranty recovered this year. Attention: 1 or more claim candidates not yet filed. Action needed: a candidate whose coverage expires within 30 days.",
+        "id": "warranty.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "s3_cache",
+        "owner": "Fleet Intelligence",
+        "ref": "fi/cache/key.json"
+      },
+      "stale": false,
+      "state": "ok",
+      "supporting": [
+        {
+          "label": "Claim candidates",
+          "unit": "",
+          "value": 0
+        },
+        {
+          "label": "Coverage expiring in 30 days",
+          "unit": "cars",
+          "value": 0
+        },
+        {
+          "label": "Paid claims this year",
+          "unit": "claims",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "computed_at": null,
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "not connected",
+        "unit": "campaigns",
+        "value": null
+      },
+      "id": "ota",
+      "integration_point": "ota integration point",
+      "label": "OTA",
+      "link": {
+        "app": "cs",
+        "path": "/software/rollout"
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "At least 1 wave halted",
+        "attention": "An active wave with more than 2% of its admitted cars stalled, or a failure rate at 50% of the campaign's halt threshold",
+        "hover": "Active OTA campaigns. Attention: stalled cars above 2% of a wave's admitted cars, or a wave's failure rate at 50% of its halt threshold. Action needed: any wave halted.",
+        "id": "ota.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "none",
+        "owner": "",
+        "ref": ""
+      },
+      "stale": false,
+      "state": "not_connected",
+      "supporting": []
+    },
+    {
+      "computed_at": null,
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "not connected",
+        "unit": "repair orders",
+        "value": null
+      },
+      "id": "service",
+      "integration_point": "service integration point",
+      "label": "Service",
+      "link": {
+        "app": "none",
+        "path": ""
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "",
+        "attention": "",
+        "hover": "Not connected on this deployment.",
+        "id": "service.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "none",
+        "owner": "",
+        "ref": ""
+      },
+      "stale": false,
+      "state": "not_connected",
+      "supporting": []
+    },
+    {
+      "computed_at": null,
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "not connected",
+        "unit": "cars",
+        "value": null
+      },
+      "id": "build",
+      "integration_point": "build integration point",
+      "label": "Build",
+      "link": {
+        "app": "none",
+        "path": ""
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "",
+        "attention": "",
+        "hover": "Not connected on this deployment.",
+        "id": "build.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "none",
+        "owner": "",
+        "ref": ""
+      },
+      "stale": false,
+      "state": "not_connected",
+      "supporting": []
+    },
+    {
+      "computed_at": null,
+      "expected_refresh_s": 300,
+      "headline": {
+        "text": "not connected",
+        "unit": "orders",
+        "value": null
+      },
+      "id": "order",
+      "integration_point": "order integration point",
+      "label": "Order",
+      "link": {
+        "app": "none",
+        "path": ""
+      },
+      "managed_in": null,
+      "rule": {
+        "action": "",
+        "attention": "",
+        "hover": "Not connected on this deployment.",
+        "id": "order.v1"
+      },
+      "snapshot_at": "2026-12-12T01:00:00Z",
+      "source": {
+        "kind": "none",
+        "owner": "",
+        "ref": ""
+      },
+      "stale": false,
+      "state": "not_connected",
+      "supporting": []
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "source": "Hand-built DynamoDB stream records (NEW_IMAGE) for CMS cms-staging-storage-ota-vehicle-status, shaped after OtaStatusRecords.writeVehicleStatus (CMS main 88811bf6a). SDV OTA v1a T9.1, D20. Records: a INSERT OFFERED; b MODIFY INSTALLED with 2 perTarget, recall/software campaign ids and wave; c MODIFY FAILED with a target reason; d a VIN with no vehicles row; e an extra non-whitelisted attribute operatorNote.",
+  "vehicles": [
+    {"vehicleId": "MRDN1000000000001", "vin": "MRDN1000000000001", "make": "Meridian"},
+    {"vehicleId": "MRDN1000000000002", "vin": "MRDN1000000000002", "make": "Meridian"}
+  ],
+  "records": [
+    {
+      "eventID": "ota-a",
+      "eventName": "INSERT",
+      "eventVersion": "1.1",
+      "eventSource": "aws:dynamodb",
+      "awsRegion": "us-west-2",
+      "eventSourceARN": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-ota-vehicle-status/stream/2026-12-12T00:00:00.000",
+      "dynamodb": {
+        "ApproximateCreationDateTime": 1765497600.0,
+        "SequenceNumber": "400000000000000000001",
+        "SizeBytes": 200,
+        "StreamViewType": "NEW_IMAGE",
+        "Keys": {
+          "vin": {"S": "MRDN1000000000001"},
+          "campaignId": {"S": "camp-bms-2026-12"}
+        },
+        "NewImage": {
+          "vin": {"S": "MRDN1000000000001"},
+          "campaignId": {"S": "camp-bms-2026-12"},
+          "seq": {"N": "1"},
+          "state": {"S": "OFFERED"},
+          "offerId": {"S": "offer-0001"},
+          "carTimeMs": {"N": "1765497590000"},
+          "updatedAtMs": {"N": "1765497600000"},
+          "progressPct": {"N": "0"},
+          "reasonCode": {"S": "REASON_CODE_UNSPECIFIED"},
+          "OFFEREDAtMs": {"N": "1765497600000"}
+        }
+      }
+    },
+    {
+      "eventID": "ota-b",
+      "eventName": "MODIFY",
+      "eventVersion": "1.1",
+      "eventSource": "aws:dynamodb",
+      "awsRegion": "us-west-2",
+      "eventSourceARN": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-ota-vehicle-status/stream/2026-12-12T00:00:00.000",
+      "dynamodb": {
+        "ApproximateCreationDateTime": 1765501200.0,
+        "SequenceNumber": "400000000000000000002",
+        "SizeBytes": 900,
+        "StreamViewType": "NEW_IMAGE",
+        "Keys": {
+          "vin": {"S": "MRDN1000000000001"},
+          "campaignId": {"S": "camp-bms-2026-12"}
+        },
+        "NewImage": {
+          "vin": {"S": "MRDN1000000000001"},
+          "campaignId": {"S": "camp-bms-2026-12"},
+          "seq": {"N": "9"},
+          "state": {"S": "INSTALLED"},
+          "offerId": {"S": "offer-0001"},
+          "carTimeMs": {"N": "1765501190000"},
+          "updatedAtMs": {"N": "1765501200000"},
+          "progressPct": {"N": "100"},
+          "reasonCode": {"S": "REASON_CODE_UNSPECIFIED"},
+          "wave": {"N": "2"},
+          "recallCampaignId": {"S": "rc-26V-0001"},
+          "softwareCampaignId": {"S": "sw-bms-4.2.0"},
+          "OFFEREDAtMs": {"N": "1765497600000"},
+          "DOWNLOADINGAtMs": {"N": "1765497700000"},
+          "VERIFIEDAtMs": {"N": "1765498000000"},
+          "STAGINGAtMs": {"N": "1765498100000"},
+          "STAGEDAtMs": {"N": "1765498400000"},
+          "AWAITING_SAFE_POINTAtMs": {"N": "1765498500000"},
+          "ACTIVATINGAtMs": {"N": "1765500000000"},
+          "CONFIRMINGAtMs": {"N": "1765500600000"},
+          "INSTALLEDAtMs": {"N": "1765501200000"},
+          "perTarget": {"L": [
+            {"M": {
+              "targetId": {"S": "BMS"},
+              "state": {"S": "INSTALLED"},
+              "fromVersion": {"S": "4.1.3"},
+              "toVersion": {"S": "4.2.0"}
+            }},
+            {"M": {
+              "targetId": {"S": "ZCU_FRONT"},
+              "state": {"S": "INSTALLED"},
+              "fromVersion": {"S": "2.0.0"},
+              "toVersion": {"S": "2.0.1"}
+            }}
+          ]}
+        }
+      }
+    },
+    {
+      "eventID": "ota-c",
+      "eventName": "MODIFY",
+      "eventVersion": "1.1",
+      "eventSource": "aws:dynamodb",
+      "awsRegion": "us-west-2",
+      "eventSourceARN": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-ota-vehicle-status/stream/2026-12-12T00:00:00.000",
+      "dynamodb": {
+        "ApproximateCreationDateTime": 1765502000.0,
+        "SequenceNumber": "400000000000000000003",
+        "SizeBytes": 700,
+        "StreamViewType": "NEW_IMAGE",
+        "Keys": {
+          "vin": {"S": "MRDN1000000000002"},
+          "campaignId": {"S": "camp-bms-2026-12"}
+        },
+        "NewImage": {
+          "vin": {"S": "MRDN1000000000002"},
+          "campaignId": {"S": "camp-bms-2026-12"},
+          "seq": {"N": "7"},
+          "state": {"S": "FAILED"},
+          "offerId": {"S": "offer-0002"},
+          "carTimeMs": {"N": "1765501990000"},
+          "updatedAtMs": {"N": "1765502000000"},
+          "progressPct": {"N": "40"},
+          "reasonCode": {"S": "REASON_CODE_VERIFY_FAILED"},
+          "wave": {"N": "2"},
+          "OFFEREDAtMs": {"N": "1765497600000"},
+          "DOWNLOADINGAtMs": {"N": "1765497800000"},
+          "DEFERRED_RULESAtMs": {"N": "1765498800000"},
+          "HELDAtMs": {"N": "1765499400000"},
+          "ROLLING_BACKAtMs": {"N": "1765501000000"},
+          "ROLLED_BACKAtMs": {"N": "1765501500000"},
+          "FAILEDAtMs": {"N": "1765502000000"},
+          "perTarget": {"L": [
+            {"M": {
+              "targetId": {"S": "BMS"},
+              "state": {"S": "FAILED"},
+              "fromVersion": {"S": "4.1.3"},
+              "toVersion": {"S": "4.2.0"},
+              "reason": {"S": "signature_mismatch"}
+            }}
+          ]}
+        }
+      }
+    },
+    {
+      "eventID": "ota-d",
+      "eventName": "INSERT",
+      "eventVersion": "1.1",
+      "eventSource": "aws:dynamodb",
+      "awsRegion": "us-west-2",
+      "eventSourceARN": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-ota-vehicle-status/stream/2026-12-12T00:00:00.000",
+      "dynamodb": {
+        "ApproximateCreationDateTime": 1765497600.0,
+        "SequenceNumber": "400000000000000000004",
+        "SizeBytes": 200,
+        "StreamViewType": "NEW_IMAGE",
+        "Keys": {
+          "vin": {"S": "MRDN1000000000009"},
+          "campaignId": {"S": "camp-bms-2026-12"}
+        },
+        "NewImage": {
+          "vin": {"S": "MRDN1000000000009"},
+          "campaignId": {"S": "camp-bms-2026-12"},
+          "seq": {"N": "1"},
+          "state": {"S": "OFFERED"},
+          "offerId": {"S": "offer-0009"},
+          "carTimeMs": {"N": "1765497590000"},
+          "updatedAtMs": {"N": "1765497600000"},
+          "progressPct": {"N": "0"},
+          "reasonCode": {"S": "REASON_CODE_UNSPECIFIED"},
+          "OFFEREDAtMs": {"N": "1765497600000"}
+        }
+      }
+    },
+    {
+      "eventID": "ota-e",
+      "eventName": "INSERT",
+      "eventVersion": "1.1",
+      "eventSource": "aws:dynamodb",
+      "awsRegion": "us-west-2",
+      "eventSourceARN": "arn:aws:dynamodb:us-west-2:123456789012:table/cms-staging-storage-ota-vehicle-status/stream/2026-12-12T00:00:00.000",
+      "dynamodb": {
+        "ApproximateCreationDateTime": 1765497600.0,
+        "SequenceNumber": "400000000000000000005",
+        "SizeBytes": 220,
+        "StreamViewType": "NEW_IMAGE",
+        "Keys": {
+          "vin": {"S": "MRDN1000000000002"},
+          "campaignId": {"S": "camp-zcu-2026-12"}
+        },
+        "NewImage": {
+          "vin": {"S": "MRDN1000000000002"},
+          "campaignId": {"S": "camp-zcu-2026-12"},
+          "seq": {"N": "1"},
+          "state": {"S": "OFFERED"},
+          "offerId": {"S": "offer-0005"},
+          "carTimeMs": {"N": "1765497590000"},
+          "updatedAtMs": {"N": "1765497600000"},
+          "progressPct": {"N": "0"},
+          "reasonCode": {"S": "REASON_CODE_UNSPECIFIED"},
+          "OFFEREDAtMs": {"N": "1765497600000"},
+          "operatorNote": {"S": "call the owner first"}
+        }
+      }
+    }
+  ]
+}

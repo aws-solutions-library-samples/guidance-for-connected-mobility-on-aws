@@ -1,0 +1,116 @@
+{
+ "captured": "cms-staging-storage-telemetry 2026-11-10: newest row of a live-tier FWE car (dataSource vehicle-telemetry)",
+ "item": {
+  "bodyTrunkLocked": {
+   "N": "1"
+  },
+  "campaignSyncId": {
+   "S": "cms-live-vehicle-signals"
+  },
+  "chargeDoorOpen": {
+   "N": "0"
+  },
+  "decoderManifest": {
+   "S": "cms-fleet-v3"
+  },
+  "doorLFLocked": {
+   "N": "1"
+  },
+  "doorLRLocked": {
+   "N": "1"
+  },
+  "doorRFLocked": {
+   "N": "1"
+  },
+  "doorRRLocked": {
+   "N": "1"
+  },
+  "door_frontleft_open": {
+   "N": "0"
+  },
+  "door_frontright_open": {
+   "N": "0"
+  },
+  "door_rearleft_open": {
+   "N": "0"
+  },
+  "door_rearright_open": {
+   "N": "0"
+  },
+  "ev_battery_temp": {
+   "N": "27.200000000000003"
+  },
+  "ev_charge_rate": {
+   "N": "50"
+  },
+  "ev_is_charging": {
+   "N": "1"
+  },
+  "ignitionOn": {
+   "BOOL": false
+  },
+  "lat": {
+   "N": "33.435322"
+  },
+  "lng": {
+   "N": "-111.89666899999999"
+  },
+  "messageType": {
+   "S": "TELEMETRY"
+  },
+  "powertrainEVStateOfCharge": {
+   "N": "61"
+  },
+  "powertrainEngineCoolantTemp": {
+   "N": "208.9"
+  },
+  "powertrainOdometer": {
+   "N": "37691"
+  },
+  "remoteStartActive": {
+   "N": "0"
+  },
+  "source": {
+   "S": "fleetwise"
+  },
+  "speed": {
+   "N": "0"
+  },
+  "timestamp": {
+   "N": "1794336363886"
+  },
+  "tire_temp_max": {
+   "N": "109"
+  },
+  "tiresFLPressure": {
+   "N": "31.900000000000002"
+  },
+  "tiresFLTreadDepth": {
+   "N": "6.6000000000000005"
+  },
+  "tiresFRPressure": {
+   "N": "31.900000000000002"
+  },
+  "tiresFRTreadDepth": {
+   "N": "6.800000000000001"
+  },
+  "tiresRLPressure": {
+   "N": "32"
+  },
+  "tiresRLTreadDepth": {
+   "N": "8.1"
+  },
+  "tiresRRPressure": {
+   "N": "32"
+  },
+  "tiresRRTreadDepth": {
+   "N": "8"
+  },
+  "vehicleId": {
+   "S": "MRDAZ01S0RC01ACSX"
+  },
+  "vin": {
+   "S": "MRDAZ01S0RC01ACSX"
+  }
+ }
+}

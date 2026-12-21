@@ -1,0 +1,18 @@
+{
+  "_comment": "COVESA VSS 6.1 is not in this repo: the build downloads it (user 2026-12-17). deployment/scripts/fetch_vss.py fetches each file below (the CSV export for the tests; the OBD overlay for the VSS spec's classify.py) to deployment/.cache/vss/ and refuses any download whose SHA-256 differs from the one recorded here. License: MPL-2.0 (license_url). See NOTICE.",
+  "name": "COVESA Vehicle Signal Specification (VSS)",
+  "version": "6.1",
+  "license": "MPL-2.0",
+  "license_url": "https://raw.githubusercontent.com/COVESA/vehicle_signal_specification/v6.1/LICENSE",
+  "source": "https://github.com/COVESA/vehicle_signal_specification/releases/tag/v6.1",
+  "files": {
+    "vss-6.1.csv": {
+      "url": "https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.csv",
+      "sha256": "5dc8833828822db936d0b2884177b8ab9700bd582b2beaeab7e75c82b79c5a52"
+    },
+    "obd-overlay/OBD/OBD.vspec": {
+      "url": "https://raw.githubusercontent.com/COVESA/vehicle_signal_specification/v6.1/overlays/extensions/OBD/OBD.vspec",
+      "sha256": "d130378fceeece3846ea42191c0cfa68a53573ab8b1e8b4610c5925b5350ad2d"
+    }
+  }
+}

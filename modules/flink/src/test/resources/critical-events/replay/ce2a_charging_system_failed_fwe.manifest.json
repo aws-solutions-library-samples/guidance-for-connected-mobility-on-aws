@@ -1,0 +1,50 @@
+{
+  "base_profile": "ce2a_charging_system_failed",
+  "compressed": true,
+  "expect_once": "EVT_CHARGING_FAILED",
+  "powertrain": "ICE",
+  "profile": "ce2a_charging_system_failed_fwe",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolant_temp": {
+        "max_60s_slide_f": 18.4,
+        "max_60s_window": 16.1,
+        "overall": 9.6821
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": 0.0
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.1,
+        "overall": -0.0205
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": -0.0103
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.05,
+        "overall": -0.0205
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tire_temp_max": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 1.0,
+        "overall": 0.1026
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 40,
+  "scenario": "charging_system_failed",
+  "seed": 301,
+  "variant": "fwe"
+}
