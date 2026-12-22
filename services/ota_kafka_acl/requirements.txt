@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Runtime for services/ota_kafka_acl (KafkaAdminClient over MSK IAM SASL), supplied by the OTA deps layer;
+# same pins as services/ota.
+kafka-python-ng==2.2.3
+aws-msk-iam-sasl-signer-python==1.0.2

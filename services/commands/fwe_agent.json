@@ -1,0 +1,27 @@
+{
+  "features": {
+    "custom_function_examples": true,
+    "named_signal_interface": true,
+    "store_and_forward": true,
+    "obd_pids": true,
+    "include_active_dtcs": true,
+    "uds_dtc_fetch": true,
+    "condition_based_fetch": true,
+    "upload_on_request": true,
+    "someip_collection": true,
+    "someip_commands": true
+  },
+  "fetch": {
+    "min_trigger_interval_ms": 5000
+  },
+  "upload_on_request": {
+    "default_hold_seconds": 600,
+    "max_hold_seconds": 3600
+  },
+  "store_and_forward": {
+    "max_partition_bytes": 104857600,
+    "max_car_bytes": 524288000,
+    "forward_records_per_s": 10,
+    "max_time_to_live_seconds": 2592000
+  }
+}

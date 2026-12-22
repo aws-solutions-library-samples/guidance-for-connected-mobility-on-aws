@@ -1,0 +1,356 @@
+{
+  "faultsFresh": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "vin": "MRDAZ2024FHC00001",
+          "vehicleId": "VEH-MFHC-0001",
+          "code": "P0A0F",
+          "fleetId": "flt-mrd-fhc-001",
+          "firstSeen": "2026-10-01",
+          "lastSeen": "2026-10-09",
+          "occurrences": 3,
+          "severityBand": "p0",
+          "system": "hv_battery",
+          "componentId": "bat-cell-module",
+          "status": "open",
+          "repairRef": null,
+          "repairedOn": null,
+          "catalogVersion": "2.0.0",
+          "dataAsOf": "2026-10-10",
+          "model": "Azimuth",
+          "modelYear": 2024
+        }
+      ],
+      "total": 1,
+      "dataAsOf": "2026-10-10",
+      "computedAt": "2026-10-10T11:00:00+00:00",
+      "provenance": "generated",
+      "fleetCovered": null,
+      "managedVehicles": null
+    }
+  },
+  "faultsStale": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "stale",
+      "lastComputedAt": "2026-10-09T11:00:00+00:00",
+      "provenance": "generated"
+    }
+  },
+  "faultsSummaryFresh": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "fleetId": "flt-mrd-fhc-001",
+          "code": "P0A0F",
+          "severityBand": "p0",
+          "vehiclesOpen": 1,
+          "vehiclesCleared": 0,
+          "firstSeenFleet": "2026-10-01",
+          "lastSeenFleet": "2026-10-09",
+          "dataAsOf": "2026-10-10",
+          "vehiclesGrounded": 1
+        }
+      ],
+      "groundedVehicles": 1,
+      "openVehiclesByBand": {
+        "p0": 1,
+        "attention": 0,
+        "soon": 0,
+        "routine": 0
+      },
+      "dataAsOf": "2026-10-10",
+      "computedAt": "2026-10-10T11:00:00+00:00",
+      "provenance": "generated",
+      "fleetCovered": null,
+      "managedVehicles": null
+    }
+  },
+  "vehicleFaults": {
+    "MRDAZ2024FHC00001": {
+      "status": 200,
+      "body": {
+        "vin": "MRDAZ2024FHC00001",
+        "fleetId": "flt-mrd-fhc-001",
+        "data": [
+          {
+            "code": "P0A0F",
+            "firstSeen": "2026-10-01",
+            "lastSeen": "2026-10-09",
+            "occurrences": 3,
+            "severityBand": "p0",
+            "system": "hv_battery",
+            "componentId": "bat-cell-module",
+            "status": "open",
+            "repairRef": null,
+            "repairedOn": null,
+            "catalogVersion": "2.0.0",
+            "dataAsOf": "2026-10-10"
+          }
+        ],
+        "computedAt": "2026-10-10T11:00:00+00:00",
+        "dataAsOf": "2026-10-10",
+        "provenance": "generated"
+      }
+    }
+  },
+  "healthFindingsFresh": {
+    "status": 200,
+    "body": {
+      "fleetId": "flt-mrd-fhc-001",
+      "summary": {
+        "p0": 0,
+        "attention": 1,
+        "soon": 0,
+        "routine": 0,
+        "informational": 0
+      },
+      "byKind": {
+        "tire_wear": 1
+      },
+      "data": [
+        {
+          "findingId": "FIND-FHC-001",
+          "vin": "MRDAZ2024FHC00001",
+          "vehicleId": "VEH-MFHC-0001",
+          "fleetId": "flt-mrd-fhc-001",
+          "kind": "tire_wear",
+          "severity": "attention",
+          "agentId": "tier2-platform-health",
+          "computedAt": "2026-10-10T11:00:00+00:00",
+          "expiresAt": "2026-10-17T11:00:00+00:00",
+          "headline": "Left front tire approaching rotation threshold",
+          "evidence": [
+            {
+              "metric": "tread_depth_mm",
+              "value": 4.2,
+              "threshold": 4.0
+            }
+          ]
+        }
+      ],
+      "total": 1,
+      "computedAt": "2026-10-10T11:00:00+00:00",
+      "provenance": "generated",
+      "fleetCovered": null,
+      "managedVehicles": null
+    }
+  },
+  "pmComplianceFresh": {
+    "status": 200,
+    "body": {
+      "summary": {
+        "byStatus": {
+          "overdue": 1,
+          "due": 1,
+          "current": 1,
+          "no_history": 1
+        },
+        "byTask": {
+          "BRAKE_INSPECTION": {
+            "overdue": 0,
+            "due": 1,
+            "current": 0,
+            "no_history": 1
+          },
+          "TIRE_ROTATION": {
+            "overdue": 1,
+            "due": 0,
+            "current": 1,
+            "no_history": 0
+          }
+        }
+      },
+      "data": [
+        {
+          "vin": "MRDAZ2024FHC00001",
+          "vehicleId": "VEH-MFHC-0001",
+          "fleetId": "flt-mrd-fhc-001",
+          "taskCode": "TIRE_ROTATION",
+          "basis": "mileage",
+          "intervalValue": 10000,
+          "lastDoneDate": "2025-12-01",
+          "lastDoneSource": "operator",
+          "nextDueDate": null,
+          "nextDueMiles": 5000,
+          "status": "overdue",
+          "dataAsOf": "2026-10-10"
+        },
+        {
+          "vin": "MRDAZ2024FHC00001",
+          "vehicleId": "VEH-MFHC-0001",
+          "fleetId": "flt-mrd-fhc-001",
+          "taskCode": "BRAKE_INSPECTION",
+          "basis": "calendar",
+          "intervalValue": 12,
+          "lastDoneDate": "2025-11-01",
+          "lastDoneSource": "operator",
+          "nextDueDate": "2026-11-01",
+          "nextDueMiles": null,
+          "status": "due",
+          "dataAsOf": "2026-10-10"
+        },
+        {
+          "vin": "MRDAZ2024FHC00002",
+          "vehicleId": "VEH-MFHC-0002",
+          "fleetId": "flt-mrd-fhc-002",
+          "taskCode": "BRAKE_INSPECTION",
+          "basis": "calendar",
+          "intervalValue": 12,
+          "lastDoneDate": null,
+          "lastDoneSource": null,
+          "nextDueDate": null,
+          "nextDueMiles": null,
+          "status": "no_history",
+          "dataAsOf": "2026-10-10"
+        },
+        {
+          "vin": "MRDAZ2024FHC00002",
+          "vehicleId": "VEH-MFHC-0002",
+          "fleetId": "flt-mrd-fhc-002",
+          "taskCode": "TIRE_ROTATION",
+          "basis": "mileage",
+          "intervalValue": 10000,
+          "lastDoneDate": "2026-09-01",
+          "lastDoneSource": "operator",
+          "nextDueDate": null,
+          "nextDueMiles": 25000,
+          "status": "current",
+          "dataAsOf": "2026-10-10"
+        }
+      ],
+      "total": 4,
+      "dataAsOf": "2026-10-10",
+      "computedAt": "2026-10-10T11:00:00+00:00",
+      "provenance": "generated",
+      "fleetCovered": null,
+      "managedVehicles": null
+    }
+  },
+  "pmComplianceUnavailable": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "unavailableReason": "not_computed",
+      "lastComputedAt": null,
+      "provenance": "generated"
+    }
+  },
+  "pmPlansListEmpty": {
+    "status": 200,
+    "body": {
+      "data": []
+    }
+  },
+  "pmPlansCreate201": {
+    "status": 201,
+    "body": {
+      "planId": "plan-aaaabbbb-cccc-dddd-eeee-ffffaaaabbbb",
+      "fleetId": "flt-mrd-fhc-001",
+      "taskCode": "TIRE_ROTATION",
+      "basis": "mileage",
+      "intervalValue": 15000,
+      "appliesTo": {
+        "powertrains": [
+          "ev"
+        ],
+        "models": null,
+        "modelYearMin": null,
+        "modelYearMax": null,
+        "vehicleId": null
+      },
+      "startDate": "2026-10-10",
+      "completions": [],
+      "createdBySub": "sub-contract-op-a",
+      "updatedAt": "2026-10-10T12:00:00+00:00"
+    }
+  },
+  "pmPlansList": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "planId": "plan-aaaabbbb-cccc-dddd-eeee-ffffaaaabbbb",
+          "fleetId": "flt-mrd-fhc-001",
+          "taskCode": "TIRE_ROTATION",
+          "basis": "mileage",
+          "intervalValue": 15000,
+          "appliesTo": {
+            "powertrains": [
+              "ev"
+            ],
+            "models": null,
+            "modelYearMin": null,
+            "modelYearMax": null,
+            "vehicleId": null
+          },
+          "startDate": "2026-10-10",
+          "completions": [],
+          "createdBySub": "sub-contract-op-a",
+          "updatedAt": "2026-10-10T12:00:00+00:00"
+        }
+      ]
+    }
+  },
+  "pmPlansUpdate200": {
+    "status": 200,
+    "body": {
+      "planId": "plan-aaaabbbb-cccc-dddd-eeee-ffffaaaabbbb",
+      "fleetId": "flt-mrd-fhc-001",
+      "taskCode": "TIRE_ROTATION",
+      "basis": "mileage",
+      "intervalValue": 20000,
+      "appliesTo": {
+        "powertrains": [
+          "ev"
+        ],
+        "models": null,
+        "modelYearMin": null,
+        "modelYearMax": null,
+        "vehicleId": null
+      },
+      "startDate": "2026-10-10",
+      "completions": [],
+      "createdBySub": "sub-contract-op-a",
+      "updatedAt": "2026-10-10T12:00:00+00:00"
+    }
+  },
+  "pmPlansComplete200": {
+    "status": 200,
+    "body": {
+      "planId": "plan-aaaabbbb-cccc-dddd-eeee-ffffaaaabbbb",
+      "completion": {
+        "vehicleId": "VEH-MFHC-0001",
+        "completedDate": "2026-10-10",
+        "completedBySub": "sub-contract-op-a",
+        "source": "operator"
+      }
+    }
+  },
+  "groundingsRts409FaultNotRepaired": {
+    "status": 409,
+    "body": {
+      "reason": "fault_not_repaired",
+      "message": "No repair is recorded for P0A0F yet.",
+      "fault_codes": [
+        "P0A0F"
+      ],
+      "campaign_ids": []
+    }
+  },
+  "groundingsRts409HealthCacheUnavailable": {
+    "status": 409,
+    "body": {
+      "reason": "health_cache_unavailable",
+      "message": "Vehicle health data is currently unavailable. Try again shortly.",
+      "fault_codes": [
+        "P0A0F"
+      ],
+      "campaign_ids": []
+    }
+  }
+}

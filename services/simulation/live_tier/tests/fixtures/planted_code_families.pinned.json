@@ -1,0 +1,5 @@
+{
+  "source_path": "platform-foundation/source/data-products/fleet_fault_events/fleet_fault_events/plants.py",
+  "commit": "cc675516",
+  "families": ["P0A0", "P1A0", "P1B1", "U007", "P0AA", "P0A7", "P1AB", "P1B0"]
+}

@@ -1,0 +1,282 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// Meridian OTA wire messages (SDV OTA v1a).
+//
+// Topics (MQTT, QoS 1):
+//   cms/fleetwise/vehicles/<thing>/ota/offer      cloud -> car   OtaOffer
+//   cms/fleetwise/vehicles/<thing>/ota/status     car -> cloud   OtaStatus
+//   cms/fleetwise/vehicles/<thing>/ota/inventory  car -> cloud   OtaInventory
+//
+// FIELD NUMBERS ARE FROZEN. Never renumber, reuse or change the type of a field
+// number in this file; to remove a field, mark it `reserved` (number and name).
+// New fields take new numbers. Enum values follow the same rule. Every enum's
+// zero value is *_UNSPECIFIED, and receivers treat UNSPECIFIED as invalid input
+// (fail closed), never as a default. Exception: ReasonCode (OtaStatus.reason_code
+// and TargetStatus.reason), where unset (REASON_CODE_UNSPECIFIED) means "no
+// reason", as in every normal progress status. A FAILED status always carries a
+// code (spec D30).
+//
+// This file is copied into the CMS Flink module; a parity test there compares
+// the copy byte for byte with this one.
+
+syntax = "proto3";
+
+package meridian.ota.v1;
+
+option java_package = "com.meridian.ota.v1";
+option java_multiple_files = true;
+option java_outer_classname = "OtaProto";
+
+// ---------------------------------------------------------------- enums
+
+// What an OtaOffer asks the car to do.
+enum OfferAction {
+  OFFER_ACTION_UNSPECIFIED = 0;
+  // Start (or re-offer) a bundle install. Requires `authorization` and `proof`.
+  OFFER_ACTION_OFFER = 1;
+  // Stop before the next step that changes the car. Unauthenticated: only fails safe.
+  OFFER_ACTION_HOLD = 2;
+  // Continue after a HOLD. Requires `authorization` newer than the HOLD's issued_at_ms.
+  OFFER_ACTION_RESUME = 3;
+  // Abandon the offer. Unauthenticated: only fails safe.
+  OFFER_ACTION_CANCEL = 4;
+}
+
+// Release channel of a signed manifest, header or authorization.
+// Fleet builds accept PROD only; bench builds accept QA and PROD.
+enum Channel {
+  CHANNEL_UNSPECIFIED = 0;
+  CHANNEL_DEV = 1;
+  CHANNEL_QA = 2;
+  CHANNEL_PROD = 3;
+}
+
+// Per-offer (and per-target) state of the extension's state machine.
+enum OtaState {
+  OTA_STATE_UNSPECIFIED = 0;
+  OTA_STATE_OFFERED = 1;
+  OTA_STATE_DOWNLOADING = 2;
+  OTA_STATE_VERIFIED = 3;
+  OTA_STATE_STAGING = 4;
+  OTA_STATE_STAGED = 5;
+  OTA_STATE_AWAITING_SAFE_POINT = 6;
+  OTA_STATE_ACTIVATING = 7;
+  OTA_STATE_CONFIRMING = 8;
+  OTA_STATE_INSTALLED = 9;
+  // Install rules failed at a safe point; the car returns to AWAITING_SAFE_POINT.
+  OTA_STATE_DEFERRED_RULES = 10;
+  OTA_STATE_HELD = 11;
+  OTA_STATE_FAILED = 12;
+  OTA_STATE_ROLLING_BACK = 13;
+  OTA_STATE_ROLLED_BACK = 14;
+}
+
+// Why the car refused, deferred or failed. Exempt from the UNSPECIFIED-is-invalid
+// rule above: REASON_CODE_UNSPECIFIED means "no reason".
+enum ReasonCode {
+  // No reason (normal progress). Never sent with OTA_STATE_FAILED.
+  REASON_CODE_UNSPECIFIED = 0;
+  // Wave authorization missing, bad signature, wrong model/channel/manifest
+  // digest, outside its time window, VIN not in the wave's Merkle root, not
+  // newer than the last HOLD/CANCEL watermark, or more than 5 min in the future.
+  REASON_CODE_AUTH_REFUSED = 1;
+  // Manifest or software header is for a channel this build does not accept.
+  REASON_CODE_CHANNEL_REFUSED = 2;
+  // Installed versions do not equal the bundle's fromVersion per target.
+  REASON_CODE_NOT_APPLICABLE = 3;
+  // The car's clock is not synchronised; offers are refused until it is.
+  REASON_CODE_NOT_SYNCHRONISED = 4;
+  // A live install rule failed at a safe point; retried at the next one.
+  REASON_CODE_DEFERRED_RULES = 5;
+  // Manifest signature or digest invalid, range digest retries exhausted, or a
+  // software header refused by the target.
+  REASON_CODE_VERIFY_FAILED = 6;
+  // A target refused the image as a rollback (counter lower than installed).
+  REASON_CODE_ROLLBACK_REFUSED = 7;
+  // Artifact download failed (retries exhausted).
+  REASON_CODE_DOWNLOAD_FAILED = 8;
+  // Offer host does not match the car's allowlist pattern or the signed
+  // manifest's host; nothing was fetched (D26 C1.5).
+  REASON_CODE_HOST_REFUSED = 9;
+  // A UDS flash step failed (negative response, timeout, wrong response) outside a header refusal
+  // (header refusals are VERIFY_FAILED); car-side UdsCanTarget (T4.8b).
+  REASON_CODE_FLASH_FAILED = 10;
+}
+
+// Which side of the running node a Merkle proof sibling sits on.
+enum MerkleSide {
+  MERKLE_SIDE_UNSPECIFIED = 0;
+  // Sibling is the left input: node = H(0x01 || sibling || running).
+  MERKLE_SIDE_LEFT = 1;
+  // Sibling is the right input: node = H(0x01 || running || sibling).
+  MERKLE_SIDE_RIGHT = 2;
+}
+
+// Flash bank of a target as reported in inventory.
+enum Bank {
+  BANK_UNSPECIFIED = 0;
+  // Single-bank target (no inactive bank).
+  BANK_SINGLE = 1;
+  BANK_A = 2;
+  BANK_B = 3;
+}
+
+// Agent self-update slot (D14).
+enum AgentSlot {
+  AGENT_SLOT_UNSPECIFIED = 0;
+  AGENT_SLOT_A = 1;
+  AGENT_SLOT_B = 2;
+}
+
+// ---------------------------------------------------------- authorization
+
+// Signed per-wave approval (spec D27 W1; supersedes D26's CampaignAuthorization).
+// Never sent bare: it travels serialized inside SignedWaveAuthorization.
+message WaveAuthorization {
+  string campaign_id = 1;
+  uint32 wave = 2;
+  // SHA-256 of the signed bundle manifest's raw bytes (32 bytes).
+  bytes manifest_sha256 = 3;
+  // Vehicle model (thing type) the wave targets.
+  string model = 4;
+  Channel channel = 5;
+  // Merkle root over the wave's sorted VIN set (32 bytes, encoding in MerkleProof).
+  bytes vin_merkle_root = 6;
+  // Admission window, cloud epoch milliseconds; not_after <= not_before + 7 days.
+  int64 not_before_ms = 7;
+  int64 not_after_ms = 8;
+  string approval_id = 9;
+  // Cloud epoch milliseconds. Must be later than the car's HOLD/CANCEL watermark.
+  int64 issued_at_ms = 10;
+}
+
+// A WaveAuthorization plus its detached signature.
+//
+// `authorization_bytes` holds the EXACT bytes that were signed (a serialized
+// WaveAuthorization). The car verifies the signature over these bytes as
+// received and only then parses them; it never re-serializes a parsed message
+// to verify, because protobuf serialization is not canonical across
+// implementations and versions.
+//
+// The OTA API signs the protobuf serialization of meridian.ota.v1.WaveAuthorization,
+// built from its copy of this file (bytes fields raw, times as not_before_ms /
+// not_after_ms epoch ms), and sends those exact bytes here (spec D30). The golden
+// vector test/fixtures/wave_authorization_golden.json pins the encoding in both repos.
+message SignedWaveAuthorization {
+  bytes authorization_bytes = 1;
+  // ECDSA P-256 / SHA-256 signature over authorization_bytes, DER (X9.62) encoded,
+  // by the OEM KMS key (spec D9).
+  bytes signature_der = 2;
+}
+
+// Inclusion proof of the car's VIN in WaveAuthorization.vin_merkle_root (spec D28):
+//   leaf = SHA-256(0x00 || VIN)                      (VIN as ASCII bytes)
+//   node = SHA-256(0x01 || left || right)
+//   leaves sorted by VIN (bytewise ascending); at each level an odd last node is
+//   promoted to the next level unchanged (not duplicated), so a level where the
+//   car's node is promoted contributes no step.
+// The car takes its VIN from provisioned configuration (the thing name), never
+// from the offer, and refuses proofs of more than 32 steps.
+message MerkleProof {
+  // Steps from the leaf up to the root.
+  repeated MerkleStep steps = 1;
+}
+
+message MerkleStep {
+  // 32-byte sibling hash.
+  bytes sibling = 1;
+  MerkleSide side = 2;
+}
+
+// ------------------------------------------------------------------ offer
+
+// Install rules the car checks live before each activation step (spec D8).
+// An absent field means "no rule of that kind"; an absent `rules` message
+// means the car applies its configured defaults.
+message InstallRules {
+  // Gear P and parking brake on.
+  optional bool require_parked = 1;
+  // Maximum vehicle speed, km/h (default 0).
+  optional uint32 max_speed_kph = 2;
+  optional bool require_ignition_off = 3;
+  // Minimum state of charge, percent (default 50).
+  optional uint32 min_soc_pct = 4;
+  // Install (activation) window in car local time, minutes after midnight
+  // (default 60..300 = 01:00-05:00). end < start means the window wraps midnight. Set both
+  // or neither (one alone is refused); start < 1440, end <= 1440 ([0, 1440) is the whole day);
+  // start == end is refused (fail closed, T4.11 review cycle 1 W3).
+  optional uint32 window_start_minute = 5;
+  optional uint32 window_end_minute = 6;
+}
+
+// cloud -> car. Idempotent by offer_id; the car ignores an offer whose
+// issued_at_ms is older than the last one it acted on, or more than 5 minutes
+// ahead of its own clock.
+message OtaOffer {
+  string offer_id = 1;
+  string campaign_id = 2;
+  uint32 wave = 3;
+  string bundle_id = 4;
+  string bundle_version = 5;
+  // S3 host; must match the car's configured allowlist and the signed manifest.
+  string manifest_url_host = 6;
+  string manifest_key = 7;
+  // SHA-256 of the manifest's raw bytes (32 bytes).
+  bytes manifest_sha256 = 8;
+  InstallRules rules = 9;
+  // Cloud epoch milliseconds; set on HOLD when the hold has a planned end.
+  optional int64 hold_until_ms = 10;
+  // Cloud epoch milliseconds.
+  int64 issued_at_ms = 11;
+  OfferAction action = 12;
+  // Required for OFFER and RESUME; ignored for HOLD and CANCEL.
+  SignedWaveAuthorization authorization = 13;
+  // Required with `authorization`: the car's VIN in the wave's Merkle root.
+  MerkleProof proof = 14;
+}
+
+// ----------------------------------------------------------------- status
+
+message TargetStatus {
+  string target_id = 1;
+  OtaState state = 2;
+  string from_version = 3;
+  string to_version = 4;
+  // Unset means "no reason" (see ReasonCode); set whenever state is FAILED.
+  ReasonCode reason = 5;
+}
+
+// car -> cloud. `seq` is monotonic per offer_id so Flink drops duplicates and
+// out-of-order replays.
+message OtaStatus {
+  string offer_id = 1;
+  string campaign_id = 2;
+  OtaState state = 3;
+  repeated TargetStatus per_target = 4;
+  // 0-100.
+  uint32 progress_pct = 5;
+  ReasonCode reason_code = 6;
+  // Car epoch milliseconds.
+  int64 car_time_ms = 7;
+  uint64 seq = 8;
+}
+
+// -------------------------------------------------------------- inventory
+
+message TargetInventory {
+  string target_id = 1;
+  string hardware_id = 2;
+  // Full version string, including any -rc suffix.
+  string software_version = 3;
+  uint32 rollback_counter = 4;
+  Bank bank = 5;
+}
+
+// car -> cloud, on start and after every change.
+message OtaInventory {
+  repeated TargetInventory targets = 1;
+  string agent_version = 2;
+  AgentSlot slot = 3;
+  // Car epoch milliseconds.
+  int64 car_time_ms = 4;
+}

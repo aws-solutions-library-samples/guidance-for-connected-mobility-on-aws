@@ -1,0 +1,57 @@
+From: CMS simulation (AWS Guidance for Connected Mobility on AWS)
+Subject: [PATCH] Treat a window-function node as non-static so its condition is re-evaluated
+
+buildExpressionNodeMapAndVector() (a file-static function in
+src/InspectionMatrixExtractor.cpp) sets isStaticCondition = false only when it
+encounters an ExpressionNodeType::SIGNAL node. A WINDOW_FUNCTION node carries its
+signal ID in the node itself — it has no SIGNAL child — so a condition like
+
+    last_window_avg(signal(66), 5000) > 20
+
+(tree: COMPARE_BIGGER(WINDOW_FUNCTION(66, LAST_WINDOW_AVG), 20.0))
+
+keeps isStaticCondition = true.
+
+CollectionInspectionEngine evaluates a static condition once per matrix handover,
+after clear() has emptied every buffer and window (evaluateStaticCondition,
+line 223-227). At that point the window has no data, so the result is false. The
+re-evaluation path at line 637 is guarded by `!isStaticCondition`, so the condition
+is never examined again: even though window updates set
+mConditionsWithInputSignalChanged, the engine skips it.
+
+The same gap exists for fetch and forward (upload) conditions. The extractor passes
+the main condition's isStaticCondition by reference when traversing fetch and forward
+conditions (InspectionMatrixExtractor.cpp:369-375, :393-404). So a TIME_BASED
+store-and-forward campaign (main condition always true, isStaticCondition = true from
+CollectionSchemeIngestion.cpp:334) whose upload condition is a window function over a
+signal will also never fire its upload condition.
+
+This was observed on the staging FWE agent (v1.3.5) with campaign condition
+`last_window_avg(signal(66), 5000) > 20`, which collected signal 66 from the CAN
+bus at 15 s intervals and never fired across four drives at speeds well above 20.
+Every other campaign condition in the same run behaved correctly.
+
+FWE's own unit tests bypass the extractor by setting isStaticCondition = false in
+28 places; the existing system-test window case also carries a plain SIGNAL node
+alongside the window function. Neither catches this condition.
+
+Fix: treat WINDOW_FUNCTION like SIGNAL — set isStaticCondition = false when the
+traversal reaches a window-function node. The change is three lines in one file.
+---
+diff --git a/src/InspectionMatrixExtractor.cpp b/src/InspectionMatrixExtractor.cpp
+index da9d1d6..96441d1 100644
+--- a/src/InspectionMatrixExtractor.cpp
++++ b/src/InspectionMatrixExtractor.cpp
+@@ -205,9 +205,10 @@ buildExpressionNodeMapAndVector( const ExpressionNode *expressionNode,
+     index++;
+     expressionNodes.push_back( expressionNode );
+ 
+-    if ( expressionNode->nodeType == ExpressionNodeType::SIGNAL )
++    if ( ( expressionNode->nodeType == ExpressionNodeType::SIGNAL ) ||
++         ( expressionNode->nodeType == ExpressionNodeType::WINDOW_FUNCTION ) )
+     {
+-        // If at least one of the nodes is a signal value, condition is not static
++        // If at least one of the nodes is a signal value or a window function over a signal, condition is not static
+         isStaticCondition = false;
+     }
+ 

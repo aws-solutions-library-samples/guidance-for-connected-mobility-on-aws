@@ -1,0 +1,70 @@
+{
+  "about": "VALUE_MAP rows (spec D2): CMS integer value -> VSS 6.1 value, the architect's maps from research.md 7.6, taken by the user at T2.2 (2026-12-09, 'take them all'). Each catalog value maps to a VSS Allowed string or, for a numeric VSS signal, to a whole number inside its type (7.6's rounding). The car keeps sending the CMS integer; the processor, the lake writer and LKS map it on every upload, and the store rewrite maps older rows (spec D8, D11). Checked by classify.py --check.",
+  "140": {
+    "vss_path": "Vehicle.Body.Lights.LightSwitch",
+    "kind": "map",
+    "map": {
+      "0": "OFF",
+      "1": "AUTO",
+      "2": "BEAM"
+    },
+    "source": "0 OFF, 1 AUTO, 2 ON: VAL_ 288 Headlights (cms-fleet.dbc:288), VAL_TABLE_ HeadlightMode (:12), realtime_telemetry_simulator.py:5637; VSS POSITION and DAYTIME_RUNNING_LIGHTS have no CMS value"
+  },
+  "181": {
+    "vss_path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.FanSpeed",
+    "kind": "map",
+    "map": {
+      "0": 0,
+      "1": 14,
+      "2": 29,
+      "3": 43,
+      "4": 57,
+      "5": 71,
+      "6": 86,
+      "7": 100
+    },
+    "source": "steps 0-7 (actuator set_fan_speed, signal_catalog_seed.json) onto 0-100 %, round(v x 100 / 7); a percent command maps back to the nearest step"
+  },
+  "189": {
+    "vss_path": "Vehicle.Cabin.Seat.Row1.DriverSide.HeatingCooling",
+    "kind": "map",
+    "map": {
+      "0": 0,
+      "1": 33,
+      "2": 67,
+      "3": 100
+    },
+    "source": "0 OFF, 1 LOW, 2 MEDIUM, 3 HIGH (VAL_ 368 SeatHeatDriver, cms-fleet.dbc:289; actuator set_seat_heat_driver 0-3) onto 0-100 % heating; VSS cooling (-100..-1) has no CMS value; 0, 33, 67, 100 (research.md 7.6); a percent command maps back to the nearest level"
+  },
+  "192": {
+    "vss_path": "Vehicle.Cabin.Seat.Row1.PassengerSide.HeatingCooling",
+    "kind": "map",
+    "map": {
+      "0": 0,
+      "1": 33,
+      "2": 67,
+      "3": 100
+    },
+    "source": "levels 0-3 (actuator set_seat_heat_passenger) onto 0-100 % heating; 0, 33, 67, 100 (research.md 7.6); a percent command maps back to the nearest level"
+  },
+  "194": {
+    "vss_path": "Vehicle.Chassis.SteeringWheel.HeatingCooling",
+    "kind": "map",
+    "map": {
+      "0": 0,
+      "1": 33,
+      "2": 67,
+      "3": 100
+    },
+    "source": "levels 0-3 (actuator set_steering_heat) onto 0-100 % heating; 0, 33, 67, 100 (research.md 7.6); a percent command maps back to the nearest level"
+  },
+  "271": {
+    "vss_path": "Vehicle.Powertrain.TractionBattery.Charging.StartStopCharging",
+    "kind": "map",
+    "map": {
+      "0": "STOP",
+      "1": "START"
+    },
+    "source": "boolean actuator start_stop_charging (1-bit, cms-fleet.dbc:436); the simulator's constant 0 ('no request', realtime_telemetry_simulator.py:5770) reads as STOP"
+  }
+}

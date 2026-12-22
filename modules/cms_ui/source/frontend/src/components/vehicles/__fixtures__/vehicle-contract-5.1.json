@@ -1,0 +1,467 @@
+{
+  "a_history_only": {
+    "batterySoh": 91,
+    "classification": "onboard",
+    "connectionStatus": "disconnected",
+    "currentDriver": null,
+    "currentDriverId": null,
+    "currentDriverName": null,
+    "dataSource": "vehicle-telemetry",
+    "enrollmentStatus": "ENROLLED",
+    "feedLastMsgAt": null,
+    "fleetId": "FLEET-CF",
+    "fleetName": "CF Fleet",
+    "fuelLevel": 72,
+    "fuelType": "electric",
+    "hasCampaign": false,
+    "hasCertificate": false,
+    "liveTier": {
+      "mode": null,
+      "onRoster": false
+    },
+    "odometer": 24500,
+    "onboardLastMsgAt": null,
+    "onboardLastMsgSource": null,
+    "snapshot": {
+      "computedAt": "2025-10-22T00:05:00Z",
+      "dataThrough": "2025-10-21",
+      "runDate": "2025-10-21"
+    },
+    "snapshotStatus": "ok",
+    "status": "active",
+    "values": {
+      "batteryAge": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 365
+      },
+      "batteryCharge": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 72
+      },
+      "batteryHealth": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 91
+      },
+      "faults": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "history": 0,
+        "open": 0
+      },
+      "odometer": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 24500
+      },
+      "service": {
+        "basis": "history",
+        "completed": 0,
+        "completedAsOf": null,
+        "open": 1,
+        "openAsOf": "2025-10-21",
+        "openItems": null,
+        "openItemsTotal": null,
+        "recent": null
+      },
+      "tires": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "positions": {}
+      }
+    },
+    "vehicleId": "VEH-CF-001",
+    "vin": "1MERIDIAN0CF0001"
+  },
+  "b_live_fwe_fresh": {
+    "batterySoh": 91,
+    "classification": "onboard",
+    "connectionStatus": "connected",
+    "currentDriver": null,
+    "currentDriverId": null,
+    "currentDriverName": null,
+    "dataSource": "vehicle-telemetry",
+    "enrollmentStatus": "ACTIVE",
+    "feedLastMsgAt": null,
+    "fleetId": "FLEET-CF",
+    "fleetName": "CF Fleet",
+    "fuelLevel": 65.0,
+    "fuelType": "electric",
+    "hasCampaign": false,
+    "hasCertificate": false,
+    "lastConnectedAt": "1761177600999",
+    "lastUpdated": "1761177600999",
+    "liveSignals": [],
+    "liveTier": {
+      "mode": "fwe",
+      "onRoster": true
+    },
+    "metaLastSeenAt": "1761177600999",
+    "odometer": 25100.0,
+    "onboardLastMsgAt": 1761177600999,
+    "onboardLastMsgSource": "fleetwise",
+    "snapshot": {
+      "computedAt": "2025-10-22T00:05:00Z",
+      "dataThrough": "2025-10-21",
+      "runDate": "2025-10-21"
+    },
+    "snapshotStatus": "ok",
+    "status": "active",
+    "telemetrySource": "fleetwise",
+    "values": {
+      "batteryAge": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 365
+      },
+      "batteryCharge": {
+        "asOf": "2025-10-23T00:00:00.999Z",
+        "basis": "live",
+        "value": 65.0
+      },
+      "batteryHealth": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 91
+      },
+      "faults": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "history": 0,
+        "open": 0
+      },
+      "odometer": {
+        "asOf": "2025-10-23T00:00:00.999Z",
+        "basis": "live",
+        "value": 25100.0
+      },
+      "service": {
+        "basis": "history",
+        "completed": 0,
+        "completedAsOf": null,
+        "open": 1,
+        "openAsOf": "2025-10-21",
+        "openItems": null,
+        "openItemsTotal": null,
+        "recent": null
+      },
+      "tires": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "positions": {}
+      }
+    },
+    "vehicleId": "VEH-CF-001",
+    "vin": "1MERIDIAN0CF0001"
+  },
+  "c_onboard_stale": {
+    "batterySoh": 91,
+    "classification": "onboard",
+    "connectionStatus": "disconnected",
+    "currentDriver": null,
+    "currentDriverId": null,
+    "currentDriverName": null,
+    "dataSource": "vehicle-telemetry",
+    "enrollmentStatus": "ACTIVE",
+    "feedLastMsgAt": null,
+    "fleetId": "FLEET-CF",
+    "fleetName": "CF Fleet",
+    "fuelLevel": 72,
+    "fuelType": "electric",
+    "hasCampaign": false,
+    "hasCertificate": false,
+    "lastConnectedAt": "1760659200000",
+    "lastUpdated": "1760659200000",
+    "liveSignals": [],
+    "liveTier": {
+      "mode": null,
+      "onRoster": false
+    },
+    "metaLastSeenAt": "1760659200000",
+    "odometer": 24500,
+    "onboardLastMsgAt": 1760659200000,
+    "onboardLastMsgSource": "mqtt_direct",
+    "snapshot": {
+      "computedAt": "2025-10-22T00:05:00Z",
+      "dataThrough": "2025-10-21",
+      "runDate": "2025-10-21"
+    },
+    "snapshotStatus": "ok",
+    "status": "active",
+    "telemetrySource": "mqtt_direct",
+    "values": {
+      "batteryAge": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 365
+      },
+      "batteryCharge": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 72
+      },
+      "batteryHealth": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 91
+      },
+      "faults": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "history": 0,
+        "open": 0
+      },
+      "odometer": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 24500
+      },
+      "service": {
+        "basis": "history",
+        "completed": 0,
+        "completedAsOf": null,
+        "open": 1,
+        "openAsOf": "2025-10-21",
+        "openItems": null,
+        "openItemsTotal": null,
+        "recent": null
+      },
+      "tires": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "positions": {}
+      }
+    },
+    "vehicleId": "VEH-CF-001",
+    "vin": "1MERIDIAN0CF0001"
+  },
+  "d_cloud_feed": {
+    "batterySoh": 91,
+    "classification": "offboard",
+    "connectionStatus": "disconnected",
+    "currentDriver": null,
+    "currentDriverId": null,
+    "currentDriverName": null,
+    "dataSource": "cloud-telemetry",
+    "enrollmentStatus": "ENROLLED",
+    "feedLastMsgAt": 1761177604999,
+    "fleetId": "FLEET-CF",
+    "fleetName": "CF Fleet",
+    "fuelLevel": 48.0,
+    "fuelType": "gasoline",
+    "hasCampaign": false,
+    "hasCertificate": false,
+    "liveTier": {
+      "mode": null,
+      "onRoster": false
+    },
+    "odometer": 24600.0,
+    "onboardLastMsgAt": null,
+    "onboardLastMsgSource": null,
+    "snapshot": {
+      "computedAt": "2025-10-22T00:05:00Z",
+      "dataThrough": "2025-10-21",
+      "runDate": "2025-10-21"
+    },
+    "snapshotStatus": "ok",
+    "status": "active",
+    "values": {
+      "batteryAge": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 365
+      },
+      "batteryCharge": {
+        "asOf": "2025-10-23T00:00:04.999Z",
+        "basis": "feed",
+        "value": 48.0
+      },
+      "batteryHealth": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "value": 91
+      },
+      "faults": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "history": 0,
+        "open": 0
+      },
+      "odometer": {
+        "asOf": "2025-10-23T00:00:04.999Z",
+        "basis": "feed",
+        "value": 24600.0
+      },
+      "service": {
+        "basis": "history",
+        "completed": 0,
+        "completedAsOf": null,
+        "open": 1,
+        "openAsOf": "2025-10-21",
+        "openItems": null,
+        "openItemsTotal": null,
+        "recent": null
+      },
+      "tires": {
+        "asOf": "2025-10-21",
+        "basis": "history",
+        "positions": {}
+      }
+    },
+    "vehicleId": "VEH-CF-001",
+    "vin": "1MERIDIAN0CF0001"
+  },
+  "e_no_snapshot": {
+    "batterySoh": null,
+    "classification": "onboard",
+    "connectionStatus": "disconnected",
+    "currentDriver": null,
+    "currentDriverId": null,
+    "currentDriverName": null,
+    "dataSource": "vehicle-telemetry",
+    "enrollmentStatus": "ENROLLED",
+    "feedLastMsgAt": null,
+    "fleetId": "FLEET-CF",
+    "fleetName": "CF Fleet",
+    "fuelLevel": null,
+    "fuelType": "electric",
+    "hasCampaign": false,
+    "hasCertificate": false,
+    "liveTier": {
+      "mode": null,
+      "onRoster": false
+    },
+    "odometer": null,
+    "onboardLastMsgAt": null,
+    "onboardLastMsgSource": null,
+    "snapshot": null,
+    "snapshotStatus": "none",
+    "status": "active",
+    "values": {
+      "batteryAge": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "batteryCharge": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "batteryHealth": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "faults": null,
+      "odometer": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "service": null,
+      "tires": null
+    },
+    "vehicleId": "VEH-CF-001",
+    "vin": "1MERIDIAN0CF0001"
+  },
+  "f_snap_error": {
+    "batterySoh": null,
+    "classification": "onboard",
+    "connectionStatus": "disconnected",
+    "currentDriver": null,
+    "currentDriverId": null,
+    "currentDriverName": null,
+    "dataSource": "vehicle-telemetry",
+    "enrollmentStatus": "ENROLLED",
+    "feedLastMsgAt": null,
+    "fleetId": "FLEET-CF",
+    "fleetName": "CF Fleet",
+    "fuelLevel": null,
+    "fuelType": "electric",
+    "hasCampaign": false,
+    "hasCertificate": false,
+    "liveTier": {
+      "mode": null,
+      "onRoster": false
+    },
+    "odometer": null,
+    "onboardLastMsgAt": null,
+    "onboardLastMsgSource": null,
+    "snapshot": null,
+    "snapshotStatus": "error",
+    "status": "active",
+    "values": {
+      "batteryAge": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "batteryCharge": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "batteryHealth": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "faults": null,
+      "odometer": {
+        "asOf": null,
+        "basis": null,
+        "value": null
+      },
+      "service": null,
+      "tires": null
+    },
+    "vehicleId": "VEH-CF-001",
+    "vin": "1MERIDIAN0CF0001"
+  },
+  "list_summary": {
+    "avgMileage": 15000,
+    "avgMileageAsOf": "2025-10-21",
+    "avgMileageCount": 2,
+    "connected": 0,
+    "needsService": 1,
+    "needsServiceUnknown": 1
+  },
+  "map": {
+    "cached": false,
+    "total": 2,
+    "vehicles": [
+      {
+        "connectionStatus": "connected",
+        "fleetId": "FLEET-MAP",
+        "fleetName": "Map Fleet",
+        "inTrip": true,
+        "lastUpdate": 1761177600,
+        "lat": 37.77,
+        "lng": -122.41,
+        "make": "Unknown",
+        "model": "Unknown",
+        "status": "active",
+        "vehicleId": "MAP-001",
+        "vin": "VMAP001"
+      },
+      {
+        "connectionStatus": "connected",
+        "fleetId": "FLEET-MAP",
+        "fleetName": "Map Fleet",
+        "inTrip": false,
+        "lastUpdate": 1761177600,
+        "lat": 40.71,
+        "lng": -74.0,
+        "make": "Unknown",
+        "model": "Unknown",
+        "status": "active",
+        "vehicleId": "MAP-002",
+        "vin": "VMAP002"
+      }
+    ],
+    "withLocations": 2
+  }
+}

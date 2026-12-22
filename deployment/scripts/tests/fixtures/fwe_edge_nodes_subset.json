@@ -1,0 +1,181 @@
+{
+  "source": "Derived from tools/cloud/custom-decoders-someip.json, custom-nodes-someip.json and obd-nodes.json in aws/aws-iot-fleetwise-edge v1.3.5 (commit d5933ee25f097f95f991fb66b243f88637705ddc), Apache License 2.0: the SOME/IP example sensors in file order, and the units of the OBD signals CMS simulates.",
+  "someipSensors": [
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.X",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.X",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.A",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.A",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.B",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.B",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.D",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.D",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.E",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.E",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.F",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.F",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.G",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.G",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.H",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.H",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.I",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.I",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.J",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.J",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.K",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.K",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.L",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.L",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.M",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.M",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.N",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.N",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.O",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.O",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.P",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.P",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A2.Q",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A2.Q",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.S",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.S",
+      "dataType": "STRING"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.A",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.A",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.B",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.B",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.C",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.C",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.D",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.D",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.E",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.E",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.F",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.F",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.G",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.G",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.H",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.H",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.I",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.I",
+      "dataType": "BOOLEAN"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.J",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.J",
+      "dataType": "INT32"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.K",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.K",
+      "dataType": "DOUBLE"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.A1.L",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.A1.L",
+      "dataType": "INT64"
+    },
+    {
+      "fullyQualifiedName": "Vehicle.ExampleSomeipInterface.Temperature",
+      "customDecodingId": "Vehicle.ExampleSomeipInterface.Temperature",
+      "dataType": "INT32"
+    }
+  ],
+  "someipActuators": [
+    {"fullyQualifiedName": "Vehicle.actuator1",  "customDecodingId": "Vehicle.actuator1",  "dataType": "INT32"},
+    {"fullyQualifiedName": "Vehicle.actuator2",  "customDecodingId": "Vehicle.actuator2",  "dataType": "INT64"},
+    {"fullyQualifiedName": "Vehicle.actuator3",  "customDecodingId": "Vehicle.actuator3",  "dataType": "BOOLEAN"},
+    {"fullyQualifiedName": "Vehicle.actuator4",  "customDecodingId": "Vehicle.actuator4",  "dataType": "FLOAT"},
+    {"fullyQualifiedName": "Vehicle.actuator5",  "customDecodingId": "Vehicle.actuator5",  "dataType": "DOUBLE"},
+    {"fullyQualifiedName": "Vehicle.actuator9",  "customDecodingId": "Vehicle.actuator9",  "dataType": "STRING"},
+    {"fullyQualifiedName": "Vehicle.actuator20", "customDecodingId": "Vehicle.actuator20", "dataType": "INT32"}
+  ],
+  "obdUnits": {
+    "Vehicle.OBD.AmbientAirTemperature": "celsius",
+    "Vehicle.OBD.ControlModuleVoltage": "V",
+    "Vehicle.OBD.CoolantTemperature": "celsius",
+    "Vehicle.OBD.EngineLoad": "percent",
+    "Vehicle.OBD.EngineSpeed": "rpm",
+    "Vehicle.OBD.FuelLevel": "percent",
+    "Vehicle.OBD.HybridBatteryRemaining": "percent",
+    "Vehicle.OBD.IntakeTemp": "celsius",
+    "Vehicle.OBD.Speed": "km/h",
+    "Vehicle.OBD.ThrottlePosition": "percent"
+  }
+}

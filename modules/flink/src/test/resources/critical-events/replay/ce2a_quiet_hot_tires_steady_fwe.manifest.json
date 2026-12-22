@@ -1,0 +1,53 @@
+{
+  "base_profile": "ce2a_quiet_hot_tires_steady",
+  "compressed": true,
+  "expect_none": [
+    "EVT_TIRE_OVERHEAT",
+    "EVT_TIRE_FAST_LEAK"
+  ],
+  "powertrain": "ICE",
+  "profile": "ce2a_quiet_hot_tires_steady_fwe",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolant_temp": {
+        "max_60s_slide_f": 16.2,
+        "max_60s_window": 15.4,
+        "overall": 9.3846
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.07,
+        "max_60s_window": 0.05,
+        "overall": 0.0092
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.08,
+        "max_60s_window": 0.0275,
+        "overall": 0.0041
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.08,
+        "max_60s_window": 0.03,
+        "overall": 0.0072
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.1,
+        "max_60s_window": 0.0475,
+        "overall": -0.0051
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tire_temp_max": {
+        "max_60s_slide_f": 0.0,
+        "max_60s_window": 0.0,
+        "overall": 0.0
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 40,
+  "scenario": "quiet_hot_tires_steady",
+  "seed": 321,
+  "variant": "fwe"
+}

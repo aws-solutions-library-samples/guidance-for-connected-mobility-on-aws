@@ -1,0 +1,118 @@
+{
+  "base_profile": "ce2a_quiet_12v_steady_driving",
+  "compressed": true,
+  "expect_none": [
+    "EVT_CHARGING_FAILED",
+    "EVT_12V_LOW_PARKED"
+  ],
+  "powertrain": "ICE",
+  "profile": "ce2a_quiet_12v_steady_driving_mqtt",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolantTemp": {
+        "max_60s_slide_f": 16.5,
+        "max_60s_window": 16.2,
+        "overall": 9.2103
+      },
+      "coolant_temp": {
+        "max_60s_slide_f": 16.5,
+        "max_60s_window": 16.2,
+        "overall": 9.2103
+      },
+      "engCoolantTemp": {
+        "max_60s_slide_f": 16.5,
+        "max_60s_window": 16.2,
+        "overall": 9.2103
+      },
+      "eng_temp": {
+        "max_60s_slide_f": 3.0,
+        "max_60s_window": 0.825,
+        "overall": -0.3795
+      },
+      "engineTemp": {
+        "max_60s_slide_f": 3.0,
+        "max_60s_window": 0.825,
+        "overall": -0.3795
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.05,
+        "overall": 0.0
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.125,
+        "overall": 0.0
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": -0.0103
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": 0.0
+      },
+      "tpmsFlPress": {
+        "max_60s_slide_psi": 0.1497,
+        "max_60s_window": 0.0573,
+        "overall": 0.0037
+      },
+      "tpmsFrPress": {
+        "max_60s_slide_psi": 0.1629,
+        "max_60s_window": 0.0995,
+        "overall": -0.0074
+      },
+      "tpmsRlPress": {
+        "max_60s_slide_psi": 0.1563,
+        "max_60s_window": 0.0818,
+        "overall": -0.0048
+      },
+      "tpmsRrPress": {
+        "max_60s_slide_psi": 0.1834,
+        "max_60s_window": 0.0503,
+        "overall": 0.001
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tireTempMaxExp": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.75,
+        "overall": 0.0
+      },
+      "tire_temp_max": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.75,
+        "overall": 0.0
+      },
+      "tpmsFlTemp": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.5,
+        "overall": 0.0
+      },
+      "tpmsFrTemp": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.5,
+        "overall": -0.1026
+      },
+      "tpmsRlTemp": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.5,
+        "overall": 0.0
+      },
+      "tpmsRrTemp": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.5,
+        "overall": 0.0
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 40,
+  "scenario": "quiet_12v_steady_driving",
+  "seed": 324,
+  "variant": "mqtt"
+}

@@ -1,0 +1,16 @@
+{
+  "base_profile": "ce2b_wheel_vibration_severe",
+  "compressed": true,
+  "expect_once": "EVT_WHEEL_VIBRATION",
+  "expect_trigger": "car",
+  "powertrain": "ICE",
+  "profile": "ce2b_wheel_vibration_severe_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 16,
+  "scenario": "wheel_vibration_severe",
+  "seed": 402,
+  "trigger_count": 1,
+  "units": "vss",
+  "variant": "fwe"
+}

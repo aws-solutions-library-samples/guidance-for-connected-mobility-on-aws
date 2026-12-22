@@ -1,0 +1,35 @@
+Guidance for Connected Mobility on AWS
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+**********************
+THIRD PARTY COMPONENTS
+**********************
+
+COVESA Vehicle Signal Specification (VSS) 6.1
+Copyright COVESA and the VSS contributors.
+Licensed under the Mozilla Public License, Version 2.0 (MPL-2.0); the license text is at
+https://raw.githubusercontent.com/COVESA/vehicle_signal_specification/v6.1/LICENSE and https://mozilla.org/MPL/2.0/.
+Source: https://github.com/COVESA/vehicle_signal_specification (tag v6.1).
+
+VSS itself is not included in this repository. The tests and `make -C deployment vss-fetch`
+(deployment/scripts/fetch_vss.py) download the release asset
+https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.csv to deployment/.cache/vss/
+and refuse it unless its SHA-256 equals the one recorded in deployment/config/vss/vss-6.1.source.json. No deploy
+step reads it.
+
+Files derived from that release by this project (signal paths and units taken from VSS 6.1):
+- deployment/config/vss/renames-6.1.json, renames-by-id-6.1.json, conversions-6.1.json, value-maps-6.1.json
+- deployment/config/obd/obd_default_block.json (signal names from VSS 6.1's OBD overlay,
+  overlays/extensions/OBD.vspec at tag v6.1; see below)
+
+AWS IoT FleetWise Edge Agent v1.3.5
+AWS IoT FleetWise
+Copyright 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Licensed under the Apache License, Version 2.0; the license text is in deployment/config/obd/LICENSE.
+Source: https://github.com/aws/aws-iot-fleetwise-edge (tag v1.3.5, commit d5933ee25f097f95f991fb66b243f88637705ddc).
+
+Files derived from that release by this project:
+- deployment/config/obd/obd_default_block.json, from tools/cloud/obd-decoders.json and tools/cloud/obd-nodes.json:
+  names mapped to VSS 6.1's OBD overlay or Vehicle.CMS.OBD, CMS signal IDs, units, ranges and powertrains added,
+  five decoders corrected from SAE J1979 and 37 left out (listed in the file's "source.modifications",
+  "signals[].note" and "reservedSignalIds").

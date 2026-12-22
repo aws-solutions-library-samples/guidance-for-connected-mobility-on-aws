@@ -1,0 +1,721 @@
+{
+  "boundary": [
+    {
+      "case": "max_steps_32",
+      "root": "f52a1f2f57bfd3592d9df1cd18c1da408314a09651870c5b9ca3714933aeba7b",
+      "steps": [
+        {
+          "sibling": "e73fb94bdf8463442ccb8b34e41fd122b9cd0f54b63f1909a775bfe94919ff44",
+          "side": "R"
+        },
+        {
+          "sibling": "e57be9e39f25e784fa72de82f4936d94fe78bd8100ad99dbc0120d68a75de8f7",
+          "side": "L"
+        },
+        {
+          "sibling": "97c0c61c84ab03166d6a687c75e7f3dbcf1d436f73b13bb2bf76a64574cd14de",
+          "side": "R"
+        },
+        {
+          "sibling": "e8ffb9696af9e19e6d632b973f9211a5d3587efc613bb446504b3021b45437ee",
+          "side": "L"
+        },
+        {
+          "sibling": "30f7b89b057513a0938f58e3258c142dbca21a68b9ebce4f2eb771f7aa41620c",
+          "side": "R"
+        },
+        {
+          "sibling": "ffa475c504b5fe4cb24d2b227bf267d305668c5eb9ed5417209e16eaed439107",
+          "side": "L"
+        },
+        {
+          "sibling": "07148e6fde365192affe0a7ea26fe1a48b2694d681b9cef73b3856293d2e1477",
+          "side": "R"
+        },
+        {
+          "sibling": "9a69b84947465e91920c785377707749521c27580a44cc5bb9e4d9854a7e2c0e",
+          "side": "L"
+        },
+        {
+          "sibling": "b3e5b690ad68a5d8342a27414cbd3ca919617bfb60ce2f2559b8667432835d8a",
+          "side": "R"
+        },
+        {
+          "sibling": "812e4c272fe04ab43e6328ad94f930fddefb7cfc16d186356def142acc4a0d4e",
+          "side": "L"
+        },
+        {
+          "sibling": "27d7cf9b4deba07f3fca2eb2034211d37c110cd2569301dfe93aa69d46da8d84",
+          "side": "R"
+        },
+        {
+          "sibling": "cf805d4098ddedb03f32c1ed4d62b7a6d2bd51d3839fa0008b1254aa35958a05",
+          "side": "L"
+        },
+        {
+          "sibling": "33c7090b2189bb04924ede7f57105421aaa76a3ac47e7cfa114c73b36f522a4b",
+          "side": "R"
+        },
+        {
+          "sibling": "c75583fa241be504fd13a2ad75dbbbd67c8b533773c70e97eb14666786954aee",
+          "side": "L"
+        },
+        {
+          "sibling": "f8f364c88569d72b3062de0d80f2ba19f456181e658dcece89ce4d472956ac60",
+          "side": "R"
+        },
+        {
+          "sibling": "a76e9d13f3d52773510ec88fe4d87dbe771cb868978ed2f1ca89cd9d4a643ae8",
+          "side": "L"
+        },
+        {
+          "sibling": "91713cff029eb0baa1ecc14e748d1487c315403afa171292541ba2b51fdec1a3",
+          "side": "R"
+        },
+        {
+          "sibling": "be125fb1071182c612caabb91013e605a6a802d5f4fd9272ecb5e12188554927",
+          "side": "L"
+        },
+        {
+          "sibling": "4501f0fb5681ca2820fed85f03eb23f6d661d93b85624962584985e06c7e8833",
+          "side": "R"
+        },
+        {
+          "sibling": "d88a403a7081002d44f7856195e25c080b6f5b46f974ef329c83daa1c172effd",
+          "side": "L"
+        },
+        {
+          "sibling": "073e8075eac9ad1421140ff8b6c3e8d8715f18f9a432b9cc8be901432a082f2d",
+          "side": "R"
+        },
+        {
+          "sibling": "10ec3ccc1810aaa90df4d190156c762049ddfd6859e37ebb7b0bce134b2e5865",
+          "side": "L"
+        },
+        {
+          "sibling": "37405c00b9a937c258c0060fa7282722979672b4f577e84ca99a2c7c56d40d0e",
+          "side": "R"
+        },
+        {
+          "sibling": "a8b1e3bec374c348b93a8c51aac964d59a6d3aff361f1c8485afd9791a43b9f4",
+          "side": "L"
+        },
+        {
+          "sibling": "307350e8356639926d655a7b2c47c9db8fd9215416978f9d94d562d367d08e6f",
+          "side": "R"
+        },
+        {
+          "sibling": "702d83f44591c6b5a51aa719f25b89c5ef3153ad8b754e09fb08d610c0aa8982",
+          "side": "L"
+        },
+        {
+          "sibling": "be02c59d4e84ddb5a07dafe81aaf6a3ff0d5fa4c4893e9f3a54bbbbae2503c19",
+          "side": "R"
+        },
+        {
+          "sibling": "a89bacebd42b920f428281bb2b15d0454df398603aabb3de30f82760f5fdd16e",
+          "side": "L"
+        },
+        {
+          "sibling": "fb87c7a1475f7d41f30d3a4d37a75c4f2e0fb2b6ba4d5005a3a8442a0e208fd6",
+          "side": "R"
+        },
+        {
+          "sibling": "6115c09ecd155fd8ad2eb59ee7cd000891b77c42a4028ba931a84b16b40f8987",
+          "side": "L"
+        },
+        {
+          "sibling": "1de2d8e3316f20ee4f62aedf3b7cc4b28721210a6784b62e768ed1d78634d4af",
+          "side": "R"
+        },
+        {
+          "sibling": "6057e419b2e766824ce29d1a81847d9f3c3e0aab14af1728e2570c796c7462ee",
+          "side": "L"
+        }
+      ],
+      "vin": "MER00000000003201"
+    }
+  ],
+  "encoding": "leaf=SHA-256(0x00||VIN ASCII); node=SHA-256(0x01||left||right); leaves sorted by VIN; odd node promoted, not duplicated; side = position of the sibling; max 32 steps",
+  "negative": [
+    {
+      "case": "wrong_vin_set5",
+      "root": "0d64afcb06ea60a651b4c2bb44f936be97b103bf3e317d255a4f6b4689a8bf76",
+      "steps": [
+        {
+          "sibling": "63c59dc1b8582795202e1613b0f53f40c74da9f2865e3df21e871598922b5b73",
+          "side": "R"
+        },
+        {
+          "sibling": "7d8c770db6fcbb9a7bc959454378ad3a64edbfd02352a39be4a28ccb63f3ee76",
+          "side": "L"
+        },
+        {
+          "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000000999"
+    },
+    {
+      "case": "flipped_sibling_set5",
+      "root": "0d64afcb06ea60a651b4c2bb44f936be97b103bf3e317d255a4f6b4689a8bf76",
+      "steps": [
+        {
+          "sibling": "62c59dc1b8582795202e1613b0f53f40c74da9f2865e3df21e871598922b5b73",
+          "side": "R"
+        },
+        {
+          "sibling": "7d8c770db6fcbb9a7bc959454378ad3a64edbfd02352a39be4a28ccb63f3ee76",
+          "side": "L"
+        },
+        {
+          "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000000503"
+    },
+    {
+      "case": "wrong_side_set5",
+      "root": "0d64afcb06ea60a651b4c2bb44f936be97b103bf3e317d255a4f6b4689a8bf76",
+      "steps": [
+        {
+          "sibling": "63c59dc1b8582795202e1613b0f53f40c74da9f2865e3df21e871598922b5b73",
+          "side": "L"
+        },
+        {
+          "sibling": "7d8c770db6fcbb9a7bc959454378ad3a64edbfd02352a39be4a28ccb63f3ee76",
+          "side": "L"
+        },
+        {
+          "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000000503"
+    },
+    {
+      "case": "wrong_vin_set8",
+      "root": "7207928437bbf90fa985791b505e5871d4039bb73a8d3a638c1ad8e0fc13c780",
+      "steps": [
+        {
+          "sibling": "176d510995ec28a96f617c6ef24c8ea767db246ac3dd197b86270c7d4a5e1503",
+          "side": "R"
+        },
+        {
+          "sibling": "587004df004bd185c37aa1b5a99f1cfcb7e84e7e4cc8ba33324c35a09eafa4fa",
+          "side": "L"
+        },
+        {
+          "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000000999"
+    },
+    {
+      "case": "flipped_sibling_set8",
+      "root": "7207928437bbf90fa985791b505e5871d4039bb73a8d3a638c1ad8e0fc13c780",
+      "steps": [
+        {
+          "sibling": "166d510995ec28a96f617c6ef24c8ea767db246ac3dd197b86270c7d4a5e1503",
+          "side": "R"
+        },
+        {
+          "sibling": "587004df004bd185c37aa1b5a99f1cfcb7e84e7e4cc8ba33324c35a09eafa4fa",
+          "side": "L"
+        },
+        {
+          "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000000803"
+    },
+    {
+      "case": "wrong_side_set8",
+      "root": "7207928437bbf90fa985791b505e5871d4039bb73a8d3a638c1ad8e0fc13c780",
+      "steps": [
+        {
+          "sibling": "176d510995ec28a96f617c6ef24c8ea767db246ac3dd197b86270c7d4a5e1503",
+          "side": "L"
+        },
+        {
+          "sibling": "587004df004bd185c37aa1b5a99f1cfcb7e84e7e4cc8ba33324c35a09eafa4fa",
+          "side": "L"
+        },
+        {
+          "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000000803"
+    },
+    {
+      "case": "too_many_steps",
+      "root": "fc270fd9abb915d9688fdc5740309bfc280e6a84d809e3c09cacf6f2b02bc126",
+      "steps": [
+        {
+          "sibling": "e73fb94bdf8463442ccb8b34e41fd122b9cd0f54b63f1909a775bfe94919ff44",
+          "side": "R"
+        },
+        {
+          "sibling": "e57be9e39f25e784fa72de82f4936d94fe78bd8100ad99dbc0120d68a75de8f7",
+          "side": "L"
+        },
+        {
+          "sibling": "97c0c61c84ab03166d6a687c75e7f3dbcf1d436f73b13bb2bf76a64574cd14de",
+          "side": "R"
+        },
+        {
+          "sibling": "e8ffb9696af9e19e6d632b973f9211a5d3587efc613bb446504b3021b45437ee",
+          "side": "L"
+        },
+        {
+          "sibling": "30f7b89b057513a0938f58e3258c142dbca21a68b9ebce4f2eb771f7aa41620c",
+          "side": "R"
+        },
+        {
+          "sibling": "ffa475c504b5fe4cb24d2b227bf267d305668c5eb9ed5417209e16eaed439107",
+          "side": "L"
+        },
+        {
+          "sibling": "07148e6fde365192affe0a7ea26fe1a48b2694d681b9cef73b3856293d2e1477",
+          "side": "R"
+        },
+        {
+          "sibling": "9a69b84947465e91920c785377707749521c27580a44cc5bb9e4d9854a7e2c0e",
+          "side": "L"
+        },
+        {
+          "sibling": "b3e5b690ad68a5d8342a27414cbd3ca919617bfb60ce2f2559b8667432835d8a",
+          "side": "R"
+        },
+        {
+          "sibling": "812e4c272fe04ab43e6328ad94f930fddefb7cfc16d186356def142acc4a0d4e",
+          "side": "L"
+        },
+        {
+          "sibling": "27d7cf9b4deba07f3fca2eb2034211d37c110cd2569301dfe93aa69d46da8d84",
+          "side": "R"
+        },
+        {
+          "sibling": "cf805d4098ddedb03f32c1ed4d62b7a6d2bd51d3839fa0008b1254aa35958a05",
+          "side": "L"
+        },
+        {
+          "sibling": "33c7090b2189bb04924ede7f57105421aaa76a3ac47e7cfa114c73b36f522a4b",
+          "side": "R"
+        },
+        {
+          "sibling": "c75583fa241be504fd13a2ad75dbbbd67c8b533773c70e97eb14666786954aee",
+          "side": "L"
+        },
+        {
+          "sibling": "f8f364c88569d72b3062de0d80f2ba19f456181e658dcece89ce4d472956ac60",
+          "side": "R"
+        },
+        {
+          "sibling": "a76e9d13f3d52773510ec88fe4d87dbe771cb868978ed2f1ca89cd9d4a643ae8",
+          "side": "L"
+        },
+        {
+          "sibling": "91713cff029eb0baa1ecc14e748d1487c315403afa171292541ba2b51fdec1a3",
+          "side": "R"
+        },
+        {
+          "sibling": "be125fb1071182c612caabb91013e605a6a802d5f4fd9272ecb5e12188554927",
+          "side": "L"
+        },
+        {
+          "sibling": "4501f0fb5681ca2820fed85f03eb23f6d661d93b85624962584985e06c7e8833",
+          "side": "R"
+        },
+        {
+          "sibling": "d88a403a7081002d44f7856195e25c080b6f5b46f974ef329c83daa1c172effd",
+          "side": "L"
+        },
+        {
+          "sibling": "073e8075eac9ad1421140ff8b6c3e8d8715f18f9a432b9cc8be901432a082f2d",
+          "side": "R"
+        },
+        {
+          "sibling": "10ec3ccc1810aaa90df4d190156c762049ddfd6859e37ebb7b0bce134b2e5865",
+          "side": "L"
+        },
+        {
+          "sibling": "37405c00b9a937c258c0060fa7282722979672b4f577e84ca99a2c7c56d40d0e",
+          "side": "R"
+        },
+        {
+          "sibling": "a8b1e3bec374c348b93a8c51aac964d59a6d3aff361f1c8485afd9791a43b9f4",
+          "side": "L"
+        },
+        {
+          "sibling": "307350e8356639926d655a7b2c47c9db8fd9215416978f9d94d562d367d08e6f",
+          "side": "R"
+        },
+        {
+          "sibling": "702d83f44591c6b5a51aa719f25b89c5ef3153ad8b754e09fb08d610c0aa8982",
+          "side": "L"
+        },
+        {
+          "sibling": "be02c59d4e84ddb5a07dafe81aaf6a3ff0d5fa4c4893e9f3a54bbbbae2503c19",
+          "side": "R"
+        },
+        {
+          "sibling": "a89bacebd42b920f428281bb2b15d0454df398603aabb3de30f82760f5fdd16e",
+          "side": "L"
+        },
+        {
+          "sibling": "fb87c7a1475f7d41f30d3a4d37a75c4f2e0fb2b6ba4d5005a3a8442a0e208fd6",
+          "side": "R"
+        },
+        {
+          "sibling": "6115c09ecd155fd8ad2eb59ee7cd000891b77c42a4028ba931a84b16b40f8987",
+          "side": "L"
+        },
+        {
+          "sibling": "1de2d8e3316f20ee4f62aedf3b7cc4b28721210a6784b62e768ed1d78634d4af",
+          "side": "R"
+        },
+        {
+          "sibling": "6057e419b2e766824ce29d1a81847d9f3c3e0aab14af1728e2570c796c7462ee",
+          "side": "L"
+        },
+        {
+          "sibling": "fa88a07f34b64b5053787b0a0347d9907cf523923f37a0ef1e2dccc946870019",
+          "side": "R"
+        }
+      ],
+      "vin": "MER00000000003201"
+    }
+  ],
+  "sets": [
+    {
+      "proofs": [
+        {
+          "steps": [],
+          "vin": "MER00000000000101"
+        }
+      ],
+      "root": "949567ea5c5fe765bfcd36782eb712ee45dee5217a30ad929197d4842f30ddbe",
+      "vins": [
+        "MER00000000000101"
+      ]
+    },
+    {
+      "proofs": [
+        {
+          "steps": [
+            {
+              "sibling": "2a435277ae397e182c5ec191f676355522db6908d817215fdb9c8b6cc013cee9",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000201"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "1077d4f4b99c744a5e1087de692b7b77fa50df129e1160cff12a1ed05ec7f3e8",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000202"
+        }
+      ],
+      "root": "67e2ae02f0c0be9986e71192c2a4fa29c8c9eb318d707faac552626bd1b420db",
+      "vins": [
+        "MER00000000000202",
+        "MER00000000000201"
+      ]
+    },
+    {
+      "proofs": [
+        {
+          "steps": [
+            {
+              "sibling": "2af98282139f978e4cd761e3caaf63f0032f2fd6619c1668ff2cce5d19d9e3d0",
+              "side": "R"
+            },
+            {
+              "sibling": "01d635900c89a6e88e43858472c7bc4b972c3429327c6ef70a2197414c8dc0b6",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000301"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "78d3a2b6578609ca2a0e4d57ab1865dfa96993b09f34dfacc13c3c2a2ee7ba86",
+              "side": "L"
+            },
+            {
+              "sibling": "01d635900c89a6e88e43858472c7bc4b972c3429327c6ef70a2197414c8dc0b6",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000302"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "55b6ae1ffa5d042630ec82361e6be67ac2b0bb3430d6d0428e48ed8805f698fe",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000303"
+        }
+      ],
+      "root": "ab8d8f75138f17312dd79012403a11b0f5e9ac790112f62ecb09b30fd00c799d",
+      "vins": [
+        "MER00000000000303",
+        "MER00000000000301",
+        "MER00000000000302"
+      ]
+    },
+    {
+      "proofs": [
+        {
+          "steps": [
+            {
+              "sibling": "41eb7a8184d4cc5c86cbf8adb2f7daab035bd9e50afa43fd8303529beb3ecd22",
+              "side": "R"
+            },
+            {
+              "sibling": "fb815b7f357fd6fb88a10695d6ff0e2df778dd95ecc24eccf0062d206c592ec7",
+              "side": "R"
+            },
+            {
+              "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000501"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "3295cd64d1d36ce7f02732efb89fdf0dac67a8db600e809612a2e7f795ab8c33",
+              "side": "L"
+            },
+            {
+              "sibling": "fb815b7f357fd6fb88a10695d6ff0e2df778dd95ecc24eccf0062d206c592ec7",
+              "side": "R"
+            },
+            {
+              "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000502"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "63c59dc1b8582795202e1613b0f53f40c74da9f2865e3df21e871598922b5b73",
+              "side": "R"
+            },
+            {
+              "sibling": "7d8c770db6fcbb9a7bc959454378ad3a64edbfd02352a39be4a28ccb63f3ee76",
+              "side": "L"
+            },
+            {
+              "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000503"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "923c2a6b4e30d897cacedda62a244d7aaed5233272c3a4d1be1322cb8dc4f143",
+              "side": "L"
+            },
+            {
+              "sibling": "7d8c770db6fcbb9a7bc959454378ad3a64edbfd02352a39be4a28ccb63f3ee76",
+              "side": "L"
+            },
+            {
+              "sibling": "25428432c3bc10dd37d4392e125d95bda32d54ad00d044a0a72a84e0017caf53",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000504"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "97fd9e29d7f97df15968538e47abe6e6af9603eb766a6944c3a0a3390d860cba",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000505"
+        }
+      ],
+      "root": "0d64afcb06ea60a651b4c2bb44f936be97b103bf3e317d255a4f6b4689a8bf76",
+      "vins": [
+        "MER00000000000504",
+        "MER00000000000501",
+        "MER00000000000505",
+        "MER00000000000503",
+        "MER00000000000502"
+      ]
+    },
+    {
+      "proofs": [
+        {
+          "steps": [
+            {
+              "sibling": "f7d3d6ab8bb6647ffe40a00cd4c59462b3738eba466a7049ccae7f934fa0c903",
+              "side": "R"
+            },
+            {
+              "sibling": "7674b272bed6201495117bc5c262249cc1a712d0e5ee02528c2707481c3ac248",
+              "side": "R"
+            },
+            {
+              "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000801"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "16295faf985ea8e50e0b7240461b095cf3fa853a28645e04fd5da7cd0a110359",
+              "side": "L"
+            },
+            {
+              "sibling": "7674b272bed6201495117bc5c262249cc1a712d0e5ee02528c2707481c3ac248",
+              "side": "R"
+            },
+            {
+              "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000802"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "176d510995ec28a96f617c6ef24c8ea767db246ac3dd197b86270c7d4a5e1503",
+              "side": "R"
+            },
+            {
+              "sibling": "587004df004bd185c37aa1b5a99f1cfcb7e84e7e4cc8ba33324c35a09eafa4fa",
+              "side": "L"
+            },
+            {
+              "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000803"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "5edda5ddfcc925bff274e02cf2a61ef3908e1462e184639607e5500c90af4295",
+              "side": "L"
+            },
+            {
+              "sibling": "587004df004bd185c37aa1b5a99f1cfcb7e84e7e4cc8ba33324c35a09eafa4fa",
+              "side": "L"
+            },
+            {
+              "sibling": "c770c4fb4aaa5b4416341d11b8cdead022f19bb2d54a87a30dfb9a8e0c871ce8",
+              "side": "R"
+            }
+          ],
+          "vin": "MER00000000000804"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "7e2655fbdb7b1d3390bb5bf6ab7b85db2dbf6b13b490bb1b41045d0e8d25d03c",
+              "side": "R"
+            },
+            {
+              "sibling": "c27be2db88dd3e9fcc425ae12048fd1ce885bf6c87228ef860bae47720371025",
+              "side": "R"
+            },
+            {
+              "sibling": "46689b60b9827a51acd720a2414a88d1468f170caad096985c6b66daea7d19f8",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000805"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "eb7227f6d1df86183626836f96bd14d80a097a743ae595bf28044d5ff8b293a0",
+              "side": "L"
+            },
+            {
+              "sibling": "c27be2db88dd3e9fcc425ae12048fd1ce885bf6c87228ef860bae47720371025",
+              "side": "R"
+            },
+            {
+              "sibling": "46689b60b9827a51acd720a2414a88d1468f170caad096985c6b66daea7d19f8",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000806"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "8170f8478a9a3fdd43390199a49356617a891d7989b3d3d7a6fdbd77431a4c62",
+              "side": "R"
+            },
+            {
+              "sibling": "1a84d6b98f6845ecc6b2877a0207706e16120e4178065298379a2b3d814a98fa",
+              "side": "L"
+            },
+            {
+              "sibling": "46689b60b9827a51acd720a2414a88d1468f170caad096985c6b66daea7d19f8",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000807"
+        },
+        {
+          "steps": [
+            {
+              "sibling": "68690ba21422938803070792de34474ceea327d0a0527678227e7668d75d3e74",
+              "side": "L"
+            },
+            {
+              "sibling": "1a84d6b98f6845ecc6b2877a0207706e16120e4178065298379a2b3d814a98fa",
+              "side": "L"
+            },
+            {
+              "sibling": "46689b60b9827a51acd720a2414a88d1468f170caad096985c6b66daea7d19f8",
+              "side": "L"
+            }
+          ],
+          "vin": "MER00000000000808"
+        }
+      ],
+      "root": "7207928437bbf90fa985791b505e5871d4039bb73a8d3a638c1ad8e0fc13c780",
+      "vins": [
+        "MER00000000000807",
+        "MER00000000000803",
+        "MER00000000000801",
+        "MER00000000000808",
+        "MER00000000000805",
+        "MER00000000000802",
+        "MER00000000000806",
+        "MER00000000000804"
+      ]
+    }
+  ]
+}

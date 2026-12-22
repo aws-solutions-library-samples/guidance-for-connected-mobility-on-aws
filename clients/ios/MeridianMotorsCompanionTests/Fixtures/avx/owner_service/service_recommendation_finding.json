@@ -1,0 +1,169 @@
+{
+  "_generated_by": "AVX agents/owner_service/recommend.build_recommendation on the DMS repair-options contract fixture (spec 2026-11-12-owner-proactive-service, prompt 479); frozen clock 2026-11-12T21:50:00Z",
+  "finding": {
+    "agent_id": "agent-4-lite-concierge",
+    "agent_version": "0.1.0",
+    "audit_trail": [],
+    "computed_at": "2026-11-12T21:50:00Z",
+    "confidence": "high",
+    "cost_usd": 0.0,
+    "detail": "Your car reported a fault: the left front wheel-speed sensor likely needs replacing. Meridian of Portland has the part in stock and can see you Friday Nov 13 at 8:00 AM. The closer Meridian of Beaverton doesn't have it in stock.",
+    "evidence": [
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "cms.dtc.active",
+        "provenance": "live",
+        "source": "cms.dtc_history",
+        "source_ref": "dtc:C0035",
+        "value": {
+          "classifier_level": "P2",
+          "code": "C0035",
+          "first_seen_at": "1762984200000",
+          "system": "abs"
+        }
+      },
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "dms.repair_options",
+        "provenance": "live",
+        "source": "dms.internal",
+        "source_ref": "dms-owner-repair-options",
+        "value": {
+          "labor_op": "ABS-SENSOR-REPLACE-LF",
+          "matched_rule_id": "RULE-C0035-001",
+          "part_numbers": [
+            "DMS-PT-00-0046"
+          ],
+          "repair_words": "left front wheel-speed sensor replacement",
+          "verdict_status": "approved"
+        }
+      },
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "dms.parts.stock",
+        "provenance": "live",
+        "source": "dms.internal",
+        "source_ref": "dms-parts-inventory",
+        "value": {
+          "bookable": true,
+          "dealer_id": "dealer-portland",
+          "distance_miles": 15.3,
+          "in_stock": true,
+          "slot_date": "2026-11-13",
+          "stock_as_of": "2026-11-12T21:50:00Z"
+        }
+      },
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "dms.parts.stock",
+        "provenance": "live",
+        "source": "dms.internal",
+        "source_ref": "dms-parts-inventory",
+        "value": {
+          "bookable": false,
+          "dealer_id": "dealer-beaverton",
+          "distance_miles": 9.7,
+          "in_stock": false,
+          "slot_date": "2026-11-13",
+          "stock_as_of": "2026-11-12T21:50:00Z"
+        }
+      },
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "owner_service.recommendation",
+        "provenance": "mocked",
+        "source": "owner_service.recommender",
+        "source_ref": "owner-service-recommender",
+        "value": {
+          "closer_dealer_id": "dealer-beaverton",
+          "dealer_id": "dealer-portland",
+          "dealer_name": "Meridian of Portland",
+          "dtc_code": "C0035",
+          "labor_op": "ABS-SENSOR-REPLACE-LF",
+          "reason_code": "in_stock_closer_out",
+          "repair_words": "left front wheel-speed sensor replacement",
+          "slot_date": "2026-11-13",
+          "slot_label": "Friday Nov 13 at 8:00 AM",
+          "slot_provenance": "mocked",
+          "timezone": "America/Los_Angeles"
+        }
+      },
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "dms.estimate",
+        "provenance": "live",
+        "source": "dms.internal",
+        "source_ref": "dms-owner-repair-options",
+        "value": {
+          "catalog_version": "1.0.0",
+          "dealer_id": "dealer-portland",
+          "is_range": false,
+          "labor_op": "ABS-SENSOR-REPLACE-LF",
+          "lines": [
+            {
+              "amount_high_usd": "170.10",
+              "amount_low_usd": "170.10",
+              "description": "Replace left front wheel-speed sensor",
+              "hours_high": "0.9",
+              "hours_low": "0.9",
+              "kind": "labor",
+              "owner_pays_high_usd": "0.00",
+              "owner_pays_low_usd": "0.00",
+              "rate_usd": "189.00"
+            },
+            {
+              "amount_high_usd": "142.50",
+              "amount_low_usd": "142.50",
+              "description": "Left front wheel-speed sensor",
+              "kind": "part",
+              "owner_pays_high_usd": "0.00",
+              "owner_pays_low_usd": "0.00",
+              "part_number": "DMS-PT-00-0046",
+              "qty": 1,
+              "unit_price_usd": "142.50"
+            }
+          ],
+          "owner_pays_high_usd": "0.00",
+          "owner_pays_low_usd": "0.00",
+          "pay_type": "warranty",
+          "status": "ok",
+          "total_high_usd": "312.60",
+          "total_low_usd": "312.60"
+        }
+      },
+      {
+        "computed_at": "2026-11-12T21:50:00Z",
+        "kind": "owner_service.sentences",
+        "provenance": "live",
+        "source": "owner_service.sentences",
+        "source_ref": "owner-service-sentences",
+        "value": {
+          "dealer_sentence": "Meridian of Portland has the part in stock and can see you Friday Nov 13 at 8:00 AM. The closer Meridian of Beaverton doesn't have it in stock.",
+          "detail": "Your car reported a fault: the left front wheel-speed sensor likely needs replacing. Meridian of Portland has the part in stock and can see you Friday Nov 13 at 8:00 AM. The closer Meridian of Beaverton doesn't have it in stock.",
+          "estimate_disclosure": "This is an estimate. Your dealer confirms the price when you check in.",
+          "estimate_itemised": [
+            "Labor: 0.9 hours at $189.00 an hour, $170.10.",
+            "Left front wheel-speed sensor: 1 at $142.50, $142.50.",
+            "Covered by your Meridian warranty, so you pay $0 for this.",
+            "Total: $312.60. You pay $0.00."
+          ],
+          "estimate_sentence": "Your estimated cost is $0, because your Meridian warranty is likely to cover this repair.",
+          "headline": "ABS warning: left front wheel-speed sensor",
+          "narration": "Your car rates this as not urgent. It's safe to keep driving, and it should be looked at soon. Your regular brakes still work, but anti-lock braking may not, so leave extra room to stop. This repair is likely covered by your Meridian warranty. Your dealer will confirm it at the visit."
+        }
+      }
+    ],
+    "expires_at": "2026-11-12T22:00:00Z",
+    "finding_id": "FIND-360c5333-c2a6-4db4-aafa-e01b02d017a3",
+    "finding_key": "eefb9231376a2d2da3d794373ea9ea632e975275346cdd2cb62223145ce123e7",
+    "finding_kind": "concierge.service",
+    "headline": "ABS warning: left front wheel-speed sensor",
+    "inputs_hash": "39656721b18ccc16518c19e3d348e2d0b04e12f39002c3540f3643fa436d4ae9",
+    "scope": {
+      "vin": "MRDN0000000000015"
+    },
+    "severity": "soon",
+    "subject_key": "C0035@1762984200000",
+    "tokens_used": 0
+  }
+}

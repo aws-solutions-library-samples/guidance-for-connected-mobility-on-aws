@@ -1,0 +1,950 @@
+[
+  {
+    "alert_code": "EVT_TIRE_FAST_LEAK",
+    "alert_group": "tire:{label}",
+    "any_of": [
+      {
+        "condition": "prev_last_window_avg(signal(196), 60000) - last_window_avg(signal(196), 60000) >= 14",
+        "label": "FL"
+      },
+      {
+        "condition": "prev_last_window_avg(signal(199), 60000) - last_window_avg(signal(199), 60000) >= 14",
+        "label": "FR"
+      },
+      {
+        "condition": "prev_last_window_avg(signal(202), 60000) - last_window_avg(signal(202), 60000) >= 14",
+        "label": "RL"
+      },
+      {
+        "condition": "prev_last_window_avg(signal(205), 60000) - last_window_avg(signal(205), 60000) >= 14",
+        "label": "RR"
+      }
+    ],
+    "clear": {
+      "condition": "signal(196) >= 193.05 AND signal(199) >= 193.05 AND signal(202) >= 193.05 AND signal(205) >= 193.05",
+      "hold_ms": 120000,
+      "max_open_ms": 86400000
+    },
+    "enabled": false,
+    "event_id": "critical_event.tire_fast_leak",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 196,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 6.89
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 199,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 6.89
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 202,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 6.89
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 205,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 6.89
+      }
+    ],
+    "kind": "event",
+    "rule_type": "condition",
+    "rule_version": 3,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_ENGINE_OVERHEAT_FAST",
+    "alert_group": "engine_temp",
+    "clear": {
+      "condition": "signal(257) < 104.44",
+      "hold_ms": 300000,
+      "max_open_ms": 43200000
+    },
+    "condition": "last_window_avg(signal(257), 60000) - prev_last_window_avg(signal(257), 60000) >= 4 AND last_window_avg(signal(257), 60000) >= 110",
+    "enabled": false,
+    "event_id": "critical_event.engine_overheat_fast",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 257,
+        "unit": "Celsius",
+        "valid_max": 150,
+        "valid_min": -40
+      }
+    ],
+    "kind": "event",
+    "requires_engine": true,
+    "rule_type": "condition",
+    "rule_version": 3,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_TIRE_OVERHEAT",
+    "alert_group": "tire:{label}",
+    "enabled": false,
+    "event_id": "critical_event.tire_overheat",
+    "forms": [
+      {
+        "any_of": [
+          {
+            "condition": "last_window_avg(signal(197), 60000) - prev_last_window_avg(signal(197), 60000) >= 5.5 AND last_window_avg(signal(197), 60000) >= 71.11 AND prev_last_window_avg(signal(196), 60000) - last_window_avg(signal(196), 60000) >= 6",
+            "label": "FL"
+          },
+          {
+            "condition": "last_window_avg(signal(200), 60000) - prev_last_window_avg(signal(200), 60000) >= 5.5 AND last_window_avg(signal(200), 60000) >= 71.11 AND prev_last_window_avg(signal(199), 60000) - last_window_avg(signal(199), 60000) >= 6",
+            "label": "FR"
+          },
+          {
+            "condition": "last_window_avg(signal(203), 60000) - prev_last_window_avg(signal(203), 60000) >= 5.5 AND last_window_avg(signal(203), 60000) >= 71.11 AND prev_last_window_avg(signal(202), 60000) - last_window_avg(signal(202), 60000) >= 6",
+            "label": "RL"
+          },
+          {
+            "condition": "last_window_avg(signal(206), 60000) - prev_last_window_avg(signal(206), 60000) >= 5.5 AND last_window_avg(signal(206), 60000) >= 71.11 AND prev_last_window_avg(signal(205), 60000) - last_window_avg(signal(205), 60000) >= 6",
+            "label": "RR"
+          }
+        ],
+        "clear": {
+          "condition": "signal(197) < 60 AND signal(200) < 60 AND signal(203) < 60 AND signal(206) < 60",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 197,
+            "unit": "Celsius",
+            "valid_max": 150,
+            "valid_min": -40
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 200,
+            "unit": "Celsius",
+            "valid_max": 150,
+            "valid_min": -40
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 203,
+            "unit": "Celsius",
+            "valid_max": 150,
+            "valid_min": -40
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 206,
+            "unit": "Celsius",
+            "valid_max": 150,
+            "valid_min": -40
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 196,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 199,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 202,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 205,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          }
+        ],
+        "name": "per_wheel"
+      },
+      {
+        "any_of": [
+          {
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(196), 60000) - last_window_avg(signal(196), 60000) >= 6",
+            "label": "FL"
+          },
+          {
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(199), 60000) - last_window_avg(signal(199), 60000) >= 6",
+            "label": "FR"
+          },
+          {
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(202), 60000) - last_window_avg(signal(202), 60000) >= 6",
+            "label": "RL"
+          },
+          {
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(205), 60000) - last_window_avg(signal(205), 60000) >= 6",
+            "label": "RR"
+          }
+        ],
+        "clear": {
+          "condition": "signal(211) < 140",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 211,
+            "unit": "°F",
+            "valid_max": 300,
+            "valid_min": -40
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 196,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 199,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 202,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 205,
+            "unit": "kPa",
+            "valid_max": 551.58,
+            "valid_min": 6.89
+          }
+        ],
+        "name": "car_wide"
+      }
+    ],
+    "kind": "event",
+    "rule_type": "condition",
+    "rule_version": 3,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_OIL_PRESSURE_LOST",
+    "alert_group": "engine_oil",
+    "clear": {
+      "condition": "signal(55) >= 99.97",
+      "hold_ms": 60000,
+      "max_open_ms": 43200000
+    },
+    "condition": "signal(55) < 49.99 AND signal(56) > 500",
+    "enabled": false,
+    "event_id": "critical_event.oil_pressure_lost",
+    "hold_ms": 5000,
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 55,
+        "unit": "kPa",
+        "valid_max": 1034.21,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 56,
+        "unit": "rpm",
+        "valid_max": 10000,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "ICE",
+      "HYBRID"
+    ],
+    "rule_type": "hold",
+    "rule_version": 2,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_BATTERY_HEATING_FAST",
+    "alert_group": "battery_thermal",
+    "enabled": false,
+    "event_id": "critical_event.ev_battery_heating_fast",
+    "forms": [
+      {
+        "clear": {
+          "condition": "signal(279) < 50",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "condition": "last_window_avg(signal(279), 60000) - prev_last_window_avg(signal(279), 60000) >= 3 AND last_window_avg(signal(279), 60000) >= 55",
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 279,
+            "unit": "°C",
+            "valid_max": 100,
+            "valid_min": -40
+          }
+        ],
+        "name": "max"
+      },
+      {
+        "clear": {
+          "condition": "signal(278) < 50",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "condition": "last_window_avg(signal(278), 60000) - prev_last_window_avg(signal(278), 60000) >= 3 AND last_window_avg(signal(278), 60000) >= 55",
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 278,
+            "unit": "°C",
+            "valid_max": 100,
+            "valid_min": -40
+          }
+        ],
+        "name": "average"
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "EV",
+      "HYBRID"
+    ],
+    "rule_type": "condition",
+    "rule_version": 3,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_DRIVE_OVERHEAT",
+    "enabled": false,
+    "event_id": "critical_event.drive_overheat_motor",
+    "forms": [
+      {
+        "clear": {
+          "condition": "signal(255) < 104.4",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "condition": "last_window_avg(signal(255), 60000) - prev_last_window_avg(signal(255), 60000) >= 4 AND last_window_avg(signal(255), 60000) >= 110",
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 255,
+            "unit": "°C",
+            "valid_max": 200,
+            "valid_min": -40
+          }
+        ],
+        "name": "motor"
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "EV",
+      "HYBRID"
+    ],
+    "rule_type": "condition",
+    "rule_version": 3,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_DRIVE_OVERHEAT",
+    "enabled": false,
+    "event_id": "critical_event.drive_overheat_transmission",
+    "forms": [
+      {
+        "clear": {
+          "condition": "signal(64) < 104.44",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "condition": "last_window_avg(signal(64), 60000) - prev_last_window_avg(signal(64), 60000) >= 4 AND last_window_avg(signal(64), 60000) >= 110",
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 64,
+            "unit": "Celsius",
+            "valid_max": 204.44,
+            "valid_min": -40
+          }
+        ],
+        "name": "transmission"
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "ICE",
+      "HYBRID"
+    ],
+    "rule_type": "condition",
+    "rule_version": 4,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_RUNNING_DRY",
+    "enabled": false,
+    "event_id": "critical_event.running_dry_fuel",
+    "forms": [
+      {
+        "clear": {
+          "condition": "signal(59) >= 10",
+          "hold_ms": 60000,
+          "max_open_ms": 86400000
+        },
+        "condition": "signal(59) <= 3 AND signal(66) > 8.05",
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 59,
+            "unit": "%",
+            "valid_max": 100,
+            "valid_min": 0
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 66,
+            "unit": "km/h",
+            "valid_max": 257.5,
+            "valid_min": 0
+          }
+        ],
+        "name": "fuel"
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "ICE",
+      "HYBRID"
+    ],
+    "rule_type": "condition",
+    "rule_version": 2,
+    "severity_hint": "NOTICE"
+  },
+  {
+    "alert_code": "EVT_RUNNING_DRY",
+    "enabled": false,
+    "event_id": "critical_event.running_dry_soc",
+    "forms": [
+      {
+        "clear": {
+          "condition": "signal(276) >= 10",
+          "hold_ms": 60000,
+          "max_open_ms": 86400000
+        },
+        "condition": "signal(276) <= 3 AND signal(66) > 8.05",
+        "inputs": [
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 276,
+            "unit": "%",
+            "valid_max": 100,
+            "valid_min": 0
+          },
+          {
+            "max_interval_ms": 32000,
+            "signal_id": 66,
+            "unit": "km/h",
+            "valid_max": 257.5,
+            "valid_min": 0
+          }
+        ],
+        "name": "soc"
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "EV",
+      "HYBRID"
+    ],
+    "rule_type": "condition",
+    "rule_version": 2,
+    "severity_hint": "NOTICE"
+  },
+  {
+    "alert_code": "EVT_CHARGING_FAILED",
+    "clear": {
+      "condition": "signal(45) >= 12.6",
+      "hold_ms": 120000,
+      "max_open_ms": 43200000
+    },
+    "condition": "signal(60) == 1 AND signal(66) > 8.05 AND last_window_avg(signal(45), 60000) < 12.0 AND prev_last_window_avg(signal(45), 60000) > last_window_avg(signal(45), 60000)",
+    "enabled": false,
+    "event_id": "critical_event.charging_system_failed",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 45,
+        "unit": "V",
+        "valid_max": 20,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 60,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 66,
+        "unit": "km/h",
+        "valid_max": 257.5,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "rule_type": "condition",
+    "rule_version": 4,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_STRANDED",
+    "clear": {
+      "condition": "signal(66) > 16.09 OR signal(139) == 0",
+      "hold_ms": 60000,
+      "max_open_ms": 86400000
+    },
+    "condition": "signal(66) < 1.61 AND signal(139) == 1",
+    "enabled": false,
+    "event_id": "critical_event.stranded",
+    "hold_ms": 180000,
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 66,
+        "unit": "km/h",
+        "valid_max": 257.5,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 139,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "outside_known_places": true,
+    "rule_type": "hold",
+    "rule_version": 2,
+    "severity_hint": "NOTICE"
+  },
+  {
+    "alert_code": "EVT_12V_LOW_PARKED",
+    "clear": {
+      "condition": "signal(45) >= 12.4",
+      "hold_ms": 300000,
+      "max_open_ms": 86400000
+    },
+    "condition": "signal(60) == 0 AND signal(45) < 11.8",
+    "enabled": false,
+    "event_id": "critical_event.dead_12v_parked",
+    "hold_ms": 1800000,
+    "inputs": [
+      {
+        "max_interval_ms": 900000,
+        "signal_id": 45,
+        "unit": "V",
+        "valid_max": 20,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 900000,
+        "signal_id": 60,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "rule_type": "hold",
+    "rule_version": 1,
+    "severity_hint": "NOTICE"
+  },
+  {
+    "alert_code": "EVT_CRASH_STOPPED",
+    "alert_group": "crash",
+    "car_form": {
+      "condition": "signal(1407) == 1 AND signal(66) < 3.2"
+    },
+    "clear": {
+      "condition": "signal(1407) == 0",
+      "hold_ms": 60000,
+      "max_open_ms": 43200000
+    },
+    "condition": "signal(1407) == 1 AND signal(66) < 3.2",
+    "enabled": false,
+    "event_id": "critical_event.crash_stopped",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 1407,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 66,
+        "unit": "km/h",
+        "valid_max": 257.5,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "once_per_onset_of": 1407,
+    "rule_type": "condition",
+    "rule_version": 1,
+    "severity_hint": "P0"
+  },
+  {
+    "absence_ms": 30000,
+    "alert_code": "EVT_CRASH_STOPPED",
+    "alert_group": "crash",
+    "clear": {
+      "condition": "signal(1407) == 0",
+      "hold_ms": 60000,
+      "max_open_ms": 43200000
+    },
+    "condition": "signal(1407) == 1",
+    "enabled": false,
+    "event_id": "critical_event.crash_silent",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 1407,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "once_per_onset_of": 1407,
+    "rule_type": "absence",
+    "rule_version": 1,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_TIRE_BLOWOUT",
+    "alert_group": "tire:{label}",
+    "any_of": [
+      {
+        "condition": "prev_last_window_avg(signal(196), 2000) - last_window_avg(signal(196), 2000) >= 70 AND last_window_max(signal(1401), 2000) >= 1.5",
+        "label": "FL"
+      },
+      {
+        "condition": "prev_last_window_avg(signal(199), 2000) - last_window_avg(signal(199), 2000) >= 70 AND last_window_max(signal(1401), 2000) >= 1.5",
+        "label": "FR"
+      },
+      {
+        "condition": "prev_last_window_avg(signal(202), 2000) - last_window_avg(signal(202), 2000) >= 70 AND last_window_max(signal(1401), 2000) >= 1.5",
+        "label": "RL"
+      },
+      {
+        "condition": "prev_last_window_avg(signal(205), 2000) - last_window_avg(signal(205), 2000) >= 70 AND last_window_max(signal(1401), 2000) >= 1.5",
+        "label": "RR"
+      }
+    ],
+    "car_form": {
+      "condition": "last_window_max(signal(196), 3000) < 100 OR last_window_max(signal(199), 3000) < 100 OR last_window_max(signal(202), 3000) < 100 OR last_window_max(signal(205), 3000) < 100",
+      "sample_interval_ms": {
+        "196": 500,
+        "199": 500,
+        "202": 500,
+        "205": 500
+      }
+    },
+    "clear": {
+      "condition": "signal(196) >= 193.05 AND signal(199) >= 193.05 AND signal(202) >= 193.05 AND signal(205) >= 193.05",
+      "hold_ms": 120000,
+      "max_open_ms": 86400000
+    },
+    "enabled": false,
+    "event_id": "critical_event.tire_blowout",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 196,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 199,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 202,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 205,
+        "unit": "kPa",
+        "valid_max": 551.58,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 1401,
+        "unit": "g",
+        "valid_max": 20,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "rule_type": "condition",
+    "rule_version": 1,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_WHEEL_VIBRATION",
+    "car_form": {
+      "condition": "last_window_min(signal(1401), 10000) >= 1.0 AND last_window_min(signal(66), 10000) > 30",
+      "postTriggerCollectionDuration": 10000
+    },
+    "clear": {
+      "condition": "signal(1401) < 0.5",
+      "hold_ms": 60000,
+      "max_open_ms": 43200000
+    },
+    "condition": "last_window_min(signal(1401), 10000) >= 1.0 AND last_window_min(signal(66), 10000) > 30",
+    "enabled": false,
+    "event_id": "critical_event.wheel_vibration_severe",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 1401,
+        "unit": "g",
+        "valid_max": 20,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 66,
+        "unit": "km/h",
+        "valid_max": 257.5,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "rule_type": "condition",
+    "rule_version": 1,
+    "severity_hint": "P0"
+  },
+  {
+    "alert_code": "EVT_ENGINE_STALLED",
+    "car_form": {
+      "condition": "last_window_max(signal(56), 3000) < 100 AND last_window_min(signal(66), 3000) > 25 AND signal(60) == 1",
+      "postTriggerCollectionDuration": 3000
+    },
+    "clear": {
+      "condition": "signal(56) >= 500",
+      "hold_ms": 60000,
+      "max_open_ms": 43200000
+    },
+    "condition": "last_window_max(signal(56), 3000) < 100 AND last_window_min(signal(66), 3000) > 25 AND signal(60) == 1",
+    "enabled": false,
+    "event_id": "critical_event.engine_stalled_moving",
+    "inputs": [
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 56,
+        "unit": "rpm",
+        "valid_max": 10000,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 66,
+        "unit": "km/h",
+        "valid_max": 257.5,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 32000,
+        "signal_id": 60,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "powertrains": [
+      "ICE"
+    ],
+    "rule_type": "condition",
+    "rule_version": 1,
+    "severity_hint": "P0"
+  },
+  {
+    "addressee": "fleet",
+    "alert_code": "EVT_GEOFENCE_ENTER",
+    "delivery": "record",
+    "enabled": false,
+    "event_id": "critical_event.geofence_enter",
+    "family": "geofence",
+    "fence_rule": "enter",
+    "kind": "event",
+    "param_bounds": {},
+    "rule_version": 1,
+    "severity": "info",
+    "texts": {
+      "fleet_event": "Entered {fence_name}"
+    }
+  },
+  {
+    "addressee": "fleet",
+    "alert_code": "EVT_GEOFENCE_EXIT",
+    "delivery": "record",
+    "enabled": false,
+    "event_id": "critical_event.geofence_exit",
+    "family": "geofence",
+    "fence_rule": "exit",
+    "kind": "event",
+    "param_bounds": {},
+    "rule_version": 1,
+    "severity": "info",
+    "texts": {
+      "fleet_event": "Left {fence_name}",
+      "fleet_event_active_hours": "Left {fence_name} outside {when}"
+    }
+  },
+  {
+    "addressee": "fleet",
+    "alert_code": "EVT_GEOFENCE_DWELL",
+    "delivery": "record",
+    "enabled": false,
+    "event_id": "critical_event.geofence_dwell",
+    "family": "geofence",
+    "fence_rule": "dwell",
+    "kind": "event",
+    "param_bounds": {
+      "minutes": {
+        "max": 1440,
+        "min": 5
+      }
+    },
+    "rule_version": 1,
+    "severity": "info",
+    "texts": {
+      "fleet_event": "In {fence_name} for over {minutes} min"
+    }
+  },
+  {
+    "addressee": "driver",
+    "alert_code": "EVT_GEOFENCE_SPEEDING",
+    "delivery": "notice",
+    "enabled": false,
+    "event_id": "critical_event.geofence_speed",
+    "family": "geofence",
+    "fence_rule": "speed",
+    "kind": "event",
+    "param_bounds": {
+      "limit_kph": {
+        "max": 130,
+        "min": 5
+      }
+    },
+    "rule_version": 1,
+    "severity": "high",
+    "texts": {
+      "driver_card_body": "You're above the {limit} limit set for {fence_name}.",
+      "driver_card_title": "Slow down in {fence_name}",
+      "fleet_event": "Over the {limit} limit in {fence_name}"
+    }
+  },
+  {
+    "addressee": "fleet",
+    "alert_code": "EVT_GEOFENCE_MISSED_ARRIVAL",
+    "delivery": "record",
+    "enabled": false,
+    "event_id": "critical_event.geofence_missed_arrival",
+    "family": "geofence",
+    "fence_rule": "arrival",
+    "kind": "event",
+    "param_bounds": {
+      "window_minutes": {
+        "max": 720,
+        "min": 1
+      }
+    },
+    "rule_version": 1,
+    "severity": "info",
+    "texts": {
+      "fleet_event": "Not at {fence_name} by {time}",
+      "fleet_event_location_stale": "No recent location; not seen at {fence_name} by {time}"
+    }
+  },
+  {
+    "addressee": "owner_or_fleet",
+    "alert_code": "EVT_VEHICLE_MOVED",
+    "car_form": {
+      "condition": "signal(60) == 0 AND signal(66) > 8.05",
+      "minimumIntervalMs": 1000,
+      "postTriggerCollectionDuration": 62000
+    },
+    "delivery": "notice",
+    "enabled": false,
+    "event_id": "critical_event.vehicle_moved",
+    "family": "geofence",
+    "fence_rule": null,
+    "inputs": [
+      {
+        "max_interval_ms": 60000,
+        "signal_id": 60,
+        "unit": "bool",
+        "valid_max": 1,
+        "valid_min": 0
+      },
+      {
+        "max_interval_ms": 60000,
+        "signal_id": 66,
+        "unit": "km/h",
+        "valid_max": 400,
+        "valid_min": 0
+      }
+    ],
+    "kind": "event",
+    "param_bounds": {},
+    "rule_version": 19,
+    "severity": "high",
+    "texts": {
+      "fleet_event": "Moving with the ignition off",
+      "fleet_event_left_home": "Left its home area with the ignition off",
+      "owner_assistant": "Your car started moving at {time} with the ignition off. I can show you where it is now.",
+      "owner_card_body": "Your car is moving while it's switched off. If you didn't expect this, check where it is in the app.",
+      "owner_card_title": "Your car is moving"
+    }
+  }
+]

@@ -1,0 +1,178 @@
+{
+ "after": {
+  "sim_safety_rate": null,
+  "vs_safety_rate": 1.0
+ },
+ "catalog": [],
+ "count": 30,
+ "frames": [
+  {
+   "arbitration_id": 256,
+   "data": "b80b000090110000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "b869d6023c5cb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "b80b000090110000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "c890d6022c35b5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "0000000090010000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "d8b7d6021c0eb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "0000000090010000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "d8b7d6021c0eb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "0000000090010000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "d8b7d6021c0eb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "b80b000090110000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "b869d6023c5cb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "b80b000090110000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "c890d6022c35b5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "0000000090010000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "d8b7d6021c0eb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "0000000090010000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "d8b7d6021c0eb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  },
+  {
+   "arbitration_id": 256,
+   "data": "0000000090010000"
+  },
+  {
+   "arbitration_id": 456,
+   "data": "d8b7d6021c0eb5f8"
+  },
+  {
+   "arbitration_id": 352,
+   "data": "64000000"
+  }
+ ],
+ "gen_calls": [
+  {
+   "force_safety_event": null,
+   "n": 1,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 2,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 3,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 4,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 5,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 6,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 7,
+   "safety_rate": 0.15
+  },
+  {
+   "force_safety_event": null,
+   "n": 8,
+   "safety_rate": 0.15
+  }
+ ],
+ "overrides": {
+  "route_length": 10,
+  "safety_rate": 0.15,
+  "trip_miles": 3.0
+ },
+ "sha256": "54a46580a5b2fa056dbde1c97d65ccb7467a8d6cb0468fe96af83ce1764fca3c"
+}

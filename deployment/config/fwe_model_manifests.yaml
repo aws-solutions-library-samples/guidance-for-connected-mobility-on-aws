@@ -1,0 +1,74 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Per-model decoder manifest content configuration.
+# Spec: .kiro/specs/2026-12-01-fwe-per-model-manifests § D4
+#
+# Top-level alwaysKeep: signals added to every non-baseline manifest regardless of group.
+# - 300–324: Vehicle.MultiRisingEdgeTrigger (324) and D10 fault/status signals (300–323).
+#   324 is a CUSTOM_DECODING_SIGNAL row; Meridian manifests need it for 2a trigger names.
+# - 901–909: DTC signals; generator-added, not SIGNAL_DECODER# rows.
+# - 1300–1350: FWE edge-interface rows (SOME/IP sensors and actuators, StoredDataUploadRequest).
+# - 1500–1531: body-command actuators on CMS_BODY_CMD (services/_shared/body_command_map.json;
+#   spec 2026-12-10-one-cloud-connection-per-car D3). Every model executes every command; their
+#   catalog group "Command" is in no powertrain profile, so without this range signal_set drops them.
+# - 1407: Vehicle.CMS.Safety.CrashDetected (frame 459 CrashStatus), the crash rule's input on every model
+#   (spec 2026-12-10-critical-events-stage-2 D10). Its group "Safety" is in every profile today; this keeps
+#   it on every model even if a profile or its catalog group changes.
+alwaysKeep:
+  ranges:
+    - [300, 324]
+    - [901, 909]
+    - [1300, 1350]
+    - [1500, 1531]
+    - [1407, 1407]
+
+models:
+  # All-electric since spec 2026-10-22-vehicle-data-consistency Q2 (registry fuelType electric on every car).
+  # Was HYBRID; flipped by critical events stage 2 T5.1 (run/t1_6_azimuth_mistral_plan.md) so the engine's
+  # powertrain gate (spec D5) skips engine-only rules. Same EV profile and 282 override as the other EV models.
+  MERIDIAN-AZIMUTH:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-azimuth-v1
+
+  # EV models: keep EV signal groups plus override 282 (Vehicle.CMS.Powertrain.Transmission.DriveMode).
+  MERIDIAN-WINDROSE:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-windrose-v1
+
+  MERIDIAN-TRAILWIND:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-trailwind-v1
+
+  MERIDIAN-CRESTWIND:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-crestwind-v1
+
+  MERIDIAN-ZEPHYR:
+    powertrain: EV
+    keepSignals: [282]
+    dropSignals: []
+    decoderManifestRef: meridian-zephyr-v1
+
+  # ICE gasoline: keep ICE signal groups plus override 45 (Vehicle.LowVoltageBattery.CurrentVoltage —
+  # the 12 V battery, catalogued under ev_charging but present on all vehicles).
+  MERIDIAN-MISTRAL:
+    powertrain: ICE_GASOLINE
+    keepSignals: [45]
+    dropSignals: []
+    decoderManifestRef: meridian-mistral-v1
+
+  # ICE diesel: same 45 override as gasoline.
+  MERIDIAN-SIROCCO:
+    powertrain: ICE_DIESEL
+    keepSignals: [45]
+    dropSignals: []
+    decoderManifestRef: meridian-sirocco-v1

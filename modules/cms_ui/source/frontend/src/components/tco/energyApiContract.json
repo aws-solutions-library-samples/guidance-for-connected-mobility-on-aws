@@ -1,0 +1,128 @@
+{
+  "computedAt": "2026-10-05T10:00:00+00:00",
+  "dataMonth": "2026-09",
+  "energyOutlierCount": 2,
+  "fleets": [
+    {
+      "costPerKwh": 0.15,
+      "depotCost": 6.0,
+      "depotCostPerKwh": 0.15,
+      "depotKwh": 40.0,
+      "depotKwhShare": 1.0,
+      "energyCost": 6.0,
+      "fleetId": null,
+      "kwh": 40.0,
+      "publicCost": 0.0,
+      "publicCostPerKwh": null,
+      "publicKwh": 0.0,
+      "vehicleCount": 1
+    },
+    {
+      "costPerKwh": 0.26666666666666666,
+      "depotCost": 15.0,
+      "depotCostPerKwh": 0.15,
+      "depotKwh": 100.0,
+      "depotKwhShare": 0.6666666666666666,
+      "energyCost": 40.0,
+      "fleetId": "flt-a",
+      "kwh": 150.0,
+      "publicCost": 25.0,
+      "publicCostPerKwh": 0.5,
+      "publicKwh": 50.0,
+      "vehicleCount": 2
+    },
+    {
+      "costPerKwh": 0.4666666666666667,
+      "depotCost": 3.0,
+      "depotCostPerKwh": 0.15,
+      "depotKwh": 20.0,
+      "depotKwhShare": 0.13333333333333333,
+      "energyCost": 70.0,
+      "fleetId": "flt-b",
+      "kwh": 150.0,
+      "publicCost": 67.0,
+      "publicCostPerKwh": 0.5153846153846153,
+      "publicKwh": 130.0,
+      "vehicleCount": 1
+    }
+  ],
+  "provenance": "simulated",
+  "summary": {
+    "costPerKwh": 0.3411764705882353,
+    "depotCost": 24.0,
+    "depotCostPerKwh": 0.15,
+    "depotKwh": 160.0,
+    "depotKwhShare": 0.47058823529411764,
+    "energyCost": 116.0,
+    "kwh": 340.0,
+    "publicCost": 92.0,
+    "publicCostPerKwh": 0.5111111111111111,
+    "publicKwh": 180.0,
+    "vehicleCount": 4,
+    "yearMonth": "2026-09"
+  },
+  "vehicles": [
+    {
+      "costPerKwh": 0.4666666666666667,
+      "depotCost": 3.0,
+      "depotKwh": 20.0,
+      "depotKwhShare": 0.13333333333333333,
+      "energyCost": 70.0,
+      "energyOutlier": {
+        "energyExcessUsd": null,
+        "flag": "both",
+        "ratioCohortEnergy": null,
+        "severity": null
+      },
+      "fleetId": "flt-b",
+      "kwh": 150.0,
+      "publicCost": 67.0,
+      "publicKwh": 130.0,
+      "vehicleId": "VEH-B1"
+    },
+    {
+      "costPerKwh": 0.26666666666666666,
+      "depotCost": 15.0,
+      "depotKwh": 100.0,
+      "depotKwhShare": 0.6666666666666666,
+      "energyCost": 40.0,
+      "energyOutlier": {
+        "energyExcessUsd": 25.0,
+        "flag": "energy",
+        "ratioCohortEnergy": 1.4,
+        "severity": "soon"
+      },
+      "fleetId": "flt-a",
+      "kwh": 150.0,
+      "publicCost": 25.0,
+      "publicKwh": 50.0,
+      "vehicleId": "VEH-A1"
+    },
+    {
+      "costPerKwh": 0.15,
+      "depotCost": 6.0,
+      "depotKwh": 40.0,
+      "depotKwhShare": 1.0,
+      "energyCost": 6.0,
+      "energyOutlier": null,
+      "fleetId": null,
+      "kwh": 40.0,
+      "publicCost": 0.0,
+      "publicKwh": 0.0,
+      "vehicleId": "VEH-N1"
+    },
+    {
+      "costPerKwh": null,
+      "depotCost": 0.0,
+      "depotKwh": 0.0,
+      "depotKwhShare": null,
+      "energyCost": 0.0,
+      "energyOutlier": null,
+      "fleetId": "flt-a",
+      "kwh": 0.0,
+      "publicCost": 0.0,
+      "publicKwh": 0.0,
+      "vehicleId": "VEH-A2"
+    }
+  ]
+}

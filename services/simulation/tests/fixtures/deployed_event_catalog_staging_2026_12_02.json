@@ -1,0 +1,684 @@
+{
+ "source": "staging cms-staging-event-catalog, all rows, the fields EventCatalogEvaluator.parseRule reads; read 2026-12-02 (read-only)",
+ "rules": [
+  {
+   "event_id": "commercial.excessive_idle",
+   "category": "commercial",
+   "condition_type": "threshold",
+   "threshold_operator": ">",
+   "threshold_value": 1800
+  },
+  {
+   "event_id": "commercial.power_take_off_engaged",
+   "category": "commercial",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1
+  },
+  {
+   "event_id": "diagnostics.dtc.B109B",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.B1115",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.B1182",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.B11D6",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.B1234",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.B124D",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.B1419",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.B142E",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.C004A",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.C1001",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.C2007",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.P0118",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.P0128",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.P0401",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.P0455",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.P04F0",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.P20EE",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0101",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0140",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0146",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0232",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0233",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0415",
+   "category": "safety"
+  },
+  {
+   "event_id": "diagnostics.dtc.U0553",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "diagnostics.dtc.U3000",
+   "category": "maintenance"
+  },
+  {
+   "event_id": "maintenance.brake_system_fault",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "brake_system_fault",
+    "brake_fault_active"
+   ]
+  },
+  {
+   "event_id": "maintenance.brake_wear",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 20
+  },
+  {
+   "event_id": "maintenance.camshaft_sensor_fault",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "camshaft_sensor_fault"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.catalyst_efficiency_low",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 85,
+   "json_fields": [
+    "catalyst_efficiency"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.charge_system_fault",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "charge_system_fault"
+   ]
+  },
+  {
+   "event_id": "maintenance.check_engine_light",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "dtc_codes_active",
+    "diagDTCActive",
+    "diagnosticsDTCActive"
+   ]
+  },
+  {
+   "event_id": "maintenance.coolant_critical_overheat",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 257,
+   "json_fields": [
+    "coolant_temp"
+   ]
+  },
+  {
+   "event_id": "maintenance.def_level_low",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 10,
+   "json_fields": [
+    "def_level"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.ecu_internal_flag",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "ecu_internal_flag"
+   ]
+  },
+  {
+   "event_id": "maintenance.engine_misfire_severe",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 50,
+   "json_fields": [
+    "misfire_count"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.engine_overspeed",
+   "category": "maintenance",
+   "threshold_operator": ">",
+   "threshold_value": 6000,
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.ev_battery_thermal_event",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 60,
+   "json_fields": [
+    "battery_temp_max"
+   ]
+  },
+  {
+   "event_id": "maintenance.filter_replacement",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 15
+  },
+  {
+   "event_id": "maintenance.high_engine_temp",
+   "category": "maintenance",
+   "threshold_operator": ">",
+   "threshold_value": 230,
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.invalid_data_from_ecm",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 0,
+   "json_fields": [
+    "ecm_data_valid"
+   ]
+  },
+  {
+   "event_id": "maintenance.lean_fuel_mixture",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 14,
+   "json_fields": [
+    "fuel_mixture_bank1"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.lost_comm_pcm",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 0,
+   "json_fields": [
+    "pcm_comm_status"
+   ]
+  },
+  {
+   "event_id": "maintenance.low_battery",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 11.5
+  },
+  {
+   "event_id": "maintenance.low_brake_fluid",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 20,
+   "json_fields": [
+    "brake_fluid_level"
+   ]
+  },
+  {
+   "event_id": "maintenance.low_fuel",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 5,
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.low_oil_pressure",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 15,
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.oil_life_low",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 10,
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.pcm_processor_fault",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "pcm_fault_active"
+   ]
+  },
+  {
+   "event_id": "maintenance.powertrain_malfunction",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "powertrain_fault"
+   ]
+  },
+  {
+   "event_id": "maintenance.small_evap_leak",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "evap_leak_detected"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.system_voltage_low_minor",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 12.4,
+   "json_fields": [
+    "batteryVoltage"
+   ]
+  },
+  {
+   "event_id": "maintenance.thermal_runaway",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 280,
+   "json_fields": [
+    "coolant_temp",
+    "CoolantTemp"
+   ]
+  },
+  {
+   "event_id": "maintenance.tire_pressure",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 25
+  },
+  {
+   "event_id": "maintenance.tire_tread_low",
+   "category": "maintenance",
+   "threshold_operator": "<",
+   "threshold_value": 3
+  },
+  {
+   "event_id": "maintenance.traction_control_fault",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "traction_control_fault"
+   ]
+  },
+  {
+   "event_id": "maintenance.trailer_brake_disconnected",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 0,
+   "json_fields": [
+    "trailer_brake_status",
+    "trailer_brake_disconnected"
+   ]
+  },
+  {
+   "event_id": "maintenance.transmission_failure",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "transmission_fault_active"
+   ]
+  },
+  {
+   "event_id": "maintenance.turbo_underboost",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 5,
+   "json_fields": [
+    "turbo_boost",
+    "TurboBoost"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.washer_fluid_low",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": 10,
+   "json_fields": [
+    "washer_fluid_level",
+    "washerFluid"
+   ]
+  },
+  {
+   "event_id": "maintenance.water_in_fuel",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "water_in_fuel"
+   ],
+   "requires_engine": true
+  },
+  {
+   "event_id": "maintenance.wheel_speed_sensor_lf",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "wheel_speed_sensor_lf_fault"
+   ]
+  },
+  {
+   "event_id": "maintenance.wheel_speed_sensor_rf",
+   "category": "maintenance",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "wheel_speed_sensor_rf_fault"
+   ]
+  },
+  {
+   "event_id": "safety.aeb_activation",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "aeb_act"
+   ]
+  },
+  {
+   "event_id": "safety.airbag_warning",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "airbag_warn",
+    "safetyAirbag",
+    "driverAirbagWarning"
+   ]
+  },
+  {
+   "event_id": "safety.antilock_brake_fault",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "abs_fault"
+   ]
+  },
+  {
+   "event_id": "safety.collision_detected",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "forward_collision_warning",
+    "ForwardCollisionWarning"
+   ]
+  },
+  {
+   "event_id": "safety.drowsy_driving",
+   "category": "safety",
+   "condition_type": "composite",
+   "threshold_operator": ">",
+   "threshold_value": 1,
+   "composite_condition": {
+    "conditions": [
+     {
+      "json_fields": [
+       "lateral_g",
+       "LateralG"
+      ],
+      "operator": ">",
+      "signal": "lateral_g",
+      "value": 1
+     },
+     {
+      "json_fields": [
+       "speed"
+      ],
+      "operator": ">",
+      "signal": "speed",
+      "value": 60
+     }
+    ],
+    "logic": "AND"
+   }
+  },
+  {
+   "event_id": "safety.esc_activation",
+   "category": "safety",
+   "threshold_operator": "=",
+   "threshold_value": 1
+  },
+  {
+   "event_id": "safety.harsh_acceleration",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 3.5,
+   "json_fields": [
+    "acceleration"
+   ]
+  },
+  {
+   "event_id": "safety.harsh_braking",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "<",
+   "threshold_value": -3.9,
+   "json_fields": [
+    "deceleration"
+   ]
+  },
+  {
+   "event_id": "safety.harsh_cornering",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 4.4,
+   "json_fields": [
+    "harsh_turn"
+   ]
+  },
+  {
+   "event_id": "safety.lane_departure",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "lane_departure_warn",
+    "laneDepartureWarning"
+   ]
+  },
+  {
+   "event_id": "safety.lighting_system_failure",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "lighting_fault"
+   ]
+  },
+  {
+   "event_id": "safety.phone_usage",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "phone_use",
+    "driverPhoneUsage"
+   ]
+  },
+  {
+   "event_id": "safety.seat_belt_unbuckled_while_moving",
+   "category": "safety",
+   "condition_type": "canonical"
+  },
+  {
+   "event_id": "safety.seatbelt_unfastened",
+   "category": "safety",
+   "threshold_operator": "=",
+   "threshold_value": 1
+  },
+  {
+   "event_id": "safety.service_steering",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": "=",
+   "threshold_value": 1,
+   "json_fields": [
+    "steering_fault"
+   ]
+  },
+  {
+   "event_id": "safety.speeding",
+   "category": "safety",
+   "condition_type": "simple",
+   "threshold_operator": ">",
+   "threshold_value": 65,
+   "json_fields": [
+    "speed"
+   ]
+  },
+  {
+   "event_id": "safety.tailgating",
+   "category": "safety",
+   "threshold_operator": "<",
+   "threshold_value": 2
+  },
+  {
+   "event_id": "safety.unsafe_lane_change",
+   "category": "safety",
+   "condition_type": "composite",
+   "threshold_operator": ">",
+   "threshold_value": 3,
+   "composite_condition": {
+    "conditions": [
+     {
+      "json_fields": [
+       "lateral_g",
+       "LateralG"
+      ],
+      "operator": ">",
+      "signal": "lateral_g",
+      "value": 3
+     },
+     {
+      "json_fields": [
+       "turn_signal",
+       "TurnSignalActive"
+      ],
+      "operator": "=",
+      "signal": "turn_signal",
+      "value": 0
+     },
+     {
+      "json_fields": [
+       "speed"
+      ],
+      "operator": ">",
+      "signal": "speed",
+      "value": 40
+     }
+    ],
+    "logic": "AND"
+   }
+  }
+ ]
+}

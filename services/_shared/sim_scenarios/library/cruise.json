@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "cruise",
+  "title": "Ordinary drive",
+  "description": "An ordinary drive along the trip route: speed rises and falls smoothly with the road, the gap to the car ahead stays sensible, and the cabin and lights stay steady. No events.",
+  "minTripSeconds": 75,
+  "motion": "route",
+  "steady": {},
+  "events": []
+}
