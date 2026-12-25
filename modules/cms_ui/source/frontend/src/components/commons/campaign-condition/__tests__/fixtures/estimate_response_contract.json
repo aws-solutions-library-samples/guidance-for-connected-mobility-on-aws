@@ -1,0 +1,51 @@
+{
+  "_comment": "POST /api/v1/campaigns/estimate response shape (data_processing_api.estimate_campaign). Top-level refusals are distinct CODE STRINGS; campaign/cars items are {code, reason}. A Python test pins this file's keys and types to the endpoint's real output (test_campaign_validation_api.py).",
+  "lakeEnabled": true,
+  "sampleBufferCap": 3000,
+  "campaign": {
+    "estimate": {
+      "samples_per_upload": 150,
+      "bytes_per_upload": 2048,
+      "billed_messages_per_upload": 1,
+      "uploads_per_day": null,
+      "messages_per_day": null,
+      "bytes_per_day": null,
+      "mb_per_driving_hour": null,
+      "mb_per_month": null
+    },
+    "refusals": [
+      {"code": "SAMPLE_BUFFER_OVER_CAP", "reason": "Campaign 0: buffer_size 3001 exceeds the CMS per-signal cap of 3000."}
+    ],
+    "warnings": [
+      {"code": "BYTES_RATE_OVER_LIMIT", "reason": "Total bytes/s 600000 exceeds the IoT Core per-connection limit of 524288 bytes/s."}
+    ],
+    "aggregate": {
+      "fwe_sample_memory_bytes": 4800,
+      "uploads_per_day": 0.0,
+      "messages_per_day": 0.0,
+      "bytes_per_day": 0.0,
+      "mb_per_driving_hour": 0.0,
+      "mb_per_month": 0.0
+    }
+  },
+  "cars": [
+    {
+      "vin": "MRDN0000000000002",
+      "refusals": [
+        {"code": "SAMPLE_MEMORY_OVER_FWE_LIMIT", "reason": "Total FWE sample memory 21,000,000 bytes across all campaigns exceeds the 20,971,520-byte limit (20 MiB; CollectionInspectionEngine.h:201)."}
+      ],
+      "warnings": [
+        {"code": "PUBLISH_RATE_OVER_LIMIT", "reason": "Total publish rate 120.00/s exceeds the IoT Core per-connection limit of 100/s."}
+      ],
+      "aggregate": {
+        "fwe_sample_memory_bytes": 21000000,
+        "uploads_per_day": 2880.0,
+        "messages_per_day": 2880.0,
+        "bytes_per_day": 5898240.0,
+        "mb_per_driving_hour": 0.73728,
+        "mb_per_month": 176.9472
+      }
+    }
+  ],
+  "refusals": ["SAMPLE_BUFFER_OVER_CAP", "SAMPLE_MEMORY_OVER_FWE_LIMIT"]
+}

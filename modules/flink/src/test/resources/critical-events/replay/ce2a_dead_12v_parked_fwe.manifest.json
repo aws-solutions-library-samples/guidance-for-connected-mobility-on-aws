@@ -1,0 +1,17 @@
+{
+  "base_profile": "ce2a_dead_12v_parked",
+  "compressed": true,
+  "expect_once": "EVT_12V_LOW_PARKED",
+  "powertrain": "ICE",
+  "profile": "ce2a_dead_12v_parked_fwe",
+  "rates": {
+    "coolant_rise_per_min": {},
+    "tire_pressure_drop_per_min": {},
+    "tire_temp_rise_per_min": {}
+  },
+  "reading_interval_ms": 60000,
+  "record_count": 41,
+  "scenario": "dead_12v_parked",
+  "seed": 308,
+  "variant": "fwe"
+}

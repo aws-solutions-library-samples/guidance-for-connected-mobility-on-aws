@@ -1,0 +1,21 @@
+{
+  "base_profile": "ce2b_quiet_forged_sample_burst",
+  "compressed": true,
+  "expect_none": [
+    "EVT_TIRE_BLOWOUT"
+  ],
+  "expect_unconfirmed": {
+    "critical_event.tire_blowout": 1
+  },
+  "note": "One forged tire upload with 120 samples per pressure field and 600 of 1401 (under FWTelemetryProcessor's 3000 per signal and 4000 total caps, which it applies first): only the oldest show FL 240 -> 0 kPa with 1401 2.0 g; the newest 19 per pressure and 91 of 1401 (the engine's S14 per-input bound, carTriggerSampleBounds: ceil(9000 ms / rate) + 1) read 240 kPa and 0.2 g. S14 keeps the newest, so the re-check never sees the blowout.",
+  "powertrain": "ICE",
+  "profile": "ce2b_quiet_forged_sample_burst_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 29,
+  "scenario": "quiet_forged_sample_burst",
+  "seed": 412,
+  "trigger_count": 1,
+  "units": "vss",
+  "variant": "fwe"
+}

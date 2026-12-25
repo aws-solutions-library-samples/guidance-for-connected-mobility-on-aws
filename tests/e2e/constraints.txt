@@ -1,0 +1,17 @@
+# Constraints for tests/e2e/.venv (security review c1 W1, issue 2026-12-16-clean-deploy-e2e-s5-s7-fail-on-fresh-stage):
+# the transitive dependencies of requirements.txt's four pins, each released on PyPI at least 7 days before
+# 2026-12-16. requirements.txt applies this file with `-c constraints.txt`. To change a pin, install into a fresh
+# venv with deployment/scripts/provision_e2e_venv.sh and compare `pip freeze` with this file plus requirements.txt.
+botocore==1.42.51
+certifi==2026.11.20
+charset-normalizer==3.4.4
+idna==3.21
+iniconfig==2.3.0
+jmespath==1.1.0
+packaging==26.0
+pluggy==1.6.0
+Pygments==2.21.0
+python-dateutil==2.9.0.post0
+s3transfer==0.16.0
+six==1.17.0
+urllib3==2.8.0

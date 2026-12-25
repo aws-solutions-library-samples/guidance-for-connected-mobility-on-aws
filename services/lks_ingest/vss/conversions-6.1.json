@@ -1,0 +1,194 @@
+{
+  "55": {
+    "old_path": "Vehicle.Powertrain.Engine.OilPressure",
+    "new_path": "Vehicle.Powertrain.CombustionEngine.EOP",
+    "from_unit": "PSI",
+    "to_unit": "kPa",
+    "factor": 6.894757293168361,
+    "offset": 0.0
+  },
+  "64": {
+    "old_path": "Vehicle.Powertrain.Transmission.Temperature",
+    "new_path": "Vehicle.Powertrain.Transmission.Temperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "66": {
+    "old_path": "Vehicle.Speed",
+    "new_path": "Vehicle.Speed",
+    "from_unit": "mph",
+    "to_unit": "km/h",
+    "factor": 1.609344,
+    "offset": 0.0
+  },
+  "108": {
+    "old_path": "Vehicle.ADAS.CruiseControl.SpeedSet",
+    "new_path": "Vehicle.ADAS.CruiseControl.SpeedSet",
+    "from_unit": "mph",
+    "to_unit": "km/h",
+    "factor": 1.609344,
+    "offset": 0.0
+  },
+  "115": {
+    "old_path": "Vehicle.ADAS.ParkingAssist.Front.Distance",
+    "new_path": "Vehicle.ADAS.ObstacleDetection.Front.Center.Distance",
+    "from_unit": "cm",
+    "to_unit": "m",
+    "factor": 0.01,
+    "offset": 0.0
+  },
+  "117": {
+    "old_path": "Vehicle.ADAS.ParkingAssist.Rear.Distance",
+    "new_path": "Vehicle.ADAS.ObstacleDetection.Rear.Center.Distance",
+    "from_unit": "cm",
+    "to_unit": "m",
+    "factor": 0.01,
+    "offset": 0.0
+  },
+  "175": {
+    "old_path": "Vehicle.Cabin.HVAC.CabinTemperature",
+    "new_path": "Vehicle.Cabin.HVAC.AmbientAirTemperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "182": {
+    "old_path": "Vehicle.Cabin.HVAC.Station.Row1.Left.Temperature",
+    "new_path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "183": {
+    "old_path": "Vehicle.Cabin.HVAC.Station.Row1.Right.Temperature",
+    "new_path": "Vehicle.Cabin.HVAC.Station.Row1.Passenger.Temperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "196": {
+    "old_path": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Pressure",
+    "new_path": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Pressure",
+    "from_unit": "PSI",
+    "to_unit": "kPa",
+    "factor": 6.894757293168361,
+    "offset": 0.0
+  },
+  "197": {
+    "old_path": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Temperature",
+    "new_path": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.AirTemperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "199": {
+    "old_path": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.Pressure",
+    "new_path": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.Pressure",
+    "from_unit": "PSI",
+    "to_unit": "kPa",
+    "factor": 6.894757293168361,
+    "offset": 0.0
+  },
+  "200": {
+    "old_path": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.Temperature",
+    "new_path": "Vehicle.Chassis.Axle.Row1.Wheel.Right.Tire.AirTemperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "202": {
+    "old_path": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.Pressure",
+    "new_path": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.Pressure",
+    "from_unit": "PSI",
+    "to_unit": "kPa",
+    "factor": 6.894757293168361,
+    "offset": 0.0
+  },
+  "203": {
+    "old_path": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.Temperature",
+    "new_path": "Vehicle.Chassis.Axle.Row2.Wheel.Left.Tire.AirTemperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "205": {
+    "old_path": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.Pressure",
+    "new_path": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.Pressure",
+    "from_unit": "PSI",
+    "to_unit": "kPa",
+    "factor": 6.894757293168361,
+    "offset": 0.0
+  },
+  "206": {
+    "old_path": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.Temperature",
+    "new_path": "Vehicle.Chassis.Axle.Row2.Wheel.Right.Tire.AirTemperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "223": {
+    "old_path": "Vehicle.Exterior.AirTemperature",
+    "new_path": "Vehicle.Exterior.AirTemperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "243": {
+    "old_path": "Vehicle.Odometer",
+    "new_path": "Vehicle.TraveledDistance",
+    "from_unit": "miles",
+    "to_unit": "m",
+    "factor": 1609.344,
+    "offset": 0.0
+  },
+  "257": {
+    "old_path": "Vehicle.Powertrain.Engine.CoolantTemperature",
+    "new_path": "Vehicle.Powertrain.CombustionEngine.EngineCoolant.Temperature",
+    "from_unit": "°F",
+    "to_unit": "Celsius",
+    "factor": 0.5555555555555556,
+    "offset": -17.77777777777778
+  },
+  "267": {
+    "old_path": "Vehicle.Powertrain.TractionBattery.Charging.ChargeRate",
+    "new_path": "Vehicle.Powertrain.TractionBattery.CurrentPower",
+    "from_unit": "kW",
+    "to_unit": "W",
+    "factor": 1000.0,
+    "offset": 0.0
+  },
+  "272": {
+    "old_path": "Vehicle.Powertrain.TractionBattery.Charging.TimeToComplete",
+    "new_path": "Vehicle.Powertrain.TractionBattery.Charging.TimeToComplete",
+    "from_unit": "min",
+    "to_unit": "s",
+    "factor": 60.0,
+    "offset": 0.0
+  },
+  "275": {
+    "old_path": "Vehicle.Powertrain.TractionBattery.Range",
+    "new_path": "Vehicle.Powertrain.TractionBattery.Range",
+    "from_unit": "mi",
+    "to_unit": "m",
+    "factor": 1609.344,
+    "offset": 0.0
+  },
+  "1406": {
+    "old_path": "",
+    "new_path": "Vehicle.ADAS.ObstacleDetection.Front.Center.TimeGap",
+    "from_unit": "seconds",
+    "to_unit": "ms",
+    "factor": 1000.0,
+    "offset": 0.0
+  }
+}

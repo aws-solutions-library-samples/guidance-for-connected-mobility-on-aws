@@ -1,0 +1,208 @@
+{
+  "_comment": "Inventory of all code that reads the decoderManifest field written by FWTelemetryProcessor.java into every decoded FWE telemetry record. T3.1b guard uses this to STOP if an un-inventoried reader appears. See spec 2026-12-01-fwe-per-model-manifests \u00a7 D8 item 3. Each entry may carry an \"anchor\": a substring of the cited code (containing \"match\") that occurs once in the file; when code above it moves, the guard and test_fwe_reader_inventories place the entry by its anchor instead of failing (prompt 350, fwe_manifest_move_guard.resolve_citation_line).",
+  "field": "decoderManifest",
+  "readers": [
+    {
+      "repo": "cms",
+      "path": "modules/flink/src/main/java/com/cms/telemetry/FWTelemetryProcessor.java",
+      "line": 585,
+      "match": "decoderManifest",
+      "anchor": "out.put(\"decoderManifest\", SyncIds.baseName(decoderSyncId));",
+      "handling": "writes",
+      "comparesToLiteral": false,
+      "note": "Writes the manifest base name (stripped of @h suffix via SyncIds.baseName) into every decoded FWE telemetry record"
+    },
+    {
+      "repo": "cms",
+      "path": "services/connectors/subscriptions/_lib/source_dispatch.py",
+      "line": 117,
+      "match": "decoderManifest",
+      "anchor": "\"decoderManifest\", \"campaignSyncId\", \"dataSourceRoute\", \"oem\",",
+      "handling": "passes through",
+      "comparesToLiteral": false,
+      "note": "CS connector includes decoderManifest in flat_row_envelope; field is passed through unchanged to CS data products"
+    },
+    {
+      "repo": "adp",
+      "path": "platform-foundation/source/optional/cms_ingest/stream_transformer/projections.py",
+      "line": 510,
+      "match": "dataSourceRoute",
+      "anchor": "{\"vehicleId\", \"timestamp\", \"signals\", \"dataSourceRoute\"}",
+      "handling": "excludes",
+      "comparesToLiteral": false,
+      "note": "ADP telemetry whitelist (_TELEMETRY_WHITELIST) contains only vehicleId/timestamp/signals/dataSourceRoute; decoderManifest is excluded by omission and dropped from the ADP telemetry table"
+    },
+    {
+      "repo": "adp",
+      "path": "platform-foundation/source/optional/cms_ingest/stream_transformer/projections.py",
+      "line": 135,
+      "match": "decoderManifestRef",
+      "anchor": "\"decoderManifestRef\",",
+      "handling": "excludes",
+      "comparesToLiteral": false,
+      "note": "ADP vehicles projection block lists decoderManifestRef (IoT thing attribute) in its exclusion-adjacent block; the telemetry decoderManifest field is similarly not projected into the ADP vehicles table"
+    }
+  ],
+  "ignored": [
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/components/screens/data-model/CampaignCoveragePanel.tsx",
+      "line": 342,
+      "match": "decoderManifest",
+      "anchor": "* but a pinned one must only show models whose decoderManifest equals the pin.",
+      "reason": "Comment on the ECU roster filter (retire spec D8): coverageByModel[].decoderManifest from the campaign API; not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/campaign_validation.py",
+      "line": 1739,
+      "match": "decoderManifest",
+      "anchor": "\"decoderManifest\": None,",
+      "reason": "coverage_by_model output key set to None for a model that doesn't resolve (retire spec D3 MANIFEST_UNRESOLVED); never read from telemetry"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/data_processing_api.py",
+      "line": 4128,
+      "match": "decoderManifest",
+      "anchor": "'decoderManifest': None,",
+      "reason": "Assign coverageByModel response key set to None for an unresolved model (retire spec D3); API output, not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "services/connectors/subscriptions/_lib/source_dispatch.py",
+      "line": 96,
+      "match": "decoderManifest",
+      "anchor": "#   other writers: FWE onboard rows (`door_*`, `lat`, `lng`, `decoderManifest`)",
+      "reason": "Comment in docstring describing flat-row shapes; not a code read of the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/cms_ui/source/frontend/src/components/data-processing/campaignCondition.ts",
+      "line": 77,
+      "match": "decoderManifest",
+      "anchor": "decoderManifest?: string;",
+      "reason": "UI campaign-condition input type and its 'select a decoder manifest' validation; not the telemetry field. Re-derived after 2a's Group 7 merge, 2026-12-03."
+    },
+    {
+      "repo": "cms",
+      "path": "modules/cms_ui/source/frontend/src/components/data-processing/campaignCondition.ts",
+      "line": 94,
+      "match": "decoderManifest",
+      "anchor": "if (!i.decoderManifest) return 'Please select a decoder manifest before submitting.';",
+      "reason": "UI campaign-condition input type and its 'select a decoder manifest' validation; not the telemetry field. Re-derived after 2a's Group 7 merge, 2026-12-03."
+    },
+    {
+      "repo": "cms",
+      "path": "modules/cms_ui/source/frontend/src/components/commons/campaign-condition/useValidateDebounced.ts",
+      "line": 45,
+      "match": "decoderManifest",
+      "anchor": "decoderManifest: string | null;",
+      "reason": "Type of the /campaigns/validate response coverageByModel entry (decoderManifest = per-model manifest base from the API, 2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/components/screens/data-model/CampaignCoveragePanel.tsx",
+      "line": 334,
+      "match": "decoderManifest",
+      "anchor": "* - Pinned campaign: lists only entries whose `decoderManifest` equals the pin.",
+      "reason": "CS portal coverage panel renders/filters coverageByModel[].decoderManifest from the campaign API (2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/campaign_validation.py",
+      "line": 1716,
+      "match": "decoderManifest",
+      "anchor": "``modelManifestName``, ``decoderManifest``, ``decoderManifestSyncId``,",
+      "reason": "coverage_by_model output key: the decoder manifest base a model resolves to (2c D5 coverageByModel); computed from model rows and pointers, never read from telemetry"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/campaign_validation.py",
+      "line": 1760,
+      "match": "decoderManifest",
+      "anchor": "\"decoderManifest\": base,",
+      "reason": "coverage_by_model output key: the decoder manifest base a model resolves to (2c D5 coverageByModel); computed from model rows and pointers, never read from telemetry"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/cms_ui/source/frontend/src/components/commons/CreateCampaignWizard.tsx",
+      "line": 516,
+      "match": "decoderManifest",
+      "anchor": "{ id: 'manifest', header: 'Decoder manifest', cell: (r: any) => r.decoderManifest || '\u2014' },",
+      "reason": "API response key, not the telemetry field: renders coverageByModel[].decoderManifest, the per-model decoder manifest base the campaign API returns (2c spec D5); never reads a telemetry record"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/api/dataModelClient.ts",
+      "line": 521,
+      "match": "decoderManifest",
+      "anchor": "readonly decoderManifest: string | null;  // null for an unresolved model (retire spec D3)",
+      "reason": "CS portal client type for the campaign API coverageByModel entry (decoderManifest = per-model manifest base, 2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/components/screens/data-model/CampaignCoveragePanel.tsx",
+      "line": 333,
+      "match": "decoderManifest",
+      "anchor": "* - Pinned campaign: lists only entries whose `decoderManifest` equals the pin.",
+      "reason": "CS portal coverage panel renders/filters coverageByModel[].decoderManifest from the campaign API (2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/components/screens/data-model/CampaignCoveragePanel.tsx",
+      "line": 355,
+      "match": "decoderManifest",
+      "anchor": "// For pinned campaigns: show only models whose decoderManifest equals the pin.",
+      "reason": "CS portal coverage panel renders/filters coverageByModel[].decoderManifest from the campaign API (2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/components/screens/data-model/CampaignCoveragePanel.tsx",
+      "line": 388,
+      "match": "decoderManifest",
+      "anchor": "id: \"decoderManifest\",",
+      "reason": "CS portal coverage panel renders/filters coverageByModel[].decoderManifest from the campaign API (2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/connected_services_ui/src/components/screens/data-model/CampaignCoveragePanel.tsx",
+      "line": 393,
+      "match": "decoderManifest",
+      "anchor": "{item.decoderManifest}",
+      "reason": "CS portal coverage panel renders/filters coverageByModel[].decoderManifest from the campaign API (2c D5); not the telemetry field"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/data_processing_api.py",
+      "line": 925,
+      "match": "decoderManifest",
+      "anchor": "'decoderManifest': decimal_to_float(meta_resp['Item']),",
+      "reason": "Data-processing API response key (manifest metadata, or the per-car/per-model manifest base in assign coverageByModel/carManifests, 2c D5); not a read of the telemetry decoderManifest field"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/data_processing_api.py",
+      "line": 4147,
+      "match": "decoderManifest",
+      "anchor": "'decoderManifest': grp['base'],",
+      "reason": "Data-processing API response key (manifest metadata, or the per-car/per-model manifest base in assign coverageByModel/carManifests, 2c D5); not a read of the telemetry decoderManifest field"
+    },
+    {
+      "repo": "cms",
+      "path": "services/data_processing/lambda/data_processing_api.py",
+      "line": 4232,
+      "match": "decoderManifest",
+      "anchor": "'decoderManifest': snap['baseName'],",
+      "reason": "Data-processing API response key (manifest metadata, or the per-car/per-model manifest base in assign coverageByModel/carManifests, 2c D5); not a read of the telemetry decoderManifest field"
+    },
+    {
+      "repo": "cms",
+      "path": "modules/flink/src/main/java/com/cms/telemetry/FWTelemetryProcessor.java",
+      "line": 559,
+      "match": "decoderManifest",
+      "anchor": "// failure (it emits a record with decoderManifest: \"\").",
+      "reason": "Comment (2b F7.1b W1): a proto with no decoder_sync_id decodes to a record whose decoderManifest is \"\"; describes the writer at the readers entry below, not a read of the field"
+    }
+  ]
+}

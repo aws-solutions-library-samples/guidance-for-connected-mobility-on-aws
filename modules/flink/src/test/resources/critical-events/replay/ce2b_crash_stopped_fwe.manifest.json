@@ -1,0 +1,16 @@
+{
+  "base_profile": "ce2b_crash_stopped",
+  "compressed": true,
+  "expect_once": "EVT_CRASH_STOPPED",
+  "expect_trigger": "car",
+  "powertrain": "ICE",
+  "profile": "ce2b_crash_stopped_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 14,
+  "scenario": "crash_stopped",
+  "seed": 400,
+  "trigger_count": 1,
+  "units": "vss",
+  "variant": "fwe"
+}

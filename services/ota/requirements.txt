@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Runtime for services/ota (ota_pb2.py is Python gencode 6.33.4; the runtime must be 6.x >= 6.33.4).
+protobuf==6.33.6
+# MSK IAM SASL producer for ota-control (services/ota/control_publisher.py), same pins as services/connectors/oem1.
+kafka-python-ng==2.2.3
+aws-msk-iam-sasl-signer-python==1.0.2

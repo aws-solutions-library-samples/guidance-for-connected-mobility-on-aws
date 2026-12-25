@@ -1,0 +1,16 @@
+{
+  "base_profile": "ce2b_engine_stalled_moving",
+  "compressed": true,
+  "expect_once": "EVT_ENGINE_STALLED",
+  "expect_trigger": "car",
+  "powertrain": "ICE",
+  "profile": "ce2b_engine_stalled_moving_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 14,
+  "scenario": "engine_stalled_moving",
+  "seed": 403,
+  "trigger_count": 1,
+  "units": "vss",
+  "variant": "fwe"
+}

@@ -1,0 +1,59 @@
+From: CMS simulation (AWS Guidance for Connected Mobility on AWS)
+Subject: [PATCH] Install the FWE library with MicroPython: export micropython_embed
+
+With FWE_FEATURE_MICROPYTHON and FWE_BUILD_EXECUTABLE=Off, FWE v1.3.5 fails at
+CMake generate time: install(EXPORT AwsIotFweTargets) includes the fwe target,
+which links micropython_embed, a target in no export set, and fwe and
+micropython_embed carry MicroPython include paths inside the build tree as
+INTERFACE_INCLUDE_DIRECTORIES.
+
+This patch changes CMake only. It wraps the MicroPython include paths in a quoted
+"$<BUILD_INTERFACE:...>" (quoted, so the three-path list stays one argument; FWE's
+public headers include no MicroPython header, so an installed consumer needs none),
+and in the library build installs
+micropython_embed's static archive into the AwsIotFweTargets export set, so a
+consumer linking AwsIotFwe::fwe also links AwsIotFwe::micropython_embed. The
+executable build is unchanged: the install block is library-only, and
+$<BUILD_INTERFACE:...> expands to the same paths inside the build tree.
+
+Spec: .kiro/specs/2026-12-23-fwe-python-custom-functions/ (decisions 2026-12-23
+"User sign-off: FWE patch 8").
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2caec14..65f7405 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -622,7 +622,7 @@ if(FWE_FEATURE_VISION_SYSTEM_DATA)
+ endif()
+ 
+ if(FWE_FEATURE_MICROPYTHON)
+-  target_include_directories(fwe SYSTEM PUBLIC "${MICROPYTHON_INCLUDE_DIRS}")
++  target_include_directories(fwe SYSTEM PUBLIC "$<BUILD_INTERFACE:${MICROPYTHON_INCLUDE_DIRS}>")
+   target_link_libraries(fwe micropython_embed)
+ endif()
+ if(FWE_FEATURE_CPYTHON)
+@@ -668,6 +668,12 @@ else()
+     EXPORT AwsIotFweTargets
+     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+   )
++  if(FWE_FEATURE_MICROPYTHON)
++    install(TARGETS micropython_embed
++      EXPORT AwsIotFweTargets
++      ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
++    )
++  endif()
+   install(EXPORT AwsIotFweTargets
+         FILE AwsIotFweTargets.cmake
+         NAMESPACE AwsIotFwe::
+diff --git a/cmake/micropython.cmake b/cmake/micropython.cmake
+index 101f500..688cb93 100644
+--- a/cmake/micropython.cmake
++++ b/cmake/micropython.cmake
+@@ -41,6 +41,6 @@ set(MICROPYTHON_INCLUDE_DIRS
+     ${CMAKE_CURRENT_BINARY_DIR}/micropython/micropython_embed/port
+ )
+ target_include_directories(micropython_embed PUBLIC
+-    ${MICROPYTHON_INCLUDE_DIRS})
++    "$<BUILD_INTERFACE:${MICROPYTHON_INCLUDE_DIRS}>")
+ 
+ target_compile_options(micropython_embed PRIVATE -Wno-conversion -Wno-extra -Wno-pedantic)

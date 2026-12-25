@@ -1,0 +1,234 @@
+{
+  "version": "1.0",
+  "digest": "02969fa33d98caf7e9ca5d04125ff2b11309af4f7c263bdb263d3d5b2aaedc97",
+  "location_count": 77,
+  "routes_per_location": 20,
+  "total_routes": 1540,
+  "cells": {
+    "Atlanta/demo-rental-carshare": 100,
+    "Austin/demo-rental-carshare": 100,
+    "Nashville/demo-rental-carshare": 100,
+    "Boston/demo-rental-carshare": 100,
+    "Chicago/demo-rental-carshare": 100,
+    "Charlotte/demo-rental-carshare": 100,
+    "Denver/demo-rental-carshare": 100,
+    "Miami/demo-rental-carshare": 100,
+    "Portland/demo-rental-carshare": 100,
+    "Phoenix/demo-rental-carshare": 100,
+    "Sacramento/demo-rental-carshare": 100,
+    "Seattle/demo-rental-carshare": 100,
+    "Atlanta/demo-lastmile-delivery": 20,
+    "Austin/demo-lastmile-delivery": 20,
+    "Boston/demo-lastmile-delivery": 20,
+    "Chicago/demo-lastmile-delivery": 20,
+    "Miami/demo-lastmile-delivery": 20,
+    "Phoenix/demo-lastmile-delivery": 20,
+    "Sacramento/demo-lastmile-delivery": 20,
+    "Seattle/demo-lastmile-delivery": 20,
+    "Atlanta/demo-field-service": 20,
+    "Austin/demo-field-service": 20,
+    "Boston/demo-field-service": 20,
+    "Chicago/demo-field-service": 20,
+    "Phoenix/demo-field-service": 20,
+    "Seattle/demo-field-service": 20,
+    "Portland/demo-city-public": 60
+  },
+  "cell_distances": {
+    "Atlanta/demo-field-service": {
+      "routes": 20,
+      "mean_distance_miles": 13.719,
+      "miles_per_trip": 12.5,
+      "ratio": 1.0975
+    },
+    "Atlanta/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 9.53,
+      "miles_per_trip": 8.5,
+      "ratio": 1.1212
+    },
+    "Atlanta/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 26.238,
+      "miles_per_trip": 25.0,
+      "ratio": 1.0495
+    },
+    "Austin/demo-field-service": {
+      "routes": 20,
+      "mean_distance_miles": 12.06,
+      "miles_per_trip": 12.5,
+      "ratio": 0.9648
+    },
+    "Austin/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 9.284,
+      "miles_per_trip": 8.5,
+      "ratio": 1.0922
+    },
+    "Austin/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 27.795,
+      "miles_per_trip": 25.0,
+      "ratio": 1.1118
+    },
+    "Boston/demo-field-service": {
+      "routes": 20,
+      "mean_distance_miles": 13.115,
+      "miles_per_trip": 12.5,
+      "ratio": 1.0492
+    },
+    "Boston/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 8.509,
+      "miles_per_trip": 8.5,
+      "ratio": 1.0011
+    },
+    "Boston/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 24.394,
+      "miles_per_trip": 25.0,
+      "ratio": 0.9758
+    },
+    "Charlotte/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 27.262,
+      "miles_per_trip": 25.0,
+      "ratio": 1.0905
+    },
+    "Chicago/demo-field-service": {
+      "routes": 20,
+      "mean_distance_miles": 13.023,
+      "miles_per_trip": 12.5,
+      "ratio": 1.0418
+    },
+    "Chicago/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 9.509,
+      "miles_per_trip": 8.5,
+      "ratio": 1.1187
+    },
+    "Chicago/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 27.448,
+      "miles_per_trip": 25.0,
+      "ratio": 1.0979
+    },
+    "Denver/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 25.618,
+      "miles_per_trip": 25.0,
+      "ratio": 1.0247
+    },
+    "Miami/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 8.962,
+      "miles_per_trip": 8.5,
+      "ratio": 1.0544
+    },
+    "Miami/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 24.487,
+      "miles_per_trip": 25.0,
+      "ratio": 0.9795
+    },
+    "Nashville/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 25.008,
+      "miles_per_trip": 25.0,
+      "ratio": 1.0003
+    },
+    "Phoenix/demo-field-service": {
+      "routes": 20,
+      "mean_distance_miles": 14.113,
+      "miles_per_trip": 12.5,
+      "ratio": 1.1291
+    },
+    "Phoenix/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 9.041,
+      "miles_per_trip": 8.5,
+      "ratio": 1.0636
+    },
+    "Phoenix/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 27.903,
+      "miles_per_trip": 25.0,
+      "ratio": 1.1161
+    },
+    "Portland/demo-city-public": {
+      "routes": 60,
+      "mean_distance_miles": 10.534,
+      "miles_per_trip": 10.0,
+      "ratio": 1.0534
+    },
+    "Portland/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 28.089,
+      "miles_per_trip": 25.0,
+      "ratio": 1.1236
+    },
+    "Sacramento/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 8.094,
+      "miles_per_trip": 8.5,
+      "ratio": 0.9522
+    },
+    "Sacramento/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 28.67,
+      "miles_per_trip": 25.0,
+      "ratio": 1.1468
+    },
+    "Seattle/demo-field-service": {
+      "routes": 20,
+      "mean_distance_miles": 14.259,
+      "miles_per_trip": 12.5,
+      "ratio": 1.1407
+    },
+    "Seattle/demo-lastmile-delivery": {
+      "routes": 20,
+      "mean_distance_miles": 9.552,
+      "miles_per_trip": 8.5,
+      "ratio": 1.1237
+    },
+    "Seattle/demo-rental-carshare": {
+      "routes": 100,
+      "mean_distance_miles": 24.055,
+      "miles_per_trip": 25.0,
+      "ratio": 0.9622
+    }
+  },
+  "circuity": 1.3,
+  "circuity_overrides": {
+    "loc-bna-airport": 1.546,
+    "loc-bna-downtown": 1.352,
+    "loc-bna-hub1": 1.571,
+    "loc-bna-hub2": 1.379,
+    "loc-bna-hub3": 1.709,
+    "loc-bos-airport": 1.545,
+    "loc-bos-downtown": 1.614,
+    "loc-bos-hub1": 1.472,
+    "loc-bos-hub2": 1.591,
+    "loc-bos-hub3": 1.49,
+    "loc-city-pdx-central": 1.399,
+    "loc-city-pdx-north": 1.802,
+    "loc-city-pdx-south": 1.527,
+    "loc-del-bos": 1.538,
+    "loc-del-sac": 2.05,
+    "loc-den-airport": 1.978,
+    "loc-den-downtown": 1.514,
+    "loc-den-hub1": 1.391,
+    "loc-den-hub2": 1.391,
+    "loc-den-hub3": 1.409,
+    "loc-fld-aus": 1.532,
+    "loc-sea-airport": 1.872,
+    "loc-sea-downtown": 1.392,
+    "loc-sea-hub1": 1.656,
+    "loc-sea-hub2": 1.629,
+    "loc-sea-hub3": 1.728
+  },
+  "calls_made": 1555,
+  "waypoint_redraws": 15,
+  "locations_sha256": "069e604a71426208d942b0fd92d38cfec29e9c63e4ecc872312ba7f6b11bc7fb",
+  "duty_cycle_sha256": "a5f29101c007c87583cec48253496b76bf96c33c748ec1ab2edb895c92b51ace",
+  "calculator_name": "cms-staging-ui-route-calculator"
+}

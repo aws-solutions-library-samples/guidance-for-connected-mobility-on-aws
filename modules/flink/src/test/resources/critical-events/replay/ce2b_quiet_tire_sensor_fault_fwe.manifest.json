@@ -1,0 +1,21 @@
+{
+  "base_profile": "ce2b_quiet_tire_sensor_fault",
+  "compressed": true,
+  "expect_none": [
+    "EVT_TIRE_BLOWOUT"
+  ],
+  "expect_unconfirmed": {
+    "critical_event.tire_blowout": 1
+  },
+  "note": "FL reads 0 kPa while 1401 stays 0.2 g: the pressure-only car form triggers; the cloud rule's 1401 term (>= 1.5 g) never confirms.",
+  "powertrain": "ICE",
+  "profile": "ce2b_quiet_tire_sensor_fault_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 14,
+  "scenario": "quiet_tire_sensor_fault",
+  "seed": 410,
+  "trigger_count": 1,
+  "units": "vss",
+  "variant": "fwe"
+}

@@ -1,0 +1,182 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# FWE Collection Profiles — CMS campaign sizing reference.
+#
+# Read by:
+#   deployment/scripts/sync_fwe_collection_profiles.py   → generates
+#       services/data_processing/lambda/fwe_collection_profiles.json
+#       (adds driving_hours_per_month from deployment/config/duty_cycle.yaml)
+#   services/data_processing/lambda/fwe_collection_estimate.py  → reads the JSON
+#   services/data_processing/lambda/data_processing_api.py      → passes JSON to estimator (T8.2)
+#
+# To add a profile: add an entry under `profiles` with signal_groups, upload_interval_s and
+# trigger, then run `python3 deployment/scripts/sync_fwe_collection_profiles.py` to regenerate
+# the JSON consumed by the Lambda asset (which cannot read YAML).
+
+# ─── Limits ──────────────────────────────────────────────────────────────────
+limits:
+  iot_payload_bytes: 131072        # IoT Core max publish payload (128 KiB = 131,072 bytes)
+  iot_metering_bytes: 5120         # IoT Core billing increment (5 KB)
+  iot_max_publishes_per_s: 100     # per MQTT connection
+  iot_max_bytes_per_s: 524288      # per MQTT connection (512 KB/s = 524,288 bytes/s)
+  fwe_sample_memory_bytes: 20971520  # FWE max sample RAM per car (20 MiB; see comment in constants)
+  cms_sample_buffer_cap: 3000      # CMS per-signal sampleBufferSize cap (deployment setting)
+
+# ─── Constants ───────────────────────────────────────────────────────────────
+constants:
+  # Measured 2026-12-01 on staging (505 uploads decoded: 17.1–17.2 bytes per CapturedSignal
+  # protobuf).  Used for upload-size estimates.
+  # This is the buffer-1 average (most sample relative_time_ms values fit in a 2-byte
+  # protobuf varint for short upload windows).  For longer upload windows (~20–30 s),
+  # approximately 59 % of samples carry a 3-byte relative_time_ms varint, pushing the
+  # average to ~17.6 B per sample.  The continuous-at-20 s upload (~108 KB) is still
+  # under 128 KiB, but the monthly figure derived from spec D7's 17 B assumption is
+  # approximately 3 % low for long-window campaigns.
+  bytes_per_sample_wire: 17
+
+  # FWE in-memory bytes per sample (T = double, the most common signal type):
+  #   sizeof(SignalSample<double>) = sizeof(SampleConsumed) + sizeof(double) + sizeof(Timestamp)
+  #   SampleConsumed.mAlreadyConsumed = std::bitset<MAX_NUMBER_OF_ACTIVE_CONDITION> = bitset<256> = 32 bytes
+  #   Source: CollectionInspectionAPITypes.h:29  (MAX_NUMBER_OF_ACTIVE_CONDITION = 256)
+  #           CollectionInspectionAPITypes.h:244  (struct SampleConsumed { bitset mAlreadyConsumed; })
+  #           CollectionInspectionAPITypes.h:275  (struct SignalSample<T> : SampleConsumed { T mValue; Timestamp mTimestamp; })
+  #   Memory budget enforced at: CollectionInspectionEngine.h:201  (MAX_SAMPLE_MEMORY = 20*1024*1024)
+  #   Budget check:              CollectionInspectionEngine.cpp:336 (requiredBytes = mSize * sizeof(SignalSample<T>))
+  bytes_per_sample_memory: 48      # 32 (bitset<256>) + 8 (double) + 8 (Timestamp/uint64_t)
+
+  # Fixed protobuf framing overhead per upload beyond per-sample content; measured from staging
+  # (upload protobuf 362–543 bytes, 18.1–28.5 samples: header ≈ 362 − 18.1×17 ≈ 54 bytes).
+  upload_header_bytes: 55
+
+  # Cellular data plan limit per month; null until the fleet operator states a cap.
+  data_plan_bytes_per_month: null
+
+  # FWE TelemetryDataSender constants used by the estimator.
+  fwe:
+    # Maximum number of recursive halvings before a part is dropped.
+    # TelemetryDataSender.h:98  UPLOAD_PROTO_RECURSION_LIMIT = 2
+    # At most 2^2 = 4 parts per upload; a quarter that still exceeds maxSendSize is dropped.
+    upload_split_recursion_limit: 2
+
+# ─── Upload split rule (read from FWE v1.3.5) ────────────────────────────────
+# Source: TelemetryDataSender.cpp:52-55, TelemetryDataSender.h:98,
+#         DataSenderProtoWriter.cpp:52, IoTFleetWiseEngine.cpp:705-708.
+#
+# FWE splits oversized payloads in two distinct ways, applied in this order:
+#
+# 1. Proactive chunking.  TelemetryDataSender serialises a part once FWE's own
+#    size ESTIMATE reaches transmitSizeThreshold (TelemetryDataSender.h:121).
+#    The estimate is 20 bytes per numeric sample (DataSenderProtoWriter.cpp:52:
+#    4-byte signalID + 8-byte relativeTime + 8-byte double value).
+#    The threshold starts at 80 % of maxSendSize = 0.8 × 131,072 = 104,858 bytes
+#    (IoTFleetWiseEngine.cpp:705).  It adapts: it rises 10 % after any upload
+#    whose actual size is below 70 % of maxSendSize (cpp:403-407), and falls
+#    10 % after any upload above 90 % of maxSendSize (cpp:347-351).  There is no
+#    cap and no reset, and the config object is shared across ALL campaigns on
+#    the same car.  Consequence: a car that also runs a small-upload campaign
+#    (e.g. the routine profile, ~500 bytes) will push the threshold upward over
+#    time until proactive chunking stops firing, leaving the halving fallback as
+#    the operative split path.
+#
+# 2. Halving fallback.  When a serialised part's actual byte size still exceeds
+#    maxSendSize (131,072 bytes), FWE calls splitVehicleData (cpp:374), moves
+#    half the sample entries into a new proto, and recurses at recursionLevel+1.
+#    Recursion is capped at UPLOAD_PROTO_RECURSION_LIMIT = 2 (TelemetryDataSender.h:98),
+#    yielding at most 2^2 = 4 parts.  If a quarter still exceeds maxSendSize after
+#    2 halvings it is DROPPED (cpp:360-363, logged as "Payload dropped as it could
+#    not be split smaller than maximum payload size.").
+#
+# Estimator implication: an upload whose quarter exceeds the IoT payload limit will
+# lose samples at runtime.  FWE keeps the fixed header in every part when halving
+# (DataSenderProtoWriter.cpp:223 splitVehicleData moves only captured_signals), so the
+# correct per-part size is:
+#   header + ceil(n / 2^upload_split_recursion_limit) × wire_bytes_per_sample
+# where wire_bytes_per_sample = 13 + varint_len(2 * window_ms - 1) + 2 (relative_time_ms is sint64, zigzag);
+# event-triggered campaigns use 19 B, because an event upload sends the whole unconsumed buffer.
+# The estimator issues SINGLE_PART_OVER_IOT_PAYLOAD (a refusal) when this exceeds
+# iot_payload_bytes.  UPLOAD_OVER_IOT_PAYLOAD (a warning) is issued for uploads that FWE
+# can fully split (part ≤ iot_payload_bytes) but which exceed 131,072 bytes total.
+
+# ─── Stress case ─────────────────────────────────────────────────────────────
+# Hours driven per day for a worst-case commercial vehicle; used by the estimator when
+# driving_hours_per_day is not supplied by the caller.  Fleet-type hours are computed by
+# sync_fwe_collection_profiles.py from deployment/config/duty_cycle.yaml.
+stress_driving_hours_per_day: 10
+
+# ─── Profiles ────────────────────────────────────────────────────────────────
+# Each profile is a campaign template.  signal_groups lists groups of signals sharing the
+# same buffer_size; count is the number of signals in the group.  For time-based profiles
+# buffer_size = floor(upload_interval_s * 1000 / cycle_ms).  For event-triggered profiles
+# buffer_size = rate_hz * (pre_trigger_s + post_trigger_s).
+#
+# Signals are from services/simulation/can/cms-fleet.dbc (262 signals, 75 cycle-timed).
+profiles:
+  routine:
+    description: >-
+      30-second time-based campaign, single sample per signal — the existing
+      CMS default.  One upload per 30 s, 1 WCU per upload in DynamoDB.
+    trigger: time_based
+    upload_interval_s: 30
+    signal_groups:
+      # Representative group: a few dozen cycle-timed signals at buffer 1.
+      # Actual campaigns name specific signals; this group approximates today's fleet campaigns
+      # (18–28 signals per upload from staging measurements).
+      - description: cycle_timed_signals
+        count: 25
+        buffer_size: 1
+
+  event_capture:
+    description: >-
+      22 fast signals (100 ms CAN cycle) at 10 Hz collection rate, 10 s before
+      + 5 s after a trigger event.  One upload per event.
+    trigger: event
+    pre_trigger_s: 10
+    post_trigger_s: 5
+    signal_groups:
+      # 22 signals at 10 Hz × 15 s window = 150 samples per signal per event.
+      # CAN 100 ms signals from cms-fleet.dbc (GenMsgCycleTime 100 ms, 4 messages,
+      # IDs 256/258/320/321): VehicleSpeed, EngineRPM, EngineTemp, IgnitionOn,
+      # Acceleration, Deceleration, Odometer, FuelRate, HarshBraking, HarshAcceleration,
+      # HarshTurn, SpeedViolation, AEBActivation, ABSActivation, ESCActivation,
+      # AirbagWarning, TractionControl, StabilityControl, PhoneUsage, SeatbeltViolation,
+      # LateralG, FollowingDistance.
+      - description: fast_100ms_signals
+        count: 22
+        cycle_ms: 100
+        buffer_size: 150   # 10 Hz × (10 s + 5 s) = 150
+
+  continuous:
+    description: >-
+      Every cycle-timed signal at its CAN rate, 20-second uploads.
+      ~6,160 samples per upload, ~104.8 KB (under IoT Core 128 KiB limit).
+      At 30 s uploads the size would be ~157 KB (FWE splits in half).
+    trigger: time_based
+    upload_interval_s: 20
+    signal_groups:
+      # 75 cycle-timed signals from cms-fleet.dbc (all messages with GenMsgCycleTime set).
+      # buffer_size = floor(upload_interval_s * 1000 / cycle_ms).
+      - description: 100ms_signals
+        count: 22
+        cycle_ms: 100
+        buffer_size: 200   # 20000 ms / 100 ms
+      - description: 200ms_signals
+        count: 6
+        cycle_ms: 200
+        buffer_size: 100   # 20000 ms / 200 ms
+      - description: 500ms_signals
+        count: 21
+        cycle_ms: 500
+        buffer_size: 40    # 20000 ms / 500 ms
+      - description: 1000ms_signals
+        count: 12
+        cycle_ms: 1000
+        buffer_size: 20    # 20000 ms / 1000 ms
+      - description: 2000ms_signals
+        count: 4
+        cycle_ms: 2000
+        buffer_size: 10    # 20000 ms / 2000 ms
+      - description: 5000ms_signals
+        count: 10
+        cycle_ms: 5000
+        buffer_size: 4     # 20000 ms / 5000 ms

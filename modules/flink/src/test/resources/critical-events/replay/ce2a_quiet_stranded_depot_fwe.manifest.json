@@ -1,0 +1,53 @@
+{
+  "base_profile": "ce2a_quiet_stranded_depot",
+  "compressed": true,
+  "expect_none": [
+    "EVT_STRANDED"
+  ],
+  "known_place": "inside_depot",
+  "powertrain": "ICE",
+  "profile": "ce2a_quiet_stranded_depot_fwe",
+  "rates": {
+    "coolant_rise_per_min": {
+      "coolant_temp": {
+        "max_60s_slide_f": 18.2,
+        "max_60s_window": 16.35,
+        "overall": 9.4359
+      }
+    },
+    "tire_pressure_drop_per_min": {
+      "tire_pressure_fl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": 0.0
+      },
+      "tire_pressure_fr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.1,
+        "overall": 0.0
+      },
+      "tire_pressure_rl": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.075,
+        "overall": 0.0
+      },
+      "tire_pressure_rr": {
+        "max_60s_slide_psi": 0.2,
+        "max_60s_window": 0.025,
+        "overall": -0.0205
+      }
+    },
+    "tire_temp_rise_per_min": {
+      "tire_temp_max": {
+        "max_60s_slide_f": 1.0,
+        "max_60s_window": 0.5,
+        "overall": 0.1026
+      }
+    }
+  },
+  "reading_interval_ms": 15000,
+  "record_count": 40,
+  "scenario": "stranded_hazards_depot",
+  "seed": 323,
+  "variant": "fwe"
+}

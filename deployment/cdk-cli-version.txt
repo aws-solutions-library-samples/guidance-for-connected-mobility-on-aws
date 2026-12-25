@@ -1,0 +1,4 @@
+# The aws-cdk CLI version every CDK deploy/diff target runs: the global
+# `cdk` on PATH must print exactly this. scripts/check_cdk_pin.py checks it with the Python pins; override as for
+# those (make argument CDK_PIN_ALLOW_MISMATCH=1; not for staging or prod). Install: npm install -g aws-cdk@<this version>
+2.1126.0

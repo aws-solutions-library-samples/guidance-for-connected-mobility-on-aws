@@ -1,0 +1,19 @@
+# Exact pins for every package the deployed function carries: the live package's
+# *.dist-info set, read 2026-10-05 (issue 2026-10-05-cms-lambda-unpinned-requirements).
+# iot_stack._bundle_lifecycle_lambda pip-installs this file on every synth, so a range
+# here ships whatever is newest at build time. Keep the list complete: pip resolves
+# nothing beyond it (checked with a --platform dry run, see the issue).
+# Guarded by deployment/stacks/tests/test_lambda_requirements_pinned.py.
+aws-lambda-powertools[all]==2.25.0
+aws-xray-sdk==2.15.0
+boto3==1.43.105
+botocore==1.43.105
+fastjsonschema==2.22.2
+jmespath==1.1.0
+pydantic==1.10.26
+python-dateutil==2.9.0.post0
+s3transfer==0.19.2
+six==1.17.0
+typing-extensions==4.16.0
+urllib3==2.8.0
+wrapt==2.5.0

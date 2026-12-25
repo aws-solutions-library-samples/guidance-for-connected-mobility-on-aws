@@ -1,0 +1,7 @@
+{
+  "brake_emergency": "this is critical — pump the brakes, downshift to slow the vehicle, and pull to the shoulder with your hazards on.",
+  "exit_vehicle": "this is an emergency — stop the vehicle, turn it off, get out, move at least fifty feet away, and call nine-one-one now.",
+  "pullover_safe_location": "this is critical — pull over at the next safe location, turn on your hazards, and shut off the vehicle.",
+  "pullover_stop_engine": "this is critical — pull over safely right now, turn on your hazard lights, and shut off the engine.",
+  "stay_call_911": "are you okay? Stay in the vehicle if it's safe and call nine-one-one right now."
+}

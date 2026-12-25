@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "tiles": {
+    "safety": {
+      "id": "safety.v1",
+      "label": "Safety",
+      "unit": "events",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "attention": {"min_opened_24h": 1},
+      "action": {"min_open_now": 1},
+      "attention_text": "At least {attention.min_opened_24h} critical event opened in the last 24 hours, all now closed",
+      "action_text": "At least {action.min_open_now} critical event still open",
+      "hover": "Critical events opened in the last 24 hours. Attention: {attention.min_opened_24h} or more opened, all now closed. Action needed: {action.min_open_now} or more still open."
+    },
+    "ota": {
+      "id": "ota.v1",
+      "label": "OTA",
+      "unit": "campaigns",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "attention": {"stalled_share_pct": 2, "failure_rate_of_halt_pct": 50},
+      "action": {"min_halted_waves": 1},
+      "attention_text": "An active wave with more than {attention.stalled_share_pct}% of its admitted cars stalled, or a failure rate at {attention.failure_rate_of_halt_pct}% of the campaign's halt threshold",
+      "action_text": "At least {action.min_halted_waves} wave halted",
+      "hover": "Active OTA campaigns. Attention: stalled cars above {attention.stalled_share_pct}% of a wave's admitted cars, or a wave's failure rate at {attention.failure_rate_of_halt_pct}% of its halt threshold. Action needed: any wave halted."
+    },
+    "connectivity": {
+      "id": "connectivity.v1",
+      "label": "Connectivity",
+      "unit": "cars",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "silent_after_s": 86400,
+      "active_within_s": 2592000,
+      "attention": {"silent_share_pct": 5},
+      "action": {"silent_share_pct": 15},
+      "attention_text": "Cars silent for over 24 hours at {attention.silent_share_pct}% or more of active cars",
+      "action_text": "Cars silent for over 24 hours at {action.silent_share_pct}% or more of active cars",
+      "hover": "Cars silent for over 24 hours (not connected, last seen 24 hours to 30 days ago). Attention at {attention.silent_share_pct}% of active cars, action needed at {action.silent_share_pct}%. Active means seen in the last 30 days."
+    },
+    "data_collection": {
+      "id": "data_collection.v1",
+      "label": "Data collection",
+      "unit": "cars",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "pending_grace_s": 3600,
+      "attention": {"behind_share_pct": 5},
+      "action": {"behind_share_pct": 20, "campaign_min_assigned": 10},
+      "attention_text": "Cars behind at {attention.behind_share_pct}% or more of assigned cars",
+      "action_text": "Cars behind at {action.behind_share_pct}% or more of assigned cars, or a campaign with {action.campaign_min_assigned} or more assigned cars and none healthy",
+      "hover": "Cars behind on an active campaign (not healthy; pending counts after 1 hour). Attention at {attention.behind_share_pct}% of assigned cars. Action needed at {action.behind_share_pct}%, or any campaign with {action.campaign_min_assigned} or more assigned cars and none healthy."
+    },
+    "quality": {
+      "id": "quality.v1",
+      "label": "Quality",
+      "unit": "signals",
+      "expected_refresh_s": 3600,
+      "source_max_age_s": 93600,
+      "attention": {"min_rise_ratio": 2.0, "min_vehicles_affected_30d": 10},
+      "action": {"min_rise_ratio": 3.0, "min_vehicles_affected_30d": 25},
+      "attention_text": "A fault signal rising {attention.min_rise_ratio}x or more across {attention.min_vehicles_affected_30d} or more vehicles",
+      "action_text": "A fault signal rising {action.min_rise_ratio}x or more across {action.min_vehicles_affected_30d} or more vehicles",
+      "hover": "Rising fault signals. Attention: rise {attention.min_rise_ratio}x or more and {attention.min_vehicles_affected_30d} or more vehicles affected in 30 days. Action needed: rise {action.min_rise_ratio}x or more and {action.min_vehicles_affected_30d} or more vehicles."
+    },
+    "recall": {
+      "id": "recall.v1",
+      "label": "Recall",
+      "unit": "campaigns",
+      "expected_refresh_s": 3600,
+      "source_max_age_s": 21600,
+      "attention": {"completion_below_pct": 80, "days_after_remedy": 60},
+      "action": {"completion_below_pct": 100, "days_after_remedy": 30},
+      "attention_text": "A campaign below {attention.completion_below_pct}% completion {attention.days_after_remedy} days after its remedy was available",
+      "action_text": "A do-not-drive or park-outside campaign below {action.completion_below_pct}% completion {action.days_after_remedy} days after its remedy was available",
+      "hover": "Open recall campaigns. Attention: any campaign below {attention.completion_below_pct}% completion {attention.days_after_remedy} days after the remedy was available. Action needed: any do-not-drive or park-outside campaign not complete {action.days_after_remedy} days after the remedy was available."
+    },
+    "warranty": {
+      "id": "warranty.v1",
+      "label": "Warranty",
+      "unit": "USD",
+      "expected_refresh_s": 3600,
+      "source_max_age_s": 21600,
+      "attention": {"min_unfiled_candidates": 1},
+      "action": {"min_expiring_candidates": 1, "expiring_within_days": 30},
+      "attention_text": "At least {attention.min_unfiled_candidates} claim candidate not yet filed",
+      "action_text": "At least {action.min_expiring_candidates} candidate whose coverage expires within {action.expiring_within_days} days",
+      "hover": "Warranty recovered this year. Attention: {attention.min_unfiled_candidates} or more claim candidates not yet filed. Action needed: a candidate whose coverage expires within {action.expiring_within_days} days."
+    },
+    "service": {
+      "id": "service.v1",
+      "label": "Service",
+      "unit": "repair orders",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "attention": {},
+      "action": {},
+      "attention_text": "",
+      "action_text": "",
+      "hover": "Not connected on this deployment."
+    },
+    "build": {
+      "id": "build.v1",
+      "label": "Build",
+      "unit": "cars",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "attention": {},
+      "action": {},
+      "attention_text": "",
+      "action_text": "",
+      "hover": "Not connected on this deployment."
+    },
+    "order": {
+      "id": "order.v1",
+      "label": "Order",
+      "unit": "orders",
+      "expected_refresh_s": 300,
+      "source_max_age_s": null,
+      "attention": {},
+      "action": {},
+      "attention_text": "",
+      "action_text": "",
+      "hover": "Not connected on this deployment."
+    }
+  }
+}

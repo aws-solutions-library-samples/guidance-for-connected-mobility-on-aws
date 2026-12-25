@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aws-vehicle-platform-shared/contract/platform-contract.schema.json",
+  "title": "Platform contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "ssmRoot", "keys", "synthTimeCoreKeys", "registrationKeys", "modules",
+               "extensionKeys", "groups", "extensionNames", "vehicleAttributes"],
+  "properties": {
+    "contractVersion": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "ssmRoot": {"const": "/platform/{stage}/"},
+    "keys": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/key"}},
+    "synthTimeCoreKeys": {"type": "array", "items": {"$ref": "#/$defs/synthTimeCoreKey"}},
+    "registrationKeys": {"type": "array", "items": {"$ref": "#/$defs/kebabName"}, "uniqueItems": true},
+    "modules": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/kebabName"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "repo"],
+        "properties": {
+          "prefix": {"type": "string", "pattern": "^modules/[a-z0-9]+(-[a-z0-9]+)*/$"},
+          "repo": {"type": "string", "pattern": "^[a-z0-9-]+$"}
+        }
+      }
+    },
+    "extensionKeys": {"type": "array", "items": {"$ref": "#/$defs/extensionKey"}},
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+          "kind": {"enum": ["cdk", "external", "module"]},
+          "module": {"$ref": "#/$defs/kebabName"}
+        },
+        "if": {"properties": {"kind": {"const": "module"}}},
+        "then": {"required": ["module"]},
+        "else": {"not": {"required": ["module"]}}
+      }
+    },
+    "extensionNames": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/kebabName"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["owner", "value", "usedBy"],
+        "properties": {
+          "owner": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "value": {"type": "string", "minLength": 1},
+          "usedBy": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "vehicleAttributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalogueVersion", "changeEvent", "attributes", "families", "ownerTypeReadMap"],
+      "properties": {
+        "catalogueVersion": {"type": "string", "pattern": "^[0-9]+$"},
+        "changeEvent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "detailType"],
+          "properties": {
+            "source": {"type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"},
+            "detailType": {"$ref": "#/$defs/kebabName"}
+          }
+        },
+        "attributes": {"type": "array", "items": {"$ref": "#/$defs/attribute"}},
+        "families": {"type": "array", "items": {"$ref": "#/$defs/family"}},
+        "ownerAttributeReaders": {
+          "description": "<module-id>/<reader> names allowed to call grant_read_vehicle_attributes with include_owner_attributes=True (spec D12). Adding one is a review decision.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"}
+        },
+        "ownerTypeReadMap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["exact", "otherNonBlank", "ambiguousOf"],
+          "properties": {
+            "exact": {"type": "object", "additionalProperties": {"type": "string"}},
+            "otherNonBlank": {"type": "string"},
+            "ambiguousOf": {"type": "string"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "kebabName": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "keyName": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*$"},
+    "ssmType": {"enum": ["String", "StringList"]},
+    "stackShortName": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "writer", "milestone", "readers"],
+      "properties": {
+        "name": {"$ref": "#/$defs/keyName"},
+        "type": {"$ref": "#/$defs/ssmType"},
+        "writer": {"$ref": "#/$defs/stackShortName"},
+        "interimWriter": {"$ref": "#/$defs/stackShortName"},
+        "milestone": {"type": "string", "pattern": "^M[0-9]+$"},
+        "readers": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "synthTimeCoreKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "writerDefault", "writer"],
+      "properties": {
+        "name": {"$ref": "#/$defs/keyName"},
+        "type": {"$ref": "#/$defs/ssmType"},
+        "writerDefault": {"anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+        "writer": {"$ref": "#/$defs/stackShortName"}
+      }
+    },
+    "extensionKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "module", "kind"],
+      "properties": {
+        "name": {"$ref": "#/$defs/keyName"},
+        "type": {"$ref": "#/$defs/ssmType"},
+        "module": {"$ref": "#/$defs/kebabName"},
+        "kind": {"enum": ["ready", "value"]},
+        "requires": {"type": "array", "items": {"$ref": "#/$defs/keyName"}},
+        "readyValueEquals": {"$ref": "#/$defs/keyName"}
+      }
+    },
+    "stored": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "field"],
+      "properties": {
+        "table": {"enum": ["vehicles", "model", "fleet"]},
+        "field": {"type": "string", "minLength": 1}
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "type", "stored", "personal", "status", "writers"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]*$"},
+        "kind": {"enum": ["identity", "model", "build", "operational"]},
+        "type": {"enum": ["S", "N", "BOOL", "date"]},
+        "values": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "pattern": {"type": "string", "minLength": 1},
+        "min": {"type": "number"},
+        "minExclusive": {"type": "boolean"},
+        "max": {"type": "number"},
+        "integer": {"type": "boolean"},
+        "acceptDigitString": {"type": "boolean"},
+        "otherValuesAbsent": {"type": "boolean"},
+        "trimOverride": {"type": "string", "pattern": "^trims\\.\\{trim\\}\\.[A-Za-z0-9]+$"},
+        "readMap": {"const": "ownerTypeReadMap"},
+        "stored": {"$ref": "#/$defs/stored"},
+        "personal": {"enum": ["no", "vin-linked", "about-owner"]},
+        "status": {"enum": ["available", "declared"]},
+        "writers": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "type", "stored", "keyPattern", "valuePattern", "personal", "status"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]*$"},
+        "kind": {"enum": ["identity", "model", "build", "operational"]},
+        "type": {"const": "S"},
+        "stored": {"$ref": "#/$defs/stored"},
+        "keyPattern": {"type": "string", "minLength": 1},
+        "valuePattern": {"type": "string", "minLength": 1},
+        "members": {"type": "string"},
+        "personal": {"enum": ["no", "vin-linked", "about-owner"]},
+        "status": {"enum": ["available", "declared"]},
+        "writers": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

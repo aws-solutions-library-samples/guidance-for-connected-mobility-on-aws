@@ -1,0 +1,266 @@
+{
+  "products": {
+    "status": 200,
+    "body": {
+      "catalog_version": "2.0.0",
+      "purposes": [
+        "fleet_operations",
+        "insurance",
+        "energy_and_charging",
+        "service_and_repair",
+        "mapping"
+      ],
+      "recipient_categories": [
+        "fleet_platform",
+        "insurer",
+        "energy_partner",
+        "repair_network",
+        "consumer_reporting"
+      ],
+      "restricted_recipient_categories": {
+        "consumer_reporting": [
+          "precise_location",
+          "driving_behavior"
+        ]
+      },
+      "products": [
+        {
+          "product_id": "telemetry-hifi-v1",
+          "name": "Vehicle Telemetry (high-fidelity)",
+          "status": "active",
+          "schema_version": "1.0.0",
+          "data_category": "vehicle_telemetry",
+          "delivery_profile": {
+            "frequency": "high",
+            "fidelity": "high"
+          },
+          "source": "telemetry",
+          "purpose": "fleet_operations",
+          "personal_data": true,
+          "data_categories": [
+            "vehicle_telemetry",
+            "precise_location",
+            "driving_behavior"
+          ],
+          "consent_requirement": "explicit_purpose",
+          "retention_days": 90,
+          "delivery_mode": "rest_pull",
+          "freshness": "near-real-time",
+          "terms_version": "v1.0",
+          "signals": [
+            "ts",
+            "timestamp",
+            "lat",
+            "lon",
+            "spd",
+            "hdg",
+            "odo",
+            "fuel_lvl",
+            "soc",
+            "volt",
+            "harsh_brk",
+            "harsh_acc",
+            "harsh_turn",
+            "drv_score",
+            "eng_temp",
+            "oil_press",
+            "oil_life",
+            "brake_wear",
+            "TractionControlActive",
+            "ImpactStatus",
+            "HarshCorneringMaxLateralAccel",
+            "HarshMaxLongitudinalAccel"
+          ],
+          "record_fields": "all_stored_fields",
+          "versions": [
+            {
+              "schema_version": "1.0.0",
+              "released_at": "2024-09-10",
+              "changes": [
+                "Initial release — high-fidelity telemetry with signals map"
+              ]
+            }
+          ]
+        },
+        {
+          "product_id": "diagnostics-v1",
+          "name": "Vehicle Diagnostics (maintenance alerts)",
+          "status": "active",
+          "schema_version": "1.0.0",
+          "data_category": "vehicle_diagnostics",
+          "delivery_profile": {
+            "frequency": "low",
+            "fidelity": "standard"
+          },
+          "source": "diagnostics",
+          "purpose": "service_and_repair",
+          "personal_data": true,
+          "data_categories": [
+            "vehicle_diagnostics"
+          ],
+          "consent_requirement": "standard",
+          "retention_days": 365,
+          "delivery_mode": "rest_pull",
+          "freshness": "within 1 hour",
+          "terms_version": "v1.0",
+          "signals": [
+            "eng_temp",
+            "oil_press",
+            "oil_life",
+            "brake_wear",
+            "filter_life",
+            "WaterInFuelStatus"
+          ],
+          "record_fields": [
+            "vin",
+            "vehicleId",
+            "alertId",
+            "alertType",
+            "category",
+            "severity",
+            "priority",
+            "status",
+            "message",
+            "triggerField",
+            "currentValue",
+            "thresholdValue",
+            "currentMileage",
+            "dueDate",
+            "timestamp",
+            "createdDate",
+            "lastUpdated",
+            "estimatedCost",
+            "estimatedDuration"
+          ],
+          "versions": [
+            {
+              "schema_version": "1.0.0",
+              "released_at": "2024-10-01",
+              "changes": [
+                "Initial release — maintenance alerts from vehicle diagnostics"
+              ]
+            }
+          ]
+        },
+        {
+          "product_id": "charging-sessions-v1",
+          "name": "Charging Sessions",
+          "status": "active",
+          "schema_version": "1.0.0",
+          "data_category": "charging_sessions",
+          "delivery_profile": {
+            "frequency": "medium",
+            "fidelity": "standard"
+          },
+          "source": "charging",
+          "purpose": "energy_and_charging",
+          "personal_data": true,
+          "data_categories": [
+            "charging_sessions",
+            "precise_location"
+          ],
+          "consent_requirement": "explicit_purpose",
+          "retention_days": 730,
+          "delivery_mode": "rest_pull",
+          "freshness": "within 4 hours",
+          "terms_version": "v1.0",
+          "signals": [
+            "soc",
+            "volt",
+            "regen_pwr",
+            "lat",
+            "lon"
+          ],
+          "record_fields": [
+            "vin",
+            "vehicleId",
+            "sessionId",
+            "sessionStartTime",
+            "sessionEndTime",
+            "durationHours",
+            "kwhDelivered",
+            "chargeRateKw",
+            "powerClass",
+            "stationType",
+            "socBefore",
+            "socAfter",
+            "batteryCapacityKwh",
+            "latitude",
+            "longitude",
+            "source"
+          ],
+          "versions": [
+            {
+              "schema_version": "1.0.0",
+              "released_at": "2024-10-15",
+              "changes": [
+                "Initial release — EV charging session records"
+              ]
+            }
+          ]
+        },
+        {
+          "product_id": "driving-behavior-v1",
+          "name": "Driving Behavior Events",
+          "status": "active",
+          "schema_version": "1.0.0",
+          "data_category": "driving_behavior",
+          "delivery_profile": {
+            "frequency": "medium",
+            "fidelity": "standard"
+          },
+          "source": "safety",
+          "purpose": "insurance",
+          "personal_data": true,
+          "data_categories": [
+            "driving_behavior",
+            "precise_location"
+          ],
+          "consent_requirement": "explicit_purpose",
+          "retention_days": 365,
+          "delivery_mode": "rest_pull",
+          "freshness": "within 4 hours",
+          "terms_version": "v1.0",
+          "signals": [
+            "harsh_brk",
+            "harsh_acc",
+            "harsh_turn",
+            "speed_viol",
+            "drv_score",
+            "lat",
+            "lon",
+            "spd",
+            "TractionControlActive",
+            "ImpactStatus",
+            "HarshCorneringMaxLateralAccel",
+            "HarshMaxLongitudinalAccel"
+          ],
+          "record_fields": [
+            "vin",
+            "vehicleId",
+            "eventId",
+            "eventType",
+            "category",
+            "severity",
+            "severityNumeric",
+            "speed",
+            "lat",
+            "lng",
+            "timestamp",
+            "tripType",
+            "resolved"
+          ],
+          "versions": [
+            {
+              "schema_version": "1.0.0",
+              "released_at": "2024-11-09",
+              "changes": [
+                "Initial release — driving behavior events such as hard braking and speeding"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

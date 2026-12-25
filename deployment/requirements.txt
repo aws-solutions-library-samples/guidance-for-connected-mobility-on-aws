@@ -1,0 +1,24 @@
+# The one CDK pin for every venv that synthesizes or deploys (prompt 368). A different aws-cdk-lib synthesizes
+# different templates (2.257.0 moved the CDK provider Lambdas nodejs24.x -> nodejs22.x against stacks deployed from
+# 2.272.0), so the Makefile's CDK deploy and diff targets refuse a venv that doesn't match these three lines
+# (scripts/check_cdk_pin.py). Change all three together, then: .venv/bin/pip install -r requirements.txt
+# The CDK packages' transitive dependencies are pinned in constraints.txt (prompt 370); the CDK CLI in cdk-cli-version.txt.
+-c constraints.txt
+aws-cdk-lib==2.272.0
+aws-cdk.aws-kinesisanalytics-flink-alpha==2.272.0a0
+constructs==10.8.1
+# jsii runs the CDK's JavaScript; held at the repo-root .venv's version (1.144.0 was 1 day old on 2026-12-16).
+jsii==1.140.0
+boto3>=1.26.0
+certifi==2026.11.20
+jsonschema==4.23.0
+requests==2.34.2
+PyYAML==6.0.3
+# Decoder rows are re-encoded from the DBC (cantools number types) and zstd-compressed (zstandard bytes);
+# T1.3 proved byte parity with staging at these versions (spec 2026-12-07-retire-cms-fleet-model, review g1 W2).
+cantools==45.1.0
+zstandard==0.25.0
+# generate_decoder_manifest.py and fwe_sync_preflight.py import google.protobuf (FleetWise decoder manifest
+# messages); it was installed in deployment/.venv but never listed, so a clean install failed 7 test modules at
+# collection (prompt 350). 7.36.2 is the version deployment/.venv runs (released 2026-09-17).
+protobuf==7.36.2

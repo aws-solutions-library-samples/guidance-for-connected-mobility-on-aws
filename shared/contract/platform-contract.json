@@ -1,0 +1,1187 @@
+{
+  "contractVersion": "1.1.2",
+  "ssmRoot": "/platform/{stage}/",
+  "keys": [
+    {
+      "name": "contract-version",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "every-module"
+      ]
+    },
+    {
+      "name": "auth/user-pool-id",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "subscriptions",
+        "commands",
+        "simulation",
+        "data-processing",
+        "dms",
+        "avx"
+      ]
+    },
+    {
+      "name": "auth/user-pool-arn",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "subscriptions",
+        "commands",
+        "simulation",
+        "data-processing",
+        "dms",
+        "avx"
+      ]
+    },
+    {
+      "name": "auth/domain",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "subscriptions",
+        "commands",
+        "simulation",
+        "data-processing",
+        "dms",
+        "avx"
+      ]
+    },
+    {
+      "name": "auth/clients/fleet-console",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal",
+        "pinned-backends"
+      ]
+    },
+    {
+      "name": "auth/clients/cs-portal",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal",
+        "pinned-backends"
+      ]
+    },
+    {
+      "name": "api/url",
+      "type": "String",
+      "writer": "platform-api",
+      "milestone": "M3",
+      "readers": [
+        "fleet-console",
+        "cs-portal",
+        "dms",
+        "ws-fanout",
+        "sdv"
+      ]
+    },
+    {
+      "name": "api/openapi-version",
+      "type": "String",
+      "writer": "platform-api",
+      "milestone": "M3",
+      "readers": [
+        "fleet-console",
+        "cs-portal",
+        "dms",
+        "ws-fanout",
+        "sdv"
+      ]
+    },
+    {
+      "name": "ws/url",
+      "type": "String",
+      "writer": "platform-api",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal",
+        "dms",
+        "ws-fanout",
+        "sdv"
+      ]
+    },
+    {
+      "name": "data-processing/api-url",
+      "type": "String",
+      "writer": "data-processing",
+      "milestone": "M1",
+      "readers": [
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "simulation/api-url",
+      "type": "String",
+      "writer": "simulation",
+      "milestone": "M1",
+      "readers": [
+        "cs-portal",
+        "fleet-console"
+      ]
+    },
+    {
+      "name": "commands/api-url",
+      "type": "String",
+      "writer": "commands",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console"
+      ]
+    },
+    {
+      "name": "tables/vehicles",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/commands",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/lks-vehicle-state",
+      "type": "String",
+      "writer": "lks",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/state-templates",
+      "type": "String",
+      "writer": "lks",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/telemetry",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/maintenance-alerts",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/charging-sessions",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/fleets",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/safety-events",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/critical-events",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "tables/vehicle-models",
+      "type": "String",
+      "writer": "data-processing",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "vehicle-attributes/catalogue-version",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "sdv"
+      ]
+    },
+    {
+      "name": "events/vehicle-attributes-changed",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "sdv"
+      ]
+    },
+    {
+      "name": "critical-events/table-name",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "avx",
+        "critical-events-engine"
+      ]
+    },
+    {
+      "name": "critical-events/stream-arn",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "avx",
+        "critical-events-engine"
+      ]
+    },
+    {
+      "name": "streams/vehicles",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "subscriptions",
+        "ota",
+        "avx"
+      ]
+    },
+    {
+      "name": "streams/critical-events",
+      "type": "String",
+      "writer": "storage",
+      "milestone": "M1",
+      "readers": [
+        "subscriptions",
+        "ota",
+        "avx"
+      ]
+    },
+    {
+      "name": "msk/cluster-arn",
+      "type": "String",
+      "writer": "msk",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "fwe",
+        "connectors"
+      ]
+    },
+    {
+      "name": "msk/vpc-id",
+      "type": "String",
+      "writer": "msk",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "fwe",
+        "connectors"
+      ]
+    },
+    {
+      "name": "msk/subnet-ids",
+      "type": "StringList",
+      "writer": "msk",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "fwe",
+        "connectors"
+      ]
+    },
+    {
+      "name": "msk/security-group-id",
+      "type": "String",
+      "writer": "msk",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "fwe",
+        "connectors"
+      ]
+    },
+    {
+      "name": "msk/scram-bootstrap",
+      "type": "String",
+      "writer": "telemetry-integration",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "fwe",
+        "connectors"
+      ]
+    },
+    {
+      "name": "msk/iot-user-secret-arn",
+      "type": "String",
+      "writer": "msk",
+      "milestone": "M1",
+      "readers": [
+        "ota",
+        "fwe",
+        "connectors"
+      ]
+    },
+    {
+      "name": "iot/ats-endpoint",
+      "type": "String",
+      "writer": "fleetwise",
+      "milestone": "M1",
+      "readers": [
+        "ota"
+      ]
+    },
+    {
+      "name": "iot/vpc-destination-arn",
+      "type": "String",
+      "writer": "telemetry-integration",
+      "milestone": "M1",
+      "readers": [
+        "ota"
+      ]
+    },
+    {
+      "name": "flink/jar-bucket",
+      "type": "String",
+      "writer": "flink",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "flink/role-arn",
+      "type": "String",
+      "writer": "flink",
+      "milestone": "M1",
+      "readers": [
+        "modules"
+      ]
+    },
+    {
+      "name": "analytics/workgroup",
+      "type": "String",
+      "writer": "ui-analytics",
+      "milestone": "M1",
+      "readers": [
+        "fleet",
+        "sdv"
+      ]
+    },
+    {
+      "name": "analytics/results-bucket",
+      "type": "String",
+      "writer": "ui-analytics",
+      "milestone": "M1",
+      "readers": [
+        "fleet",
+        "sdv"
+      ]
+    },
+    {
+      "name": "groups/platform-admin",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/fleet-operator",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/fleet-viewer",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/fleet-guest",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/dealer-admin",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/service-advisor",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/f-and-i-manager",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/district-manager",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/parts-manager",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/bdc-rep",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/dms-viewer",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/dms-technician",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/vehicle-owner",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/fleet-driver",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/product-engineer",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/connected-services",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/subscriber",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/dispatcher",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/sw-release-manager",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    },
+    {
+      "name": "groups/ota-campaign-operator",
+      "type": "String",
+      "writer": "platform-auth",
+      "interimWriter": "ui",
+      "milestone": "M1",
+      "readers": [
+        "fleet-console",
+        "cs-portal"
+      ]
+    }
+  ],
+  "synthTimeCoreKeys": [
+    {
+      "name": "mqtt/topic-schemes",
+      "type": "StringList",
+      "writerDefault": [
+        "cms"
+      ],
+      "writer": "iot"
+    },
+    {
+      "name": "signal-extension-branch",
+      "type": "String",
+      "writerDefault": "CMS",
+      "writer": "data-processing"
+    }
+  ],
+  "registrationKeys": [
+    "version",
+    "owner-repo",
+    "api-url",
+    "portal-screens"
+  ],
+  "modules": {
+    "fleet": {
+      "prefix": "modules/fleet/",
+      "repo": "cms"
+    },
+    "sdv": {
+      "prefix": "modules/sdv/",
+      "repo": "sdv"
+    }
+  },
+  "extensionKeys": [
+    {
+      "name": "modules/sdv/segments/ready",
+      "type": "String",
+      "module": "sdv",
+      "kind": "ready",
+      "requires": [
+        "modules/sdv/segments/assignments-table",
+        "modules/sdv/segments/segments-table",
+        "modules/sdv/segments/audit-table"
+      ],
+      "readyValueEquals": "modules/sdv/segments/assignments-table"
+    }
+  ],
+  "groups": [
+    {
+      "name": "platform-admin",
+      "kind": "cdk"
+    },
+    {
+      "name": "fleet-operator",
+      "kind": "cdk"
+    },
+    {
+      "name": "fleet-viewer",
+      "kind": "cdk"
+    },
+    {
+      "name": "fleet-guest",
+      "kind": "cdk"
+    },
+    {
+      "name": "dealer-admin",
+      "kind": "cdk"
+    },
+    {
+      "name": "service-advisor",
+      "kind": "cdk"
+    },
+    {
+      "name": "f-and-i-manager",
+      "kind": "cdk"
+    },
+    {
+      "name": "district-manager",
+      "kind": "cdk"
+    },
+    {
+      "name": "parts-manager",
+      "kind": "cdk"
+    },
+    {
+      "name": "bdc-rep",
+      "kind": "cdk"
+    },
+    {
+      "name": "dms-viewer",
+      "kind": "cdk"
+    },
+    {
+      "name": "dms-technician",
+      "kind": "cdk"
+    },
+    {
+      "name": "vehicle-owner",
+      "kind": "cdk"
+    },
+    {
+      "name": "fleet-driver",
+      "kind": "cdk"
+    },
+    {
+      "name": "product-engineer",
+      "kind": "cdk"
+    },
+    {
+      "name": "connected-services",
+      "kind": "cdk"
+    },
+    {
+      "name": "subscriber",
+      "kind": "cdk"
+    },
+    {
+      "name": "dispatcher",
+      "kind": "cdk"
+    },
+    {
+      "name": "sw-release-manager",
+      "kind": "cdk"
+    },
+    {
+      "name": "ota-campaign-operator",
+      "kind": "cdk"
+    },
+    {
+      "name": "agent",
+      "kind": "external"
+    },
+    {
+      "name": "connect-agent",
+      "kind": "external"
+    },
+    {
+      "name": "ota-admin",
+      "kind": "external"
+    },
+    {
+      "name": "connectivity-admin",
+      "kind": "module",
+      "module": "sdv"
+    }
+  ],
+  "extensionNames": {
+    "ota-offer-topic-resource": {
+      "owner": "sdv",
+      "value": "topic/cms/fleetwise/vehicles/*/ota/offer",
+      "usedBy": [
+        "flink",
+        "commands",
+        "simulation"
+      ]
+    },
+    "ota-control-topic": {
+      "owner": "sdv",
+      "value": "ota-control",
+      "usedBy": [
+        "flink"
+      ]
+    },
+    "ota-campaigns-table": {
+      "owner": "sdv",
+      "value": "cms-{stage}-ota-campaigns",
+      "usedBy": [
+        "flink",
+        "simulation",
+        "ui"
+      ]
+    },
+    "ota-campaigns-status-index": {
+      "owner": "sdv",
+      "value": "status-index",
+      "usedBy": [
+        "ui"
+      ]
+    },
+    "ota-vehicle-status-table": {
+      "owner": "sdv",
+      "value": "cms-{stage}-storage-ota-vehicle-status",
+      "usedBy": [
+        "ui"
+      ]
+    },
+    "ota-vehicle-status-campaign-index": {
+      "owner": "sdv",
+      "value": "campaignId-index",
+      "usedBy": [
+        "ui"
+      ]
+    },
+    "ota-sw-catalog-table": {
+      "owner": "sdv",
+      "value": "cms-{stage}-sw-catalog",
+      "usedBy": [
+        "flink",
+        "simulation"
+      ]
+    },
+    "ota-sw-bundles-table": {
+      "owner": "sdv",
+      "value": "cms-{stage}-sw-bundles",
+      "usedBy": [
+        "flink",
+        "simulation"
+      ]
+    },
+    "ota-api-function": {
+      "owner": "sdv",
+      "value": "cms-{stage}-ota-api",
+      "usedBy": [
+        "flink"
+      ]
+    },
+    "ota-role-alias": {
+      "owner": "sdv",
+      "value": "cms-{stage}-ota-artifacts-reader",
+      "usedBy": [
+        "main-api-iot-device-policy"
+      ]
+    },
+    "ota-admin-group-default": {
+      "owner": "sdv",
+      "value": "platform-admin",
+      "usedBy": [
+        "app"
+      ]
+    }
+  },
+  "vehicleAttributes": {
+    "changeEvent": {"source": "platform.vehicle-attributes", "detailType": "vehicle-attributes-changed"},
+    "catalogueVersion": "1",
+    "attributes": [
+      {
+        "name": "make",
+        "kind": "identity",
+        "type": "S",
+        "stored": {
+          "table": "vehicles",
+          "field": "make"
+        },
+        "personal": "vin-linked",
+        "status": "available",
+        "writers": [
+          "platform-admin",
+          "create-route"
+        ]
+      },
+      {
+        "name": "model",
+        "kind": "identity",
+        "type": "S",
+        "stored": {
+          "table": "vehicles",
+          "field": "model"
+        },
+        "personal": "vin-linked",
+        "status": "available",
+        "writers": [
+          "create-route"
+        ]
+      },
+      {
+        "name": "modelYear",
+        "kind": "identity",
+        "type": "N",
+        "min": 1980,
+        "max": 2100,
+        "integer": true,
+        "acceptDigitString": true,
+        "stored": {
+          "table": "vehicles",
+          "field": "year"
+        },
+        "personal": "vin-linked",
+        "status": "available",
+        "writers": [
+          "platform-admin",
+          "create-route"
+        ]
+      },
+      {
+        "name": "bodyType",
+        "kind": "model",
+        "type": "S",
+        "values": [
+          "sedan",
+          "suv",
+          "van",
+          "pickup",
+          "hatchback",
+          "wagon",
+          "coupe",
+          "bus",
+          "truck"
+        ],
+        "stored": {
+          "table": "model",
+          "field": "bodyType"
+        },
+        "personal": "no",
+        "status": "declared",
+        "writers": [
+          "platform-admin"
+        ]
+      },
+      {
+        "name": "powertrain",
+        "kind": "model",
+        "type": "S",
+        "values": [
+          "EV",
+          "HYBRID",
+          "ICE_GASOLINE",
+          "ICE_DIESEL"
+        ],
+        "stored": {
+          "table": "model",
+          "field": "powertrain"
+        },
+        "personal": "no",
+        "status": "available",
+        "writers": [
+          "platform-admin"
+        ]
+      },
+      {
+        "name": "batteryCapacityKwh",
+        "kind": "model",
+        "type": "N",
+        "min": 0,
+        "minExclusive": true,
+        "max": 300,
+        "trimOverride": "trims.{trim}.batteryCapacityKwh",
+        "stored": {
+          "table": "model",
+          "field": "batteryCapacityKwh"
+        },
+        "personal": "no",
+        "status": "declared",
+        "writers": [
+          "platform-admin"
+        ]
+      },
+      {
+        "name": "plant",
+        "kind": "build",
+        "type": "S",
+        "pattern": "^[A-Z0-9-]{1,16}$",
+        "stored": {
+          "table": "vehicles",
+          "field": "plant"
+        },
+        "personal": "vin-linked",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "import"
+        ]
+      },
+      {
+        "name": "buildDate",
+        "kind": "build",
+        "type": "date",
+        "stored": {
+          "table": "vehicles",
+          "field": "buildDate"
+        },
+        "personal": "vin-linked",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "import"
+        ]
+      },
+      {
+        "name": "market",
+        "kind": "build",
+        "type": "S",
+        "pattern": "^[A-Z]{2}$",
+        "stored": {
+          "table": "vehicles",
+          "field": "market"
+        },
+        "personal": "vin-linked",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "import"
+        ]
+      },
+      {
+        "name": "trim",
+        "kind": "build",
+        "type": "S",
+        "pattern": "^[A-Za-z0-9 ._-]{1,32}$",
+        "stored": {
+          "table": "vehicles",
+          "field": "trim"
+        },
+        "personal": "vin-linked",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "import"
+        ]
+      },
+      {
+        "name": "inServiceDate",
+        "kind": "operational",
+        "type": "date",
+        "stored": {
+          "table": "vehicles",
+          "field": "inServiceDate"
+        },
+        "personal": "about-owner",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "import"
+        ]
+      },
+      {
+        "name": "usage",
+        "kind": "operational",
+        "type": "S",
+        "values": [
+          "rental",
+          "delivery",
+          "field",
+          "field_service",
+          "public",
+          "city"
+        ],
+        "otherValuesAbsent": true,
+        "stored": {
+          "table": "fleet",
+          "field": "fleetType"
+        },
+        "personal": "no",
+        "status": "available",
+        "writers": [
+          "fleet-routes"
+        ]
+      },
+      {
+        "name": "ownerType",
+        "kind": "operational",
+        "type": "S",
+        "values": [
+          "customer",
+          "fleet",
+          "company"
+        ],
+        "readMap": "ownerTypeReadMap",
+        "stored": {
+          "table": "vehicles",
+          "field": "attributes.fleetType"
+        },
+        "personal": "about-owner",
+        "status": "available",
+        "writers": [
+          "seeds",
+          "platform-admin"
+        ]
+      },
+      {
+        "name": "testVehicle",
+        "kind": "operational",
+        "type": "BOOL",
+        "stored": {
+          "table": "vehicles",
+          "field": "testVehicle"
+        },
+        "personal": "no",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "bench-registration"
+        ]
+      },
+      {
+        "name": "silBench",
+        "kind": "operational",
+        "type": "BOOL",
+        "stored": {
+          "table": "vehicles",
+          "field": "silBench"
+        },
+        "personal": "no",
+        "status": "available",
+        "writers": [
+          "bench-registration"
+        ]
+      }
+    ],
+    "families": [
+      {
+        "name": "hardwareRevision",
+        "kind": "build",
+        "type": "S",
+        "stored": {
+          "table": "vehicles",
+          "field": "ecuHardware"
+        },
+        "keyPattern": "^[A-Za-z0-9_-]{1,32}$",
+        "valuePattern": "^[A-Za-z0-9._-]{1,32}$",
+        "members": "model.ecus[].ecu",
+        "personal": "vin-linked",
+        "status": "declared",
+        "writers": [
+          "platform-admin",
+          "import",
+          "bench-registration"
+        ]
+      }
+    ],
+    "ownerAttributeReaders": [],
+    "ownerTypeReadMap": {
+      "exact": {
+        "oem-owner": "customer",
+        "company": "company",
+        "cs-demo": "company",
+        "test": "company"
+      },
+      "otherNonBlank": "fleet",
+      "ambiguousOf": "oem-owner"
+    }
+  }
+}

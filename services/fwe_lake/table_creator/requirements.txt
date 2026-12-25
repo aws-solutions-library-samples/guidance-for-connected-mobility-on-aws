@@ -1,0 +1,12 @@
+# Exact pins for the table_creator custom-resource Lambda.
+# The Lambda runtime's boto3 predates CreateIcebergTableInput; this pinned
+# version is verified to have the shape (see docs/tech.md § FWE sample lake (c)).
+# Precedent: modules/cms_ui/source/handlers/iot_lifecycle_events/requirements.txt
+# Guarded by deployment/stacks/tests/test_lambda_requirements_pinned.py.
+boto3==1.43.105
+botocore==1.43.105
+jmespath==1.1.0
+python-dateutil==2.9.0.post0
+s3transfer==0.19.2
+six==1.17.0
+urllib3==2.8.0

@@ -1,0 +1,21 @@
+{
+  "base_profile": "ce2b_quiet_forged_trigger_flood",
+  "compressed": true,
+  "expect_history_writes_max": {
+    "critical_event.tire_blowout": 1
+  },
+  "expect_none": [
+    "EVT_TIRE_BLOWOUT"
+  ],
+  "note": "One honest non-confirming tire trigger, then at the same receive instant 50 copies backdated 10 s apart, 20 at one car time 1 h back and 5 dated 6-60 s ahead (CriticalEventEngineCarTriggerTest.backdatedTriggersAtOneInstant_atMostOneHistoryWrite).",
+  "powertrain": "ICE",
+  "profile": "ce2b_quiet_forged_trigger_flood_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 89,
+  "scenario": "quiet_forged_trigger_flood",
+  "seed": 411,
+  "trigger_count": 76,
+  "units": "vss",
+  "variant": "fwe"
+}

@@ -1,0 +1,16 @@
+{
+  "base_profile": "ce2b_tire_blowout",
+  "compressed": true,
+  "expect_once": "EVT_TIRE_BLOWOUT",
+  "expect_trigger": "car",
+  "powertrain": "ICE",
+  "profile": "ce2b_tire_blowout_fwe",
+  "rates": {},
+  "reading_interval_ms": 15000,
+  "record_count": 14,
+  "scenario": "tire_blowout",
+  "seed": 401,
+  "trigger_count": 1,
+  "units": "vss",
+  "variant": "fwe"
+}

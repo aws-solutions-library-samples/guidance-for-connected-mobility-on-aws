@@ -1,0 +1,247 @@
+[
+  {
+    "event_id": "critical_event.tire_fast_leak",
+    "kind": "event",
+    "rule_version": 1,
+    "alert_code": "EVT_TIRE_FAST_LEAK",
+    "severity_hint": "P0",
+    "rule_type": "condition",
+    "enabled": true,
+    "any_of": [
+      {
+        "label": "FL",
+        "condition": "prev_last_window_avg(signal(196), 60000) - last_window_avg(signal(196), 60000) >= 14"
+      },
+      {
+        "label": "FR",
+        "condition": "prev_last_window_avg(signal(199), 60000) - last_window_avg(signal(199), 60000) >= 14"
+      },
+      {
+        "label": "RL",
+        "condition": "prev_last_window_avg(signal(202), 60000) - last_window_avg(signal(202), 60000) >= 14"
+      },
+      {
+        "label": "RR",
+        "condition": "prev_last_window_avg(signal(205), 60000) - last_window_avg(signal(205), 60000) >= 14"
+      }
+    ],
+    "clear": {
+      "condition": "signal(196) >= 193 AND signal(199) >= 193 AND signal(202) >= 193 AND signal(205) >= 193",
+      "hold_ms": 120000,
+      "max_open_ms": 86400000
+    },
+    "inputs": [
+      {
+        "signal_id": 196,
+        "unit": "kPa",
+        "max_interval_ms": 32000,
+        "valid_min": 7,
+        "valid_max": 550
+      },
+      {
+        "signal_id": 199,
+        "unit": "kPa",
+        "max_interval_ms": 32000,
+        "valid_min": 7,
+        "valid_max": 550
+      },
+      {
+        "signal_id": 202,
+        "unit": "kPa",
+        "max_interval_ms": 32000,
+        "valid_min": 7,
+        "valid_max": 550
+      },
+      {
+        "signal_id": 205,
+        "unit": "kPa",
+        "max_interval_ms": 32000,
+        "valid_min": 7,
+        "valid_max": 550
+      }
+    ]
+  },
+  {
+    "event_id": "critical_event.engine_overheat_fast",
+    "kind": "event",
+    "rule_version": 1,
+    "alert_code": "EVT_ENGINE_OVERHEAT_FAST",
+    "severity_hint": "P0",
+    "rule_type": "condition",
+    "enabled": true,
+    "condition": "last_window_avg(signal(257), 60000) - prev_last_window_avg(signal(257), 60000) >= 4 AND last_window_avg(signal(257), 60000) >= 110",
+    "clear": {
+      "condition": "signal(257) < 104",
+      "hold_ms": 300000,
+      "max_open_ms": 43200000
+    },
+    "inputs": [
+      {
+        "signal_id": 257,
+        "unit": "Celsius",
+        "max_interval_ms": 32000,
+        "valid_min": -40,
+        "valid_max": 150
+      }
+    ],
+    "requires_engine": true
+  },
+  {
+    "event_id": "critical_event.tire_overheat",
+    "kind": "event",
+    "rule_version": 1,
+    "alert_code": "EVT_TIRE_OVERHEAT",
+    "severity_hint": "P0",
+    "rule_type": "condition",
+    "enabled": true,
+    "forms": [
+      {
+        "name": "per_wheel",
+        "any_of": [
+          {
+            "label": "FL",
+            "condition": "last_window_avg(signal(197), 60000) - prev_last_window_avg(signal(197), 60000) >= 5.5 AND last_window_avg(signal(197), 60000) >= 71 AND prev_last_window_avg(signal(196), 60000) - last_window_avg(signal(196), 60000) >= 6"
+          },
+          {
+            "label": "FR",
+            "condition": "last_window_avg(signal(200), 60000) - prev_last_window_avg(signal(200), 60000) >= 5.5 AND last_window_avg(signal(200), 60000) >= 71 AND prev_last_window_avg(signal(199), 60000) - last_window_avg(signal(199), 60000) >= 6"
+          },
+          {
+            "label": "RL",
+            "condition": "last_window_avg(signal(203), 60000) - prev_last_window_avg(signal(203), 60000) >= 5.5 AND last_window_avg(signal(203), 60000) >= 71 AND prev_last_window_avg(signal(202), 60000) - last_window_avg(signal(202), 60000) >= 6"
+          },
+          {
+            "label": "RR",
+            "condition": "last_window_avg(signal(206), 60000) - prev_last_window_avg(signal(206), 60000) >= 5.5 AND last_window_avg(signal(206), 60000) >= 71 AND prev_last_window_avg(signal(205), 60000) - last_window_avg(signal(205), 60000) >= 6"
+          }
+        ],
+        "clear": {
+          "condition": "signal(197) < 60 AND signal(200) < 60 AND signal(203) < 60 AND signal(206) < 60",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "inputs": [
+          {
+            "signal_id": 197,
+            "unit": "Celsius",
+            "max_interval_ms": 32000,
+            "valid_min": -40,
+            "valid_max": 150
+          },
+          {
+            "signal_id": 200,
+            "unit": "Celsius",
+            "max_interval_ms": 32000,
+            "valid_min": -40,
+            "valid_max": 150
+          },
+          {
+            "signal_id": 203,
+            "unit": "Celsius",
+            "max_interval_ms": 32000,
+            "valid_min": -40,
+            "valid_max": 150
+          },
+          {
+            "signal_id": 206,
+            "unit": "Celsius",
+            "max_interval_ms": 32000,
+            "valid_min": -40,
+            "valid_max": 150
+          },
+          {
+            "signal_id": 196,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          },
+          {
+            "signal_id": 199,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          },
+          {
+            "signal_id": 202,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          },
+          {
+            "signal_id": 205,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          }
+        ]
+      },
+      {
+        "name": "car_wide",
+        "any_of": [
+          {
+            "label": "FL",
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(196), 60000) - last_window_avg(signal(196), 60000) >= 6"
+          },
+          {
+            "label": "FR",
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(199), 60000) - last_window_avg(signal(199), 60000) >= 6"
+          },
+          {
+            "label": "RL",
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(202), 60000) - last_window_avg(signal(202), 60000) >= 6"
+          },
+          {
+            "label": "RR",
+            "condition": "last_window_avg(signal(211), 60000) - prev_last_window_avg(signal(211), 60000) >= 10 AND last_window_avg(signal(211), 60000) >= 160 AND prev_last_window_avg(signal(205), 60000) - last_window_avg(signal(205), 60000) >= 6"
+          }
+        ],
+        "clear": {
+          "condition": "signal(211) < 140",
+          "hold_ms": 300000,
+          "max_open_ms": 43200000
+        },
+        "inputs": [
+          {
+            "signal_id": 211,
+            "unit": "°F",
+            "max_interval_ms": 32000,
+            "valid_min": -40,
+            "valid_max": 300
+          },
+          {
+            "signal_id": 196,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          },
+          {
+            "signal_id": 199,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          },
+          {
+            "signal_id": 202,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          },
+          {
+            "signal_id": 205,
+            "unit": "kPa",
+            "max_interval_ms": 32000,
+            "valid_min": 7,
+            "valid_max": 550
+          }
+        ]
+      }
+    ]
+  }
+]
